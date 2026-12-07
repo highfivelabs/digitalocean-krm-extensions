@@ -8,14 +8,14 @@
       "body": "{\"name\":\"example\",\"region\":\"nyc3\",\"size_gigabytes\":10}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"volume\":{\"created_at\":\"2020-03-02T17:00:49Z\",\"droplet_ids\":[],\"id\":270000031,\"name\":\"example\",\"region\":\"nyc3\",\"size_gigabytes\":10}}\n"
+      "response": "{\"volume\":{\"created_at\":\"2020-03-02T17:00:49Z\",\"droplet_ids\":[],\"id\":270000031,\"name\":\"example\",\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size_gigabytes\":10}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/volumes/270000031",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"volume\":{\"created_at\":\"2020-03-02T17:00:49Z\",\"droplet_ids\":[],\"id\":270000031,\"name\":\"example\",\"region\":\"nyc3\",\"size_gigabytes\":10}}\n"
+      "response": "{\"volume\":{\"created_at\":\"2020-03-02T17:00:49Z\",\"droplet_ids\":[],\"id\":270000031,\"name\":\"example\",\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size_gigabytes\":10}}\n"
     },
     {
       "method": "DELETE",

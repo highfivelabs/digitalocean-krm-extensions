@@ -111,6 +111,46 @@ overrides:
     digitalocean_database_opensearch_config: /v2/databases/{database_cluster_uuid}/config
     digitalocean_volume_snapshot: /v2/volumes/snapshots/{snapshot_id}
     digitalocean_nfs_access_point: /v2/nfs/access_points/{access_point_id}
+  # A droplet and a volume have no update: these fields change by an
+  # action (POST .../actions with a type), which answers an action read at
+  # /v2/actions/{id} until it is completed. A resize powers an active
+  # droplet off and on again around it, and leaves the disk as it is (disk:
+  # true cannot be undone).
+  actions:
+    /v2/droplets/{droplet_id}:
+    - fields: [name]
+      calls:
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        request: {type: rename, name: "{name}"}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+    - fields: [size]
+      calls:
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        body: {type: power_off}
+        when: {status: active}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        request: {type: resize, size: "{size}"}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        body: {type: power_on}
+        when: {status: active}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+    /v2/volumes/{volume_id}:
+    - fields: [size_gigabytes]
+      calls:
+      - method: POST
+        path: /v2/volumes/{volume_id}/actions
+        request: {type: resize, size_gigabytes: "{size_gigabytes}", region: "{region}"}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+  # Sent as a slug, read back as the object it names ({"slug": ...}).
+  compare:
+    /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
+    /v2/volumes/{volume_id}: {region: slugObject}
   kindNames:
     /v2/registries/{registry_name}: ContainerRegistry
     /v2/databases/{database_cluster_uuid}/config: DatabaseConfig
