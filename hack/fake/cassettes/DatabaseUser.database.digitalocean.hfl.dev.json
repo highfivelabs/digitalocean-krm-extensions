@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/databases/example-database-cluster-uuid/users",
+      "body": "{\"name\":\"app-01\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"app-01\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"app-01\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"app-01\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"changed-name\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"changed-name\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"changed-name\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"user\":{\"access_cert\":\"-----BEGIN CERTIFICATE-----\\nMIIEexampleCertificateNotForProductionUseOnly\\n-----END CERTIFICATE-----\",\"access_key\":\"{{redacted}}\",\"name\":\"changed-name\",\"password\":\"{{redacted}}\",\"role\":\"normal\"}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/users/app-01",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

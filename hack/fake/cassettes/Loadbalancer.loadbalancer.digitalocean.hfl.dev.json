@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/load_balancers",
+      "body": "{\"forwarding_rules\":[],\"region\":\"nyc3\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"nyc3\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/load_balancers/270000017",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"nyc3\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/load_balancers/270000017",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"nyc3\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/load_balancers/270000017",
+      "body": "{\"forwarding_rules\":[],\"region\":\"changed-region\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"changed-region\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/load_balancers/270000017",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"changed-region\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/load_balancers/270000017",
+      "body": "{\"region\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"hfl-live-drift\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/load_balancers/270000017",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"hfl-live-drift\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/load_balancers/270000017",
+      "body": "{\"forwarding_rules\":[],\"region\":\"changed-region\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"changed-region\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/load_balancers/270000017",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created_at\":\"2017-02-01T22:22:58Z\",\"forwarding_rules\":[],\"id\":270000017,\"ipv6\":\"2604:a880:800:14::85f5:c000\",\"region\":\"changed-region\",\"status\":\"new\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/load_balancers/270000017",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/load_balancers/270000017",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

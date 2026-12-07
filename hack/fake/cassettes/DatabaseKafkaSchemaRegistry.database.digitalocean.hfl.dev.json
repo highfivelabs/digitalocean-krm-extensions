@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry",
+      "body": "{\"schema\":\"{\\n  \\\"type\\\": \\\"record\\\",\\n  \\\"name\\\": \\\"Customer\\\",\\n  \\\"fields\\\": [\\n    {\\\"name\\\": \\\"id\\\", \\\"type\\\": \\\"int\\\"},\\n    {\\\"name\\\": \\\"name\\\", \\\"type\\\": \\\"string\\\"}\\n  ]\\n}\",\"schema_type\":\"AVRO\",\"subject_name\":\"customer-schema\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"schema\":\"{\\n  \\\"type\\\": \\\"record\\\",\\n  \\\"name\\\": \\\"Customer\\\",\\n  \\\"fields\\\": [\\n    {\\\"name\\\": \\\"id\\\", \\\"type\\\": \\\"int\\\"},\\n    {\\\"name\\\": \\\"name\\\", \\\"type\\\": \\\"string\\\"}\\n  ]\\n}\",\"schema_id\":12345,\"schema_type\":\"AVRO\",\"subject_name\":\"customer-schema\",\"version\":\"1\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/customer-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":\"{\\n  \\\"type\\\": \\\"record\\\",\\n  \\\"name\\\": \\\"Customer\\\",\\n  \\\"fields\\\": [\\n    {\\\"name\\\": \\\"id\\\", \\\"type\\\": \\\"int\\\"},\\n    {\\\"name\\\": \\\"name\\\", \\\"type\\\": \\\"string\\\"}\\n  ]\\n}\",\"schema_id\":12345,\"schema_type\":\"AVRO\",\"subject_name\":\"customer-schema\",\"version\":\"1\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/customer-schema",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/customer-schema",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

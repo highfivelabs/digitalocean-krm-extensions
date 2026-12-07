@@ -1,0 +1,398 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# The manager reads Connections in every namespace it reconciles, and
+# Secrets only by name, in the namespace of the object that names them
+# (get; create and update for writeSecretRef): it never lists or watches
+# Secrets. Narrow the binding per namespace if that is too broad.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manager
+  namespace: digitalocean-krm-extensions-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: digitalocean-krm-extensions-manager
+rules:
+- apiGroups:
+  - action.digitalocean.hfl.dev
+  - agent.digitalocean.hfl.dev
+  - app.digitalocean.hfl.dev
+  - byoip.digitalocean.hfl.dev
+  - cdn.digitalocean.hfl.dev
+  - certificate.digitalocean.hfl.dev
+  - container.digitalocean.hfl.dev
+  - custom.digitalocean.hfl.dev
+  - database.digitalocean.hfl.dev
+  - dedicated.digitalocean.hfl.dev
+  - domain.digitalocean.hfl.dev
+  - droplet.digitalocean.hfl.dev
+  - firewall.digitalocean.hfl.dev
+  - floating.digitalocean.hfl.dev
+  - kubernetes.digitalocean.hfl.dev
+  - loadbalancer.digitalocean.hfl.dev
+  - microvm.digitalocean.hfl.dev
+  - monitor.digitalocean.hfl.dev
+  - nfs.digitalocean.hfl.dev
+  - partner.digitalocean.hfl.dev
+  - project.digitalocean.hfl.dev
+  - record.digitalocean.hfl.dev
+  - reserved.digitalocean.hfl.dev
+  - spaces.digitalocean.hfl.dev
+  - ssh.digitalocean.hfl.dev
+  - tag.digitalocean.hfl.dev
+  - uptime.digitalocean.hfl.dev
+  - vector.digitalocean.hfl.dev
+  - volume.digitalocean.hfl.dev
+  - vpc.digitalocean.hfl.dev
+  resources:
+  - actiongatewayconnections
+  - actiongatewayendpoints
+  - actiongatewaymcpservers
+  - actiongatewayprovidercredentials
+  - actiongatewaytoolbelts
+  - agentplatformagentknowledgebaseattachments
+  - agentplatformagentroutes
+  - agentplatformagents
+  - agentplatformcustommodels
+  - agentplatformfunctions
+  - agentplatformindexingjobcancels
+  - agentplatformknowledgebasedatasources
+  - agentplatformknowledgebases
+  - agentplatformopenaiapikeys
+  - apps
+  - byoipprefixes
+  - cdns
+  - certificates
+  - containerregistries
+  - containerregistrydockercredentialses
+  - customimages
+  - databaseadvancedmysqlconfigs
+  - databaseadvancedpostgresqlconfigs
+  - databaseclusters
+  - databaseconfigs
+  - databaseconnectionpools
+  - databasedbs
+  - databasefirewalls
+  - databasekafkaschemaregistries
+  - databasekafkatopics
+  - databaselogsinkopensearches
+  - databaselogsinkrsyslogs
+  - databaseonlinemigrations
+  - databasereplicas
+  - databaseusers
+  - dedicatedinferences
+  - dedicatedinferencetokens
+  - domains
+  - dropletautoscales
+  - droplets
+  - dropletsnapshots
+  - firewalls
+  - floatingipassignments
+  - floatingips
+  - kubernetesclusters
+  - kubernetesnodepools
+  - loadbalancers
+  - microvmcheckpoints
+  - microvmingresses
+  - microvms
+  - monitoralerts
+  - nfsaccesspoints
+  - nfsattachments
+  - nfses
+  - nfssnapshots
+  - partnerattachments
+  - projectresourceses
+  - projects
+  - records
+  - reservedipassignments
+  - reservedips
+  - reservedipv6assignments
+  - reservedipv6s
+  - spaceskeys
+  - sshkeys
+  - tags
+  - uptimealerts
+  - uptimechecks
+  - vectordatabases
+  - volumeattachments
+  - volumes
+  - volumesnapshots
+  - vpcnatgateways
+  - vpcpeerings
+  - vpcs
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - action.digitalocean.hfl.dev
+  - agent.digitalocean.hfl.dev
+  - app.digitalocean.hfl.dev
+  - byoip.digitalocean.hfl.dev
+  - cdn.digitalocean.hfl.dev
+  - certificate.digitalocean.hfl.dev
+  - container.digitalocean.hfl.dev
+  - custom.digitalocean.hfl.dev
+  - database.digitalocean.hfl.dev
+  - dedicated.digitalocean.hfl.dev
+  - domain.digitalocean.hfl.dev
+  - droplet.digitalocean.hfl.dev
+  - firewall.digitalocean.hfl.dev
+  - floating.digitalocean.hfl.dev
+  - kubernetes.digitalocean.hfl.dev
+  - loadbalancer.digitalocean.hfl.dev
+  - microvm.digitalocean.hfl.dev
+  - monitor.digitalocean.hfl.dev
+  - nfs.digitalocean.hfl.dev
+  - partner.digitalocean.hfl.dev
+  - project.digitalocean.hfl.dev
+  - record.digitalocean.hfl.dev
+  - reserved.digitalocean.hfl.dev
+  - spaces.digitalocean.hfl.dev
+  - ssh.digitalocean.hfl.dev
+  - tag.digitalocean.hfl.dev
+  - uptime.digitalocean.hfl.dev
+  - vector.digitalocean.hfl.dev
+  - volume.digitalocean.hfl.dev
+  - vpc.digitalocean.hfl.dev
+  resources:
+  - actiongatewayconnections/status
+  - actiongatewayendpoints/status
+  - actiongatewaymcpservers/status
+  - actiongatewayprovidercredentials/status
+  - actiongatewaytoolbelts/status
+  - agentplatformagentknowledgebaseattachments/status
+  - agentplatformagentroutes/status
+  - agentplatformagents/status
+  - agentplatformcustommodels/status
+  - agentplatformfunctions/status
+  - agentplatformindexingjobcancels/status
+  - agentplatformknowledgebasedatasources/status
+  - agentplatformknowledgebases/status
+  - agentplatformopenaiapikeys/status
+  - apps/status
+  - byoipprefixes/status
+  - cdns/status
+  - certificates/status
+  - containerregistries/status
+  - containerregistrydockercredentialses/status
+  - customimages/status
+  - databaseadvancedmysqlconfigs/status
+  - databaseadvancedpostgresqlconfigs/status
+  - databaseclusters/status
+  - databaseconfigs/status
+  - databaseconnectionpools/status
+  - databasedbs/status
+  - databasefirewalls/status
+  - databasekafkaschemaregistries/status
+  - databasekafkatopics/status
+  - databaselogsinkopensearches/status
+  - databaselogsinkrsyslogs/status
+  - databaseonlinemigrations/status
+  - databasereplicas/status
+  - databaseusers/status
+  - dedicatedinferences/status
+  - dedicatedinferencetokens/status
+  - domains/status
+  - dropletautoscales/status
+  - droplets/status
+  - dropletsnapshots/status
+  - firewalls/status
+  - floatingipassignments/status
+  - floatingips/status
+  - kubernetesclusters/status
+  - kubernetesnodepools/status
+  - loadbalancers/status
+  - microvmcheckpoints/status
+  - microvmingresses/status
+  - microvms/status
+  - monitoralerts/status
+  - nfsaccesspoints/status
+  - nfsattachments/status
+  - nfses/status
+  - nfssnapshots/status
+  - partnerattachments/status
+  - projectresourceses/status
+  - projects/status
+  - records/status
+  - reservedipassignments/status
+  - reservedips/status
+  - reservedipv6assignments/status
+  - reservedipv6s/status
+  - spaceskeys/status
+  - sshkeys/status
+  - tags/status
+  - uptimealerts/status
+  - uptimechecks/status
+  - vectordatabases/status
+  - volumeattachments/status
+  - volumes/status
+  - volumesnapshots/status
+  - vpcnatgateways/status
+  - vpcpeerings/status
+  - vpcs/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - action.digitalocean.hfl.dev
+  - agent.digitalocean.hfl.dev
+  - app.digitalocean.hfl.dev
+  - byoip.digitalocean.hfl.dev
+  - cdn.digitalocean.hfl.dev
+  - certificate.digitalocean.hfl.dev
+  - container.digitalocean.hfl.dev
+  - custom.digitalocean.hfl.dev
+  - database.digitalocean.hfl.dev
+  - dedicated.digitalocean.hfl.dev
+  - domain.digitalocean.hfl.dev
+  - droplet.digitalocean.hfl.dev
+  - firewall.digitalocean.hfl.dev
+  - floating.digitalocean.hfl.dev
+  - kubernetes.digitalocean.hfl.dev
+  - loadbalancer.digitalocean.hfl.dev
+  - microvm.digitalocean.hfl.dev
+  - monitor.digitalocean.hfl.dev
+  - nfs.digitalocean.hfl.dev
+  - partner.digitalocean.hfl.dev
+  - project.digitalocean.hfl.dev
+  - record.digitalocean.hfl.dev
+  - reserved.digitalocean.hfl.dev
+  - spaces.digitalocean.hfl.dev
+  - ssh.digitalocean.hfl.dev
+  - tag.digitalocean.hfl.dev
+  - uptime.digitalocean.hfl.dev
+  - vector.digitalocean.hfl.dev
+  - volume.digitalocean.hfl.dev
+  - vpc.digitalocean.hfl.dev
+  resources:
+  - actiongatewayconnections/finalizers
+  - actiongatewayendpoints/finalizers
+  - actiongatewaymcpservers/finalizers
+  - actiongatewayprovidercredentials/finalizers
+  - actiongatewaytoolbelts/finalizers
+  - agentplatformagentknowledgebaseattachments/finalizers
+  - agentplatformagentroutes/finalizers
+  - agentplatformagents/finalizers
+  - agentplatformcustommodels/finalizers
+  - agentplatformfunctions/finalizers
+  - agentplatformindexingjobcancels/finalizers
+  - agentplatformknowledgebasedatasources/finalizers
+  - agentplatformknowledgebases/finalizers
+  - agentplatformopenaiapikeys/finalizers
+  - apps/finalizers
+  - byoipprefixes/finalizers
+  - cdns/finalizers
+  - certificates/finalizers
+  - containerregistries/finalizers
+  - containerregistrydockercredentialses/finalizers
+  - customimages/finalizers
+  - databaseadvancedmysqlconfigs/finalizers
+  - databaseadvancedpostgresqlconfigs/finalizers
+  - databaseclusters/finalizers
+  - databaseconfigs/finalizers
+  - databaseconnectionpools/finalizers
+  - databasedbs/finalizers
+  - databasefirewalls/finalizers
+  - databasekafkaschemaregistries/finalizers
+  - databasekafkatopics/finalizers
+  - databaselogsinkopensearches/finalizers
+  - databaselogsinkrsyslogs/finalizers
+  - databaseonlinemigrations/finalizers
+  - databasereplicas/finalizers
+  - databaseusers/finalizers
+  - dedicatedinferences/finalizers
+  - dedicatedinferencetokens/finalizers
+  - domains/finalizers
+  - dropletautoscales/finalizers
+  - droplets/finalizers
+  - dropletsnapshots/finalizers
+  - firewalls/finalizers
+  - floatingipassignments/finalizers
+  - floatingips/finalizers
+  - kubernetesclusters/finalizers
+  - kubernetesnodepools/finalizers
+  - loadbalancers/finalizers
+  - microvmcheckpoints/finalizers
+  - microvmingresses/finalizers
+  - microvms/finalizers
+  - monitoralerts/finalizers
+  - nfsaccesspoints/finalizers
+  - nfsattachments/finalizers
+  - nfses/finalizers
+  - nfssnapshots/finalizers
+  - partnerattachments/finalizers
+  - projectresourceses/finalizers
+  - projects/finalizers
+  - records/finalizers
+  - reservedipassignments/finalizers
+  - reservedips/finalizers
+  - reservedipv6assignments/finalizers
+  - reservedipv6s/finalizers
+  - spaceskeys/finalizers
+  - sshkeys/finalizers
+  - tags/finalizers
+  - uptimealerts/finalizers
+  - uptimechecks/finalizers
+  - vectordatabases/finalizers
+  - volumeattachments/finalizers
+  - volumes/finalizers
+  - volumesnapshots/finalizers
+  - vpcnatgateways/finalizers
+  - vpcpeerings/finalizers
+  - vpcs/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - core.digitalocean.hfl.dev
+  resources:
+  - connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - create
+  - update
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: digitalocean-krm-extensions-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: digitalocean-krm-extensions-manager
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: digitalocean-krm-extensions-system

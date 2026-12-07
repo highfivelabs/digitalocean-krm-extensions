@@ -1,0 +1,6 @@
+# gitleaks false positives, by fingerprint (file:rule:line, any commit); krm-ci's
+# gitleaks.toml asks for them here rather than a disabled rule. Each one was
+# read and is not a credential: example values from the vendor's API spec.
+# types.yaml: DatabaseUser's access_key sample, the spec's placeholder PEM
+# (MIIEexamplePrivateKeyNotForProductionUseOnly).
+types.yaml:private-key:751

@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/cdn/endpoints",
+      "body": "{\"origin\":\"static-images.nyc3.digitaloceanspaces.com\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"static-images.nyc3.digitaloceanspaces.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"static-images.nyc3.digitaloceanspaces.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"static-images.nyc3.digitaloceanspaces.com\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/cdn/endpoints/270000006",
+      "body": "{\"origin\":\"changed-origin\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"changed-origin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"changed-origin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/cdn/endpoints/270000006",
+      "body": "{\"origin\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/cdn/endpoints/270000006",
+      "body": "{\"origin\":\"changed-origin\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"changed-origin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint\":{\"created_at\":\"2018-03-21T16:02:37Z\",\"endpoint\":\"static-images.nyc3.cdn.digitaloceanspaces.com\",\"id\":270000006,\"origin\":\"changed-origin\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cdn/endpoints/270000006",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

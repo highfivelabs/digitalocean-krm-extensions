@@ -1,0 +1,95 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "body": "{\"config\":{\"sql_mode\":\"example-sql-mode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"example-sql-mode\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"example-sql-mode\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"example-sql-mode\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "body": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "body": "{\"config\":{\"sql_mode\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "body": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-database-cluster-uuid/config",
+      "body": "{\"config\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"sql_mode\":\"changed-sql_mode\"}}\n"
+    }
+  ]
+}

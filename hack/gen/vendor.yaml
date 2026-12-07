@@ -1,0 +1,182 @@
+# Inputs to krm-rest-runtime/gen/krmgen.py. The spec is pinned to the commit in its url;
+# hack/gen/fetch-specs.sh downloads it and bundles its files into one
+# (bundle_digitalocean.py). overrides: map (Terraform type -> API item path),
+# exclude (Terraform types), excludePaths (API item paths).
+vendor: digitalocean
+title: DigitalOcean
+groupSuffix: digitalocean.hfl.dev
+connectionKind: Connection
+credentialKeys:
+- token
+baseURLHelp: 'DigitalOcean API base URL; default https://api.digitalocean.com.'
+terraform:
+  provider: digitalocean/digitalocean
+  prefix: digitalocean
+  gaps: terraform-gaps.json
+specs:
+- file: specs/digitalocean.json
+  url: https://github.com/digitalocean/openapi/tree/be594014a40a814cae77ebd884eb9f9fa4a9c03c/specification
+# Responses wrap the object in a key named for it ({"droplet": {...}}), and
+# so do some request bodies.
+envelope:
+  auto: true
+# Kinds written by hand go in hack/gen/kinds/*.yaml, with
+# `handwritten: {dir: kinds}` here; there are none yet (krmgen refuses the
+# option with no files).
+# Terraform types that will not be kinds (README "Not covered", generated).
+hardBlocks:
+  digitalocean_spaces_bucket: >-
+    Spaces buckets are managed through Spaces' S3-compatible API (per-region
+    hosts, AWS SigV4 signing with a Spaces access key), which DigitalOcean's
+    OpenAPI spec does not describe.
+  digitalocean_spaces_bucket_cors_configuration: >-
+    Spaces' S3-compatible API, as digitalocean_spaces_bucket.
+  digitalocean_spaces_bucket_logging: >-
+    Spaces' S3-compatible API, as digitalocean_spaces_bucket.
+  digitalocean_spaces_bucket_object: >-
+    Spaces' S3-compatible API, as digitalocean_spaces_bucket.
+  digitalocean_spaces_bucket_policy: >-
+    Spaces' S3-compatible API, as digitalocean_spaces_bucket.
+draftNotes:
+  # Made and undone by an action (a POST to .../actions with a type), which
+  # the runtime has no shape for yet: written by hand later.
+  digitalocean_volume_attachment: >-
+    Attached and detached by a volume action (POST /v2/volumes/{volume_id}/actions,
+    type attach or detach), not a resource of its own; no kind shape for it yet.
+  digitalocean_reserved_ip_assignment: >-
+    Assigned and unassigned by a reserved IP action (POST
+    /v2/reserved_ips/{reserved_ip}/actions); no kind shape for it yet.
+  digitalocean_floating_ip_assignment: >-
+    Assigned and unassigned by a floating IP action (POST
+    /v2/floating_ips/{floating_ip}/actions); no kind shape for it yet.
+  digitalocean_reserved_ipv6_assignment: >-
+    Assigned and unassigned by a reserved IPv6 action (POST
+    /v2/reserved_ipv6/{reserved_ipv6}/actions); no kind shape for it yet.
+  digitalocean_project_resources: >-
+    Resources are assigned to a project by POST /v2/projects/{project_id}/resources
+    and listed by its GET; there is no call that removes one (it moves to
+    another project); no kind shape for it yet.
+  digitalocean_droplet_snapshot: >-
+    Made by a Droplet action (POST /v2/droplets/{droplet_id}/actions, type
+    snapshot), read and deleted as a snapshot (/v2/snapshots/{snapshot_id});
+    no kind shape for a create by action yet.
+  digitalocean_nfs_attachment: >-
+    Attached and detached by an NFS action (POST /v2/nfs/{nfs_id}/actions);
+    no kind shape for it yet.
+  digitalocean_nfs_snapshot: >-
+    Made by an NFS action (POST /v2/nfs/{nfs_id}/actions, type snapshot),
+    read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}; no kind shape
+    for a create by action yet.
+  digitalocean_database_logsink_opensearch: >-
+    A log sink's create answers it inside {"sink": ...} and its read answers
+    it bare; the generator has no option for a create's own envelope.
+  digitalocean_database_logsink_rsyslog: >-
+    As digitalocean_database_logsink_opensearch.
+  digitalocean_spaces_key: >-
+    A Spaces key's create answers {"key": ...} and its read a list,
+    {"keys": [...]}; the secret key is answered only by the create.
+overrides:
+  # Not the /v2 control-plane API: the agent and inference APIs the spec
+  # also describes (/v1/..., /tools, /approvals, /code, /api), which answer
+  # on other hosts.
+  excludePathPrefixes:
+  - /v1/
+  - /tools
+  - /approvals
+  - /code
+  - /api/
+  - /<upload_url>
+  map:
+    digitalocean_reserved_ip: /v2/reserved_ips/{reserved_ip}
+    digitalocean_floating_ip: /v2/floating_ips/{floating_ip}
+    digitalocean_loadbalancer: /v2/load_balancers/{lb_id}
+    digitalocean_database_cluster: /v2/databases/{database_cluster_uuid}
+    digitalocean_database_db: /v2/databases/{database_cluster_uuid}/dbs/{database_name}
+    digitalocean_database_connection_pool: /v2/databases/{database_cluster_uuid}/pools/{pool_name}
+    digitalocean_database_kafka_topic: /v2/databases/{database_cluster_uuid}/topics/{topic_name}
+    digitalocean_database_kafka_schema_registry: /v2/databases/{database_cluster_uuid}/schema-registry/{subject_name}
+    # /v2/registry (one registry an account) is deprecated for
+    # /v2/registries: both types make a registry there.
+    digitalocean_container_registry: /v2/registries/{registry_name}
+    digitalocean_container_registries: /v2/registries/{registry_name}
+    digitalocean_ssh_key: /v2/account/keys/{ssh_key_identifier}
+    digitalocean_monitor_alert: /v2/monitoring/alerts/{alert_uuid}
+    digitalocean_custom_image: /v2/images/{image_id}
+    digitalocean_database_mysql_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_database_postgresql_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_database_redis_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_database_valkey_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_database_kafka_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_database_mongodb_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_database_opensearch_config: /v2/databases/{database_cluster_uuid}/config
+    digitalocean_volume_snapshot: /v2/volumes/snapshots/{snapshot_id}
+    digitalocean_nfs_access_point: /v2/nfs/access_points/{access_point_id}
+  kindNames:
+    /v2/registries/{registry_name}: ContainerRegistry
+    /v2/databases/{database_cluster_uuid}/config: DatabaseConfig
+  creates:
+    /v2/volumes/snapshots/{snapshot_id}: /v2/volumes/{volume_id}/snapshots
+    /v2/nfs/access_points/{access_point_id}: /v2/nfs/shares/{share_id}/access_points
+  # Paths that would make a wrong kind (draftNotes, above, say why).
+  excludePaths:
+  - /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
+  - /v2/spaces/keys/{access_key}
+  # Reads that answer the object beside other fields, not alone in an
+  # envelope named for it.
+  envelope:
+    /v2/action-gateway/connections/{id}:
+      response: connection
+      request: ""
+    /v2/action-gateway/provider-credentials/{id}:
+      response: credential
+      request: ""
+    /v2/action-gateway/toolbelts/{name}:
+      response: toolbelt
+      request: ""
+  # The field each item path's last placeholder takes, where the object has
+  # no `id` or the path names it by another field.
+  idFrom:
+    /v2/action-gateway/mcp-servers/{server_ref}: serverRef
+    /v2/byoip_prefixes/{byoip_prefix_uuid}: uuid
+    /v2/registries/{registry_name}: name
+    /v2/databases/{database_cluster_uuid}/pools/{pool_name}: name
+    /v2/databases/{database_cluster_uuid}/dbs/{database_name}: name
+    /v2/databases/{database_cluster_uuid}/topics/{topic_name}: name
+    /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: name
+    /v2/databases/{database_cluster_uuid}/users/{username}: name
+    /v2/domains/{domain_name}: name
+    /v2/floating_ips/{floating_ip}: ip
+    /v2/reserved_ips/{reserved_ip}: ip
+    /v2/reserved_ipv6/{reserved_ipv6}: ip
+    /v2/monitoring/alerts/{alert_uuid}: uuid
+    /v2/tags/{tag_id}: name
+  # A database's connection details answer its password and a URI that
+  # holds it: never kept in the status, written to spec.writeSecretRef.
+  secretOutputs:
+    /v2/databases/{database_cluster_uuid}:
+    - connection.password
+    - connection.uri
+    - private_connection.password
+    - private_connection.uri
+    - standby_connection.password
+    - standby_connection.uri
+    - standby_private_connection.password
+    - standby_private_connection.uri
+    - ui_connection.password
+    - ui_connection.uri
+    - schema_registry_connection.password
+    - schema_registry_connection.uri
+    /v2/databases/{database_cluster_uuid}/pools/{pool_name}:
+    - connection.password
+    - connection.uri
+    - private_connection.password
+    - private_connection.uri
+    - standby_connection.password
+    - standby_connection.uri
+    - standby_private_connection.password
+    - standby_private_connection.uri
+    /v2/databases/{database_cluster_uuid}/replicas/{replica_name}:
+    - connection.password
+    - connection.uri
+    - private_connection.password
+    - private_connection.uri

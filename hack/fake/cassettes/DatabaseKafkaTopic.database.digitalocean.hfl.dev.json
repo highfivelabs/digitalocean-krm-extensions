@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/databases/example-database-cluster-uuid/topics",
+      "body": "{\"name\":\"events\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"events\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"events\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"events\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"changed-name\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"changed-name\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"hfl-live-drift\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"hfl-live-drift\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"changed-name\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"topic\":{\"name\":\"changed-name\",\"partitions\":[],\"state\":\"active\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/topics/events",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
