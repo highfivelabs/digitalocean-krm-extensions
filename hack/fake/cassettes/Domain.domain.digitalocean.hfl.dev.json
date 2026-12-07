@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/domains",
+      "body": "{\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"domain\":{\"name\":\"example-name\",\"ttl\":1800,\"zone_file\":\"$ORIGIN example.com.\\n$TTL 1800\\nexample.com. IN SOA ns1.digitalocean.com. hostmaster.example.com. 1415982609 10800 3600 604800 1800\\nexample.com. 1800 IN NS ns1.digitalocean.com.\\nexample.com. 1800 IN NS ns2.digitalocean.com.\\nexample.com. 1800 IN NS ns3.digitalocean.com.\\nexample.com. 1800 IN A 1.2.3.4\\n\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/domains/example-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"domain\":{\"name\":\"example-name\",\"ttl\":1800,\"zone_file\":\"$ORIGIN example.com.\\n$TTL 1800\\nexample.com. IN SOA ns1.digitalocean.com. hostmaster.example.com. 1415982609 10800 3600 604800 1800\\nexample.com. 1800 IN NS ns1.digitalocean.com.\\nexample.com. 1800 IN NS ns2.digitalocean.com.\\nexample.com. 1800 IN NS ns3.digitalocean.com.\\nexample.com. 1800 IN A 1.2.3.4\\n\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/domains/example-name",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/domains/example-name",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

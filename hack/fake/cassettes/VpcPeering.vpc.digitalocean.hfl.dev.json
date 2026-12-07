@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/vpc_peerings",
+      "body": "{\"name\":\"nyc1-blr1-peering\",\"vpc_ids\":[]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"nyc1-blr1-peering\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"nyc1-blr1-peering\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"nyc1-blr1-peering\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/vpc_peerings/270000035",
+      "body": "{\"name\":\"changed-name\",\"vpc_ids\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"changed-name\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"changed-name\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/vpc_peerings/270000035",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"hfl-live-drift\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"hfl-live-drift\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/vpc_peerings/270000035",
+      "body": "{\"name\":\"changed-name\",\"vpc_ids\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"changed-name\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"vpc_peering\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"id\":270000035,\"name\":\"changed-name\",\"status\":\"ACTIVE\",\"vpc_ids\":[]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/vpc_peerings/270000035",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

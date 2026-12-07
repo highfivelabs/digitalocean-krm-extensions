@@ -1,0 +1,8 @@
+digitalocean-krm-extensions
+Copyright 2026 High Five Labs
+
+The kinds are generated from DigitalOcean's public API OpenAPI specification
+(https://github.com/digitalocean/openapi), licensed under the Apache License,
+Version 2.0. hack/gen/vendor.yaml pins the commit; the spec is downloaded and
+bundled at build time (hack/gen/fetch-specs.sh) and not committed here. The
+field descriptions in types.yaml and config/crds/ come from that spec.

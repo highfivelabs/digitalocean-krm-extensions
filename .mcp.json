@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "digitalocean-krm": {
+      "command": "go",
+      "args": ["run", "./cmd/mcp"]
+    }
+  }
+}

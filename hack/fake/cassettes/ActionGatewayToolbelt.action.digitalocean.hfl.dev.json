@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/action-gateway/toolbelts",
+      "body": "{\"name\":\"search-toolbelt\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"toolbelt\":{\"created_at\":\"2026-06-11T12:00:00Z\",\"name\":\"search-toolbelt\",\"reference\":\"search-toolbelt@1\",\"reference_latest\":\"search-toolbelt\",\"status\":\"active\",\"tool_count\":2,\"updated_at\":\"2026-06-11T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/action-gateway/toolbelts/search-toolbelt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"toolbelt\":{\"created_at\":\"2026-06-11T12:00:00Z\",\"name\":\"search-toolbelt\",\"reference\":\"search-toolbelt@1\",\"reference_latest\":\"search-toolbelt\",\"status\":\"active\",\"tool_count\":2,\"updated_at\":\"2026-06-11T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/action-gateway/toolbelts/search-toolbelt",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/action-gateway/toolbelts/search-toolbelt",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

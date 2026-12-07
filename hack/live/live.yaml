@@ -1,0 +1,15 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Live tests (TestEveryKindLive, krm-rest-runtime's kindtest.Live): these
+# kinds, in this order, against the real API. Kinds not listed are not run
+# live. They skip, naming the secret, until it exists in Secret Manager; then
+#   KRM_LIVE=1 go test -tags live -run TestEveryKindLive -v .
+# How it works and what the {{...}} templates mean: krm-rest-runtime
+# docs/live.md.
+#
+# No live DigitalOcean account yet: no kind is run live, and none is listed.
+secret: krm-live-digitalocean   # JSON: {"token": "<personal access token>"}
+target: api.digitalocean.com
+
+kinds: []
