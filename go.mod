@@ -4,7 +4,7 @@ go 1.27.0
 
 toolchain go1.27.4
 
-require github.com/highfivelabs/krm-rest-runtime v0.23.0
+require github.com/highfivelabs/krm-rest-runtime v0.24.0
 
 require (
 	cel.dev/expr v0.25.2 // indirect
@@ -103,5 +103,3 @@ require (
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
-
-replace github.com/highfivelabs/krm-rest-runtime => /Users/bbjelland/Development/git/github.com/highfivelabs/krm-rest-runtime/.worktrees/bnd-217-livefix
