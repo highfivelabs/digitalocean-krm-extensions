@@ -103,3 +103,5 @@ require (
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
+
+replace github.com/highfivelabs/krm-rest-runtime => /Users/bbjelland/Development/git/github.com/highfivelabs/krm-rest-runtime/.worktrees/bnd-217-livefix
