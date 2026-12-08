@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: volumeattachments.volume.digitalocean.hfl.dev
+  name: reservedipv6assignments.reserved.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_volume_attachment
-    hfl.dev/api-path: /v2/volumes/{volume_id}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_reserved_ipv6_assignment
+    hfl.dev/api-path: POST /v2/reserved_ipv6/{reserved_ipv6}/actions; GET /v2/reserved_ipv6/{reserved_ipv6}; POST /v2/reserved_ipv6/{reserved_ipv6}/actions
+    hfl.dev/readiness: fake
 spec:
-  group: volume.digitalocean.hfl.dev
+  group: reserved.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: VolumeAttachment
-    listKind: VolumeAttachmentList
-    plural: volumeattachments
-    singular: volumeattachment
+    kind: ReservedIpv6Assignment
+    listKind: ReservedIpv6AssignmentList
+    plural: reservedipv6assignments
+    singular: reservedipv6assignment
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "VolumeAttachment: DRAFT for Terraform's digitalocean_volume_attachment, not reconciled (no controller runs for it). Open items: known blocker: Attached and detached by a volume action (POST /v2/volumes/{volume_id}/actions, type attach or detach), not a resource of its own; no kind shape for it yet.; path: the best match /v2/volumes lacks the words attachment; confirm it is this resource; update: no PUT or PATCH on /v2/volumes/{volume_id}: every field would be create-only (confirm, or overrides.updates); path: /v2/volumes/{volume_id} is Volume's already; a second kind there needs overrides.map or creates; fields from Terraform schema; confirm against API: dropletId"
+        description: "ReservedIpv6Assignment: assoc resource at POST /v2/reserved_ipv6/{reserved_ipv6}/actions; GET /v2/reserved_ipv6/{reserved_ipv6}; POST /v2/reserved_ipv6/{reserved_ipv6}/actions. Terraform equivalent: digitalocean_reserved_ipv6_assignment. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,35 +48,11 @@ spec:
           spec:
             type: object
             properties:
-              volume_id:
+              reserved_ipv6:
                 type: string
-                description: Fills {volume_id} in the API path; Terraform's volume_id.
-              dropletId:
-                type: number
-              name:
-                description: A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
-                type: string
-              region:
-                description: The slug identifier for the region where the resource will initially be  available.
-                type: string
-                enum:
-                - ams1
-                - ams2
-                - ams3
-                - blr1
-                - fra1
-                - lon1
-                - nyc1
-                - nyc2
-                - nyc3
-                - sfo1
-                - sfo2
-                - sfo3
-                - sgp1
-                - tor1
-                - syd1
-              size_gigabytes:
-                description: The size of the block storage volume in GiB (1024^3). This field does not apply  when creating a volume from a snapshot.
+                description: A reserved IPv6 address.
+              droplet_id:
+                description: The ID of the Droplet that the reserved IPv6 will be assigned to.
                 type: integer
               connectionRef:
                 type: object
@@ -117,12 +93,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - dropletId
-            - name
-            - region
-            - size_gigabytes
-            - volume_id
+            x-kubernetes-validations:
+            - rule: has(self.droplet_id) || (has(self.fieldRefs) && 'droplet_id' in self.fieldRefs) || (has(self.secretRefs) && 'droplet_id' in self.secretRefs)
+              message: spec.droplet_id is required (or set it from spec.fieldRefs.droplet_id or spec.secretRefs.droplet_id)
+            - rule: has(self.reserved_ipv6) || (has(self.fieldRefs) && 'reserved_ipv6' in self.fieldRefs)
+              message: spec.reserved_ipv6 is required (or set it from spec.fieldRefs.reserved_ipv6)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: reservedipassignments.reserved.digitalocean.hfl.dev
+  name: projectresources.project.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_reserved_ip_assignment
-    hfl.dev/api-path: /v2/reserved_ips/{reserved_ip}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_project_resources
+    hfl.dev/api-path: POST /v2/projects/{project_id}/resources; GET /v2/projects/{project_id}/resources; POST /v2/projects/default/resources
+    hfl.dev/readiness: fake
 spec:
-  group: reserved.digitalocean.hfl.dev
+  group: project.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: ReservedIpAssignment
-    listKind: ReservedIpAssignmentList
-    plural: reservedipassignments
-    singular: reservedipassignment
+    kind: ProjectResource
+    listKind: ProjectResourceList
+    plural: projectresources
+    singular: projectresource
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "ReservedIpAssignment: DRAFT for Terraform's digitalocean_reserved_ip_assignment, not reconciled (no controller runs for it). Open items: known blocker: Assigned and unassigned by a reserved IP action (POST /v2/reserved_ips/{reserved_ip}/actions); no kind shape for it yet.; path: the best match /v2/reserved_ips lacks the words assignment, ip; confirm it is this resource; update: no PUT or PATCH on /v2/reserved_ips/{reserved_ip}: every field would be create-only (confirm, or overrides.updates); path: /v2/reserved_ips/{reserved_ip} is ReservedIp's already; a second kind there needs overrides.map or creates; fields from Terraform schema; confirm against API: ipAddress"
+        description: "ProjectResource: assoc resource at POST /v2/projects/{project_id}/resources; GET /v2/projects/{project_id}/resources; POST /v2/projects/default/resources. Terraform equivalent: digitalocean_project_resources. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,13 +48,11 @@ spec:
           spec:
             type: object
             properties:
-              reserved_ip:
+              project_id:
                 type: string
-                description: Fills {reserved_ip} in the API path.
-              droplet_id:
-                description: The ID of the Droplet that the reserved IP will be assigned to.
-                type: integer
-              ipAddress:
+                description: A unique identifier for a project.
+              urn:
+                description: The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
                 type: string
               connectionRef:
                 type: object
@@ -95,10 +93,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - droplet_id
-            - ipAddress
-            - reserved_ip
+            x-kubernetes-validations:
+            - rule: has(self.project_id) || (has(self.fieldRefs) && 'project_id' in self.fieldRefs)
+              message: spec.project_id is required (or set it from spec.fieldRefs.project_id)
+            - rule: has(self.urn) || (has(self.fieldRefs) && 'urn' in self.fieldRefs) || (has(self.secretRefs) && 'urn' in self.secretRefs)
+              message: spec.urn is required (or set it from spec.fieldRefs.urn or spec.secretRefs.urn)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

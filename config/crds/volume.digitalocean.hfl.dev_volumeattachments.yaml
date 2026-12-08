@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: reservedipv6assignments.reserved.digitalocean.hfl.dev
+  name: volumeattachments.volume.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_reserved_ipv6_assignment
-    hfl.dev/api-path: /v2/reserved_ipv6/{reserved_ipv6}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_volume_attachment
+    hfl.dev/api-path: POST /v2/volumes/{volume_id}/actions; GET /v2/volumes/{volume_id}; POST /v2/volumes/{volume_id}/actions
+    hfl.dev/readiness: fake
 spec:
-  group: reserved.digitalocean.hfl.dev
+  group: volume.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: ReservedIpv6Assignment
-    listKind: ReservedIpv6AssignmentList
-    plural: reservedipv6assignments
-    singular: reservedipv6assignment
+    kind: VolumeAttachment
+    listKind: VolumeAttachmentList
+    plural: volumeattachments
+    singular: volumeattachment
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "ReservedIpv6Assignment: DRAFT for Terraform's digitalocean_reserved_ipv6_assignment, not reconciled (no controller runs for it). Open items: known blocker: Assigned and unassigned by a reserved IPv6 action (POST /v2/reserved_ipv6/{reserved_ipv6}/actions); no kind shape for it yet.; path: the best match /v2/reserved_ipv6 lacks the words assignment; confirm it is this resource; update: no PUT or PATCH on /v2/reserved_ipv6/{reserved_ipv6}: every field would be create-only (confirm, or overrides.updates); path: /v2/reserved_ipv6/{reserved_ipv6} is ReservedIpv6's already; a second kind there needs overrides.map or creates; fields from Terraform schema; confirm against API: dropletId, ip"
+        description: "VolumeAttachment: assoc resource at POST /v2/volumes/{volume_id}/actions; GET /v2/volumes/{volume_id}; POST /v2/volumes/{volume_id}/actions. Terraform equivalent: digitalocean_volume_attachment. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,15 +48,14 @@ spec:
           spec:
             type: object
             properties:
-              reserved_ipv6:
+              volume_id:
                 type: string
-                description: Fills {reserved_ipv6} in the API path.
-              dropletId:
-                type: number
-              ip:
-                type: string
-              region_slug:
-                description: The slug identifier for the region the reserved IPv6 will be reserved to.
+                description: The ID of the block storage volume.
+              droplet_id:
+                description: The unique identifier for the Droplet the volume will be attached or detached from.
+                type: integer
+              region:
+                description: The slug identifier for the region where the resource will initially be  available.
                 type: string
               connectionRef:
                 type: object
@@ -97,11 +96,13 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - dropletId
-            - ip
-            - region_slug
-            - reserved_ipv6
+            x-kubernetes-validations:
+            - rule: has(self.droplet_id) || (has(self.fieldRefs) && 'droplet_id' in self.fieldRefs) || (has(self.secretRefs) && 'droplet_id' in self.secretRefs)
+              message: spec.droplet_id is required (or set it from spec.fieldRefs.droplet_id or spec.secretRefs.droplet_id)
+            - rule: has(self.region) || (has(self.fieldRefs) && 'region' in self.fieldRefs) || (has(self.secretRefs) && 'region' in self.secretRefs)
+              message: spec.region is required (or set it from spec.fieldRefs.region or spec.secretRefs.region)
+            - rule: has(self.volume_id) || (has(self.fieldRefs) && 'volume_id' in self.fieldRefs)
+              message: spec.volume_id is required (or set it from spec.fieldRefs.volume_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

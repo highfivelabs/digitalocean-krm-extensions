@@ -161,7 +161,7 @@ spec:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-31 of the 87 Terraform gap types have no kind: 26 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 5 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+25 of the 87 Terraform gap types have no kind: 20 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 5 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
@@ -181,21 +181,15 @@ spec:
 | `digitalocean_database_logsink_rsyslog` | draft `DatabaseLogsinkRsyslog` | As digitalocean_database_logsink_opensearch. |
 | `digitalocean_dedicated_inference_token` | draft `DedicatedInferenceToken` | read: no GET on the item path /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}; found only in a list (GET /v2/dedicated-inferences/{dedicated_inference_id}/tokens): overrides.readFrom or listReads; update: no PUT or PATCH on /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}: every field would be create-only (confirm, or overrides.updates) |
 | `digitalocean_droplet_snapshot` | draft `DropletSnapshot` | Made by a Droplet action (POST /v2/droplets/{droplet_id}/actions, type snapshot), read and deleted as a snapshot (/v2/snapshots/{snapshot_id}); no kind shape for a create by action yet. |
-| `digitalocean_floating_ip_assignment` | draft `FloatingIpAssignment` | Assigned and unassigned by a floating IP action (POST /v2/floating_ips/{floating_ip}/actions); no kind shape for it yet. |
 | `digitalocean_microvm_checkpoint` | draft `MicrovmCheckpoint` | create: no POST on /v2/microvms/checkpoints and no PUT on the item path; update: no PUT or PATCH on /v2/microvms/checkpoints/{checkpoint_id}: every field would be create-only (confirm, or overrides.updates) |
 | `digitalocean_microvm_ingress` | draft `MicrovmIngress` | path: the best match /v2/microvms lacks the words ingress; confirm it is this resource; path: /v2/microvms/{microvm_id} is Microvm's already; a second kind there needs overrides.map or creates |
-| `digitalocean_nfs_attachment` | draft `NfsAttachment` | Attached and detached by an NFS action (POST /v2/nfs/{nfs_id}/actions); no kind shape for it yet. |
 | `digitalocean_nfs_snapshot` | draft `NfsSnapshot` | Made by an NFS action (POST /v2/nfs/{nfs_id}/actions, type snapshot), read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}; no kind shape for a create by action yet. |
-| `digitalocean_project_resources` | draft `ProjectResources` | Resources are assigned to a project by POST /v2/projects/{project_id}/resources and listed by its GET; there is no call that removes one (it moves to another project); no kind shape for it yet. |
-| `digitalocean_reserved_ip_assignment` | draft `ReservedIpAssignment` | Assigned and unassigned by a reserved IP action (POST /v2/reserved_ips/{reserved_ip}/actions); no kind shape for it yet. |
-| `digitalocean_reserved_ipv6_assignment` | draft `ReservedIpv6Assignment` | Assigned and unassigned by a reserved IPv6 action (POST /v2/reserved_ipv6/{reserved_ipv6}/actions); no kind shape for it yet. |
 | `digitalocean_spaces_bucket` | not built | Spaces buckets are managed through Spaces' S3-compatible API (per-region hosts, AWS SigV4 signing with a Spaces access key), which DigitalOcean's OpenAPI spec does not describe. |
 | `digitalocean_spaces_bucket_cors_configuration` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_logging` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_object` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_policy` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_key` | draft `SpacesKey` | A Spaces key's create answers {"key": ...} and its read a list, {"keys": [...]}; the secret key is answered only by the create. |
-| `digitalocean_volume_attachment` | draft `VolumeAttachment` | Attached and detached by a volume action (POST /v2/volumes/{volume_id}/actions, type attach or detach), not a resource of its own; no kind shape for it yet. |
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

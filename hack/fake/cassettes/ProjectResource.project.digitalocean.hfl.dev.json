@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/projects/4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679/resources?per_page=200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resources\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/projects/4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679/resources",
+      "body": "{\"resources\":[\"do:droplet:3164444\"]}",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"status\":\"ok\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/projects/4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679/resources?per_page=200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resources\":[{\"urn\":\"do:droplet:3164444\"}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/projects/default/resources",
+      "body": "{\"resources\":[\"do:droplet:3164444\"]}",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"status\":\"ok\"}"
+    }
+  ]
+}
