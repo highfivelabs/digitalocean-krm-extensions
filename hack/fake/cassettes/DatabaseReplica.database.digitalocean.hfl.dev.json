@@ -8,14 +8,14 @@
       "body": "{\"name\":\"read-nyc3-01\",\"size\":\"db-s-2vcpu-4gb\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"replica\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"id\":\"9cc10173-e9ea-4176-9dbc-a4cee4c4ff30\",\"name\":\"read-nyc3-01\",\"size\":\"db-s-2vcpu-4gb\",\"status\":\"creating\"}}\n"
+      "response": "{\"replica\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"id\":\"9cc10173-e9ea-4176-9dbc-a4cee4c4ff30\",\"name\":\"read-nyc3-01\",\"size\":\"db-s-2vcpu-4gb\",\"status\":\"online\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/databases/example-database-cluster-uuid/replicas/read-nyc3-01",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"replica\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"id\":\"9cc10173-e9ea-4176-9dbc-a4cee4c4ff30\",\"name\":\"read-nyc3-01\",\"size\":\"db-s-2vcpu-4gb\",\"status\":\"creating\"}}\n"
+      "response": "{\"replica\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"id\":\"9cc10173-e9ea-4176-9dbc-a4cee4c4ff30\",\"name\":\"read-nyc3-01\",\"size\":\"db-s-2vcpu-4gb\",\"status\":\"online\"}}\n"
     },
     {
       "method": "DELETE",

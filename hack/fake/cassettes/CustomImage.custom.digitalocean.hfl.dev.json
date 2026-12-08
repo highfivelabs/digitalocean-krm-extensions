@@ -8,21 +8,21 @@
       "body": "{\"name\":\"Nifty New Snapshot\",\"region\":\"nyc3\",\"url\":\"http://cloud-images.ubuntu.com/minimal/releases/bionic/release/ubuntu-18.04-minimal-cloudimg-amd64.img\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"Nifty New Snapshot\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"Nifty New Snapshot\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/images/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"Nifty New Snapshot\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"Nifty New Snapshot\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/images/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"Nifty New Snapshot\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"Nifty New Snapshot\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "PUT",
@@ -30,14 +30,14 @@
       "body": "{\"name\":\"changed-name\",\"region\":\"nyc3\",\"url\":\"http://cloud-images.ubuntu.com/minimal/releases/bionic/release/ubuntu-18.04-minimal-cloudimg-amd64.img\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/images/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "PUT",
@@ -45,14 +45,14 @@
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"hfl-live-drift\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"hfl-live-drift\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/images/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"hfl-live-drift\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"hfl-live-drift\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "PUT",
@@ -60,14 +60,14 @@
       "body": "{\"name\":\"changed-name\",\"region\":\"nyc3\",\"url\":\"http://cloud-images.ubuntu.com/minimal/releases/bionic/release/ubuntu-18.04-minimal-cloudimg-amd64.img\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/images/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"NEW\",\"type\":\"snapshot\"}}\n"
+      "response": "{\"image\":{\"created_at\":\"2020-05-04T22:23:02Z\",\"error_message\":\" \",\"id\":270000008,\"min_disk_size\":20,\"name\":\"changed-name\",\"public\":true,\"regions\":[],\"size_gigabytes\":2.34,\"slug\":\"nifty1\",\"status\":\"available\",\"type\":\"snapshot\"}}\n"
     },
     {
       "method": "DELETE",

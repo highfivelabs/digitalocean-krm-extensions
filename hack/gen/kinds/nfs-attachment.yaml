@@ -1,0 +1,36 @@
+# An NFS share attached to a VPC: POST /v2/nfs/{nfs_id}/actions with type
+# attach (detach to undo), each answering an action read at
+# /v2/actions/{id} until it is completed; read back as the share's vpc_ids.
+terraform: [digitalocean_nfs_attachment]
+kind: NfsAttachment
+group: nfs
+shape: assoc
+params:
+  nfs_id:
+    type: string
+    description: The unique ID of the NFS share
+fields:
+  vpc_id:
+    type: string
+    description: The ID of the VPC to which the NFS share will be attached
+  region:
+    type: string
+    description: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
+required: [vpc_id, region]
+envelope: share
+link: {at: vpc_ids, field: vpc_id}
+create:
+  method: POST
+  path: /v2/nfs/{nfs_id}/actions
+  request: {type: attach, region: "{region}", params: {vpc_id: "{vpc_id}"}}
+  await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+read:
+  method: GET
+  path: /v2/nfs/{nfs_id}
+  query: {region: "{region}"}
+delete:
+  method: POST
+  path: /v2/nfs/{nfs_id}/actions
+  request: {type: detach, region: "{region}", params: {vpc_id: "{vpc_id}"}}
+  await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+sample: {nfs_id: 0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d, vpc_id: 5a4981aa-9653-4bd1-bef5-d6bff52042e4, region: atl1}

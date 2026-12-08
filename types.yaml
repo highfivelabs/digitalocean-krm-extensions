@@ -330,6 +330,12 @@ kinds:
   - certificate_chain
   - leaf_certificate
   - private_key
+  settle:
+    field: state
+    ready:
+    - verified
+    failed:
+    - error
   envelope: certificate
   terraform:
   - digitalocean_certificate
@@ -395,6 +401,10 @@ kinds:
   writeOnly:
   - region
   - url
+  settle:
+    field: status
+    ready:
+    - available
   envelope: image
   terraform:
   - digitalocean_custom_image
@@ -433,6 +443,10 @@ kinds:
   writeOnly:
   - autoscale
   - backup_restore
+  settle:
+    field: status
+    ready:
+    - online
   envelope: database
   terraform:
   - digitalocean_database_cluster
@@ -694,6 +708,10 @@ kinds:
   id:
     param: replica_name
     from: name
+  settle:
+    field: status
+    ready:
+    - online
   envelope: replica
   terraform:
   - digitalocean_database_replica
@@ -781,6 +799,12 @@ kinds:
     from: id
   writeOnly:
   - access_tokens
+  settle:
+    field: status
+    ready:
+    - active
+    failed:
+    - error
   envelope: dedicated_inference
   terraform:
   - digitalocean_dedicated_inference
@@ -925,13 +949,18 @@ kinds:
   - backups
   - ipv6
   - monitoring
-  - names
   - private_networking
   - public_networking
   - ssh_keys
   - user_data
   - volumes
   - with_droplet_agent
+  settle:
+    field: status
+    ready:
+    - active
+    - false
+    - archive
   compare:
     size: slugObject
     region: slugObject
@@ -941,6 +970,7 @@ kinds:
   - digitalocean_droplet
   sample:
     image: ubuntu-20-04-x64
+    name: example.com
     size: s-1vcpu-1gb
   serverFields:
     backup_ids: []
@@ -1018,6 +1048,12 @@ kinds:
   id:
     param: firewall_id
     from: id
+  settle:
+    field: status
+    ready:
+    - succeeded
+    failed:
+    - failed
   envelope: firewall
   terraform:
   - digitalocean_firewall
@@ -1078,6 +1114,12 @@ kinds:
     from: id
   writeOnly:
   - insights
+  settle:
+    field: status.state
+    ready:
+    - running
+    failed:
+    - error
   envelope: kubernetes_cluster
   terraform:
   - digitalocean_kubernetes_cluster
@@ -1149,6 +1191,12 @@ kinds:
   id:
     param: lb_id
     from: id
+  settle:
+    field: status
+    ready:
+    - active
+    failed:
+    - errored
   envelope: load_balancer
   terraform:
   - digitalocean_loadbalancer
@@ -1187,6 +1235,13 @@ kinds:
   - http_port
   - ingress
   - vpc_uuid
+  settle:
+    field: state
+    ready:
+    - running
+    - paused
+    failed:
+    - failed
   envelope: microvm
   terraform:
   - digitalocean_microvm
@@ -1252,6 +1307,12 @@ kinds:
   id:
     param: nfs_id
     from: id
+  settle:
+    field: status
+    ready:
+    - ACTIVE
+    failed:
+    - FAILED
   envelope: share
   terraform:
   - digitalocean_nfs
@@ -1287,6 +1348,12 @@ kinds:
   id:
     param: access_point_id
     from: id
+  settle:
+    field: status
+    ready:
+    - ACCESS_POINT_ACTIVE
+    failed:
+    - ACCESS_POINT_FAILED
   envelope: access_point
   terraform:
   - digitalocean_nfs_access_point
@@ -1750,6 +1817,13 @@ kinds:
   id:
     param: id
     from: id
+  settle:
+    field: state
+    ready:
+    - ACTIVE
+    failed:
+    - ERROR
+    - INVALID
   envelope: vpc_nat_gateway
   terraform:
   - digitalocean_vpc_nat_gateway
@@ -1784,6 +1858,10 @@ kinds:
   id:
     param: vpc_peering_id
     from: id
+  settle:
+    field: status
+    ready:
+    - ACTIVE
   envelope: vpc_peering
   terraform:
   - digitalocean_vpc_peering
@@ -1793,6 +1871,297 @@ kinds:
   serverFields:
     created_at: '2020-03-13T19:20:47.442049222Z'
     status: ACTIVE
+  readiness: fake
+- kind: FloatingIpAssignment
+  group: floating.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: floatingipassignments
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/floating_ips/{floating_ip}/actions
+    request:
+      type: assign
+      droplet_id: "{droplet_id}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  read:
+    method: GET
+    path: /v2/floating_ips/{floating_ip}
+  delete:
+    method: POST
+    path: /v2/floating_ips/{floating_ip}/actions
+    request:
+      type: unassign
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  link:
+    at: droplet
+    key: id
+    one: true
+    field: droplet_id
+  params:
+  - name: floating_ip
+    field: floating_ip
+  envelope: floating_ip
+  terraform:
+  - digitalocean_floating_ip_assignment
+  sample:
+    floating_ip: 45.55.96.48
+    droplet_id: 3164444
+  readiness: fake
+- kind: NfsAttachment
+  group: nfs.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: nfsattachments
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/nfs/{nfs_id}/actions
+    request:
+      type: attach
+      region: "{region}"
+      params:
+        vpc_id: "{vpc_id}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  read:
+    method: GET
+    path: /v2/nfs/{nfs_id}
+    query:
+      region: "{region}"
+  delete:
+    method: POST
+    path: /v2/nfs/{nfs_id}/actions
+    request:
+      type: detach
+      region: "{region}"
+      params:
+        vpc_id: "{vpc_id}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  link:
+    at: vpc_ids
+    field: vpc_id
+  params:
+  - name: nfs_id
+    field: nfs_id
+  envelope: share
+  terraform:
+  - digitalocean_nfs_attachment
+  sample:
+    nfs_id: 0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d
+    vpc_id: 5a4981aa-9653-4bd1-bef5-d6bff52042e4
+    region: atl1
+  readiness: fake
+- kind: ProjectResource
+  group: project.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: projectresources
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/projects/{project_id}/resources
+    request:
+      resources:
+      - "{urn}"
+  read:
+    method: GET
+    path: /v2/projects/{project_id}/resources
+    query:
+      per_page: '200'
+    find:
+      list: resources
+  delete:
+    method: POST
+    path: /v2/projects/default/resources
+    request:
+      resources:
+      - "{urn}"
+  params:
+  - name: project_id
+    field: project_id
+  terraform:
+  - digitalocean_project_resources
+  sample:
+    project_id: 4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679
+    urn: do:droplet:3164444
+  readiness: fake
+- kind: ReservedIpAssignment
+  group: reserved.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: reservedipassignments
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/reserved_ips/{reserved_ip}/actions
+    request:
+      type: assign
+      droplet_id: "{droplet_id}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  read:
+    method: GET
+    path: /v2/reserved_ips/{reserved_ip}
+  delete:
+    method: POST
+    path: /v2/reserved_ips/{reserved_ip}/actions
+    request:
+      type: unassign
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  link:
+    at: droplet
+    key: id
+    one: true
+    field: droplet_id
+  params:
+  - name: reserved_ip
+    field: reserved_ip
+  envelope: reserved_ip
+  terraform:
+  - digitalocean_reserved_ip_assignment
+  sample:
+    reserved_ip: 45.55.96.47
+    droplet_id: 3164444
+  readiness: fake
+- kind: ReservedIpv6Assignment
+  group: reserved.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: reservedipv6assignments
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/reserved_ipv6/{reserved_ipv6}/actions
+    request:
+      type: assign
+      droplet_id: "{droplet_id}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  read:
+    method: GET
+    path: /v2/reserved_ipv6/{reserved_ipv6}
+  delete:
+    method: POST
+    path: /v2/reserved_ipv6/{reserved_ipv6}/actions
+    request:
+      type: unassign
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  link:
+    at: droplet
+    key: id
+    one: true
+    field: droplet_id
+  params:
+  - name: reserved_ipv6
+    field: reserved_ipv6
+  envelope: reserved_ipv6
+  terraform:
+  - digitalocean_reserved_ipv6_assignment
+  sample:
+    reserved_ipv6: 2409:40d0:f7:1017:74b4:3a96:105e:1c4f
+    droplet_id: 3164444
+  readiness: fake
+- kind: VolumeAttachment
+  group: volume.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: volumeattachments
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/volumes/{volume_id}/actions
+    request:
+      type: attach
+      droplet_id: "{droplet_id}"
+      region: "{region}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  read:
+    method: GET
+    path: /v2/volumes/{volume_id}
+  delete:
+    method: POST
+    path: /v2/volumes/{volume_id}/actions
+    request:
+      type: detach
+      droplet_id: "{droplet_id}"
+      region: "{region}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+  link:
+    at: droplet_ids
+    field: droplet_id
+  params:
+  - name: volume_id
+    field: volume_id
+  envelope: volume
+  terraform:
+  - digitalocean_volume_attachment
+  sample:
+    volume_id: 7724db7c-e098-11e5-b522-000f53304e51
+    droplet_id: 3164444
+    region: nyc1
   readiness: fake
 - kind: AgentPlatformAgent
   group: agent.digitalocean.hfl.dev
@@ -2368,40 +2737,6 @@ kinds:
     - GET /v2/snapshots
     - GET DELETE /v2/snapshots/{snapshot_id}
     - GET POST /v2/droplets/autoscale
-- kind: FloatingIpAssignment
-  group: floating.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: floatingipassignments
-  shape: crud
-  create:
-    method: POST
-    path: /v2/floating_ips
-  read:
-    method: GET
-    path: /v2/floating_ips/{floating_ip}
-  delete:
-    method: DELETE
-    path: /v2/floating_ips/{floating_ip}
-  params:
-  - name: floating_ip
-    field: floating_ip
-  terraform:
-  - digitalocean_floating_ip_assignment
-  sample:
-    droplet_id: 1
-    floating_ip: example-floating-ip
-    ipAddress: example-ipAddress
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Assigned and unassigned by a floating IP action (POST /v2/floating_ips/{floating_ip}/actions); no kind shape for it yet."
-    - "path: the best match /v2/floating_ips lacks the words assignment, ip; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/floating_ips/{floating_ip}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/floating_ips/{floating_ip} is FloatingIp's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: ipAddress"
-    candidates:
-    - GET POST /v2/floating_ips/{floating_ip}/actions
-    - GET /v2/floating_ips/{floating_ip}/actions/{action_id}
 - kind: MicrovmCheckpoint
   group: microvm.digitalocean.hfl.dev
   version: v1alpha1
@@ -2470,46 +2805,6 @@ kinds:
     - POST /v2/microvms/{microvm_id}/urls
     - GET PUT /v2/microvms/{microvm_id}/files
     - DELETE /v2/microvms/{microvm_id}/urls/{url_id}
-- kind: NfsAttachment
-  group: nfs.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: nfsattachments
-  shape: crud
-  create:
-    method: POST
-    path: /v2/nfs
-  read:
-    method: GET
-    path: /v2/nfs/{nfs_id}
-  delete:
-    method: DELETE
-    path: /v2/nfs/{nfs_id}
-  params:
-  - name: nfs_id
-    field: nfs_id
-  terraform:
-  - digitalocean_nfs_attachment
-  sample:
-    name: example-name
-    nfs_id: example-nfs-id
-    region: example-region
-    shareId: example-shareId
-    size_gib: 1
-    vpcId: example-vpcId
-    vpc_ids: []
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Attached and detached by an NFS action (POST /v2/nfs/{nfs_id}/actions); no kind shape for it yet."
-    - "path: the best match /v2/nfs lacks the words attachment; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/nfs/{nfs_id}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/nfs/{nfs_id} is Nfs's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: shareId, vpcId"
-    candidates:
-    - GET /v2/nfs/snapshots
-    - GET DELETE /v2/nfs/snapshots/{nfs_snapshot_id}
-    - POST /v2/nfs/{nfs_id}/actions
-    - GET DELETE /v2/nfs/access_points/{access_point_id}
 - kind: NfsSnapshot
   group: nfs.digitalocean.hfl.dev
   version: v1alpha1
@@ -2544,111 +2839,6 @@ kinds:
     - GET DELETE /v2/nfs/{nfs_id}
     - GET /v2/snapshots
     - GET DELETE /v2/snapshots/{snapshot_id}
-- kind: ProjectResources
-  group: project.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: projectresourceses
-  shape: crud
-  create:
-    method: POST
-    path: /v2/projects/{project_id}/resources
-  read:
-    method: GET
-    path: /v2/projects/{project_id}/resources
-  params:
-  - name: project_id
-    field: project_id
-  terraform:
-  - digitalocean_project_resources
-  sample:
-    project_id: example-project-id
-    resources: []
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Resources are assigned to a project by POST /v2/projects/{project_id}/resources and listed by its GET; there is no call that removes one (it moves to another project); no kind shape for it yet."
-    - "create: no POST on a collection; POST /v2/projects/{project_id}/resources is the item path's own (an action?)"
-    - "update: no PUT or PATCH on /v2/projects/{project_id}/resources: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /v2/projects/{project_id}/resources (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    candidates:
-    - GET POST /v2/projects/default/resources
-    - GET POST /v2/projects
-    - GET PUT PATCH DELETE /v2/projects/{project_id}
-    - GET PUT PATCH /v2/projects/default
-    - POST DELETE /v2/tags/{tag_id}/resources
-- kind: ReservedIpAssignment
-  group: reserved.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: reservedipassignments
-  shape: crud
-  create:
-    method: POST
-    path: /v2/reserved_ips
-  read:
-    method: GET
-    path: /v2/reserved_ips/{reserved_ip}
-  delete:
-    method: DELETE
-    path: /v2/reserved_ips/{reserved_ip}
-  params:
-  - name: reserved_ip
-    field: reserved_ip
-  terraform:
-  - digitalocean_reserved_ip_assignment
-  sample:
-    droplet_id: 1
-    ipAddress: example-ipAddress
-    reserved_ip: example-reserved-ip
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Assigned and unassigned by a reserved IP action (POST /v2/reserved_ips/{reserved_ip}/actions); no kind shape for it yet."
-    - "path: the best match /v2/reserved_ips lacks the words assignment, ip; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/reserved_ips/{reserved_ip}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/reserved_ips/{reserved_ip} is ReservedIp's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: ipAddress"
-    candidates:
-    - GET POST /v2/reserved_ipv6
-    - GET DELETE /v2/reserved_ipv6/{reserved_ipv6}
-    - GET POST /v2/reserved_ips/{reserved_ip}/actions
-    - GET /v2/reserved_ips/{reserved_ip}/actions/{action_id}
-- kind: ReservedIpv6Assignment
-  group: reserved.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: reservedipv6assignments
-  shape: crud
-  create:
-    method: POST
-    path: /v2/reserved_ipv6
-  read:
-    method: GET
-    path: /v2/reserved_ipv6/{reserved_ipv6}
-  delete:
-    method: DELETE
-    path: /v2/reserved_ipv6/{reserved_ipv6}
-  params:
-  - name: reserved_ipv6
-    field: reserved_ipv6
-  terraform:
-  - digitalocean_reserved_ipv6_assignment
-  sample:
-    dropletId: 1
-    ip: example-ip
-    region_slug: example-region-slug
-    reserved_ipv6: example-reserved-ipv6
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Assigned and unassigned by a reserved IPv6 action (POST /v2/reserved_ipv6/{reserved_ipv6}/actions); no kind shape for it yet."
-    - "path: the best match /v2/reserved_ipv6 lacks the words assignment; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/reserved_ipv6/{reserved_ipv6}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/reserved_ipv6/{reserved_ipv6} is ReservedIpv6's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: dropletId, ip"
-    candidates:
-    - POST /v2/reserved_ipv6/{reserved_ipv6}/actions
-    - GET POST /v2/reserved_ips
-    - GET DELETE /v2/reserved_ips/{reserved_ip}
-    - GET POST /v2/reserved_ips/{reserved_ip}/actions
 - kind: SpacesKey
   group: spaces.digitalocean.hfl.dev
   version: v1alpha1
@@ -2684,41 +2874,3 @@ kinds:
     - GET PUT DELETE /v2/account/keys/{ssh_key_identifier}
     - GET POST /v2/functions/namespaces/{namespace_id}/keys
     - PUT DELETE /v2/functions/namespaces/{namespace_id}/keys/{key_id}
-- kind: VolumeAttachment
-  group: volume.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: volumeattachments
-  shape: crud
-  create:
-    method: POST
-    path: /v2/volumes
-  read:
-    method: GET
-    path: /v2/volumes/{volume_id}
-  delete:
-    method: DELETE
-    path: /v2/volumes/{volume_id}
-  params:
-  - name: volume_id
-    field: volume_id
-  terraform:
-  - digitalocean_volume_attachment
-  sample:
-    dropletId: 1
-    name: example-name
-    region: ams1
-    size_gigabytes: 1
-    volume_id: example-volume-id
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Attached and detached by a volume action (POST /v2/volumes/{volume_id}/actions, type attach or detach), not a resource of its own; no kind shape for it yet."
-    - "path: the best match /v2/volumes lacks the words attachment; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/volumes/{volume_id}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/volumes/{volume_id} is Volume's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: dropletId"
-    candidates:
-    - GET POST /v2/volumes/{volume_id}/actions
-    - GET POST /v2/volumes/{volume_id}/snapshots
-    - GET DELETE /v2/volumes/snapshots/{snapshot_id}
-    - GET /v2/volumes/{volume_id}/actions/{action_id}

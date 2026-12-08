@@ -1,0 +1,33 @@
+# A reserved IPv6 assigned to a Droplet: POST /v2/reserved_ipv6/{reserved_ipv6}/actions with
+# type assign (unassign to undo), each answering an action read at
+# /v2/actions/{id} until it is completed; read back as the reserved IPv6's
+# droplet.
+terraform: [digitalocean_reserved_ipv6_assignment]
+kind: ReservedIpv6Assignment
+group: reserved
+shape: assoc
+params:
+  reserved_ipv6:
+    type: string
+    description: A reserved IPv6 address.
+fields:
+  droplet_id:
+    type: integer
+    description: The ID of the Droplet that the reserved IPv6 will be assigned to.
+required: [droplet_id]
+envelope: reserved_ipv6
+link: {at: droplet, key: id, one: true, field: droplet_id}
+create:
+  method: POST
+  path: /v2/reserved_ipv6/{reserved_ipv6}/actions
+  request: {type: assign, droplet_id: "{droplet_id}"}
+  await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+read:
+  method: GET
+  path: /v2/reserved_ipv6/{reserved_ipv6}
+delete:
+  method: POST
+  path: /v2/reserved_ipv6/{reserved_ipv6}/actions
+  request: {type: unassign}
+  await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+sample: {reserved_ipv6: "2409:40d0:f7:1017:74b4:3a96:105e:1c4f", droplet_id: 3164444}

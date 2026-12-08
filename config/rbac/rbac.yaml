@@ -103,7 +103,7 @@ rules:
   - nfses
   - nfssnapshots
   - partnerattachments
-  - projectresourceses
+  - projectresources
   - projects
   - records
   - reservedipassignments
@@ -216,7 +216,7 @@ rules:
   - nfses/status
   - nfssnapshots/status
   - partnerattachments/status
-  - projectresourceses/status
+  - projectresources/status
   - projects/status
   - records/status
   - reservedipassignments/status
@@ -327,7 +327,7 @@ rules:
   - nfses/finalizers
   - nfssnapshots/finalizers
   - partnerattachments/finalizers
-  - projectresourceses/finalizers
+  - projectresources/finalizers
   - projects/finalizers
   - records/finalizers
   - reservedipassignments/finalizers

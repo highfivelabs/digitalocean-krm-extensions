@@ -126,11 +126,6 @@ spec:
               public_networking:
                 description: An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigne
                 type: boolean
-              names:
-                description: An array of human human-readable strings you wish to use when displaying the Droplet name. Each name, if set to a domain name managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. Each name set during creation will also determine the hostname for the Droplet in its internal configuration.
-                type: array
-                items:
-                  type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -171,6 +166,8 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.size) || (has(self.fieldRefs) && 'size' in self.fieldRefs) || (has(self.secretRefs) && 'size' in self.secretRefs)
               message: spec.size is required (or set it from spec.fieldRefs.size or spec.secretRefs.size)
             required:

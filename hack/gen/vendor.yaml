@@ -20,9 +20,11 @@ specs:
 # so do some request bodies.
 envelope:
   auto: true
-# Kinds written by hand go in hack/gen/kinds/*.yaml, with
-# `handwritten: {dir: kinds}` here; there are none yet (krmgen refuses the
-# option with no files).
+# Kinds written by hand, in hack/gen/kinds/*.yaml: links made and undone
+# by an action (a POST to .../actions with a type) and read back on the
+# parent (a volume's droplet_ids, a reserved IP's droplet), and a project's
+# resources.
+handwritten: {dir: kinds}
 # Terraform types that will not be kinds (README "Not covered", generated).
 hardBlocks:
   digitalocean_spaces_bucket: >-
@@ -38,31 +40,10 @@ hardBlocks:
   digitalocean_spaces_bucket_policy: >-
     Spaces' S3-compatible API, as digitalocean_spaces_bucket.
 draftNotes:
-  # Made and undone by an action (a POST to .../actions with a type), which
-  # the runtime has no shape for yet: written by hand later.
-  digitalocean_volume_attachment: >-
-    Attached and detached by a volume action (POST /v2/volumes/{volume_id}/actions,
-    type attach or detach), not a resource of its own; no kind shape for it yet.
-  digitalocean_reserved_ip_assignment: >-
-    Assigned and unassigned by a reserved IP action (POST
-    /v2/reserved_ips/{reserved_ip}/actions); no kind shape for it yet.
-  digitalocean_floating_ip_assignment: >-
-    Assigned and unassigned by a floating IP action (POST
-    /v2/floating_ips/{floating_ip}/actions); no kind shape for it yet.
-  digitalocean_reserved_ipv6_assignment: >-
-    Assigned and unassigned by a reserved IPv6 action (POST
-    /v2/reserved_ipv6/{reserved_ipv6}/actions); no kind shape for it yet.
-  digitalocean_project_resources: >-
-    Resources are assigned to a project by POST /v2/projects/{project_id}/resources
-    and listed by its GET; there is no call that removes one (it moves to
-    another project); no kind shape for it yet.
   digitalocean_droplet_snapshot: >-
     Made by a Droplet action (POST /v2/droplets/{droplet_id}/actions, type
     snapshot), read and deleted as a snapshot (/v2/snapshots/{snapshot_id});
     no kind shape for a create by action yet.
-  digitalocean_nfs_attachment: >-
-    Attached and detached by an NFS action (POST /v2/nfs/{nfs_id}/actions);
-    no kind shape for it yet.
   digitalocean_nfs_snapshot: >-
     Made by an NFS action (POST /v2/nfs/{nfs_id}/actions, type snapshot),
     read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}; no kind shape
@@ -147,6 +128,28 @@ overrides:
         path: /v2/volumes/{volume_id}/actions
         request: {type: resize, size_gigabytes: "{size_gigabytes}", region: "{region}"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+  # Made (or changed) after the call answers: Ready only once a read's
+  # status is one of ready (a droplet's create answers status new, and it is
+  # active later); the statuses are the spec's enum.
+  settle:
+    /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
+    /v2/databases/{database_cluster_uuid}: {field: status, ready: [online]}
+    /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: {field: status, ready: [online]}
+    /v2/kubernetes/clusters/{cluster_id}: {field: status.state, ready: [running], failed: [error]}
+    /v2/load_balancers/{lb_id}: {field: status, ready: [active], failed: [errored]}
+    /v2/nfs/{nfs_id}: {field: status, ready: [ACTIVE], failed: [FAILED]}
+    /v2/nfs/access_points/{access_point_id}: {field: status, ready: [ACCESS_POINT_ACTIVE], failed: [ACCESS_POINT_FAILED]}
+    /v2/vpc_nat_gateways/{id}: {field: state, ready: [ACTIVE], failed: [ERROR, INVALID]}
+    /v2/vpc_peerings/{vpc_peering_id}: {field: status, ready: [ACTIVE]}
+    /v2/certificates/{certificate_id}: {field: state, ready: [verified], failed: [error]}
+    /v2/firewalls/{firewall_id}: {field: status, ready: [succeeded], failed: [failed]}
+    /v2/images/{image_id}: {field: status, ready: [available]}
+    /v2/microvms/{microvm_id}: {field: state, ready: [running, paused], failed: [failed]}
+    /v2/dedicated-inferences/{dedicated_inference_id}: {field: status, ready: [active], failed: [error]}
+  # A droplet's create takes one droplet ({"name": ...}) or several
+  # ({"names": [...]}); a Droplet is one.
+  variants:
+    /v2/droplets/{droplet_id}: name
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}

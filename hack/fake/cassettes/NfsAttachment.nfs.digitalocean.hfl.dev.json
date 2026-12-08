@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/nfs/0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d?region=atl1",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/nfs/0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d/actions",
+      "body": "{\"params\":{\"vpc_id\":\"5a4981aa-9653-4bd1-bef5-d6bff52042e4\"},\"region\":\"atl1\",\"type\":\"attach\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000006,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/actions/990000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000006\",\"status\":\"completed\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/nfs/0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d?region=atl1",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"share\":{\"vpc_ids\":[\"5a4981aa-9653-4bd1-bef5-d6bff52042e4\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/nfs/0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d?region=atl1",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"share\":{\"vpc_ids\":[\"5a4981aa-9653-4bd1-bef5-d6bff52042e4\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/nfs/0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d/actions",
+      "body": "{\"params\":{\"vpc_id\":\"5a4981aa-9653-4bd1-bef5-d6bff52042e4\"},\"region\":\"atl1\",\"type\":\"detach\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000007,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/actions/990000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000007\",\"status\":\"completed\"}}\n"
+    }
+  ]
+}

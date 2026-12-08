@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/volumes/7724db7c-e098-11e5-b522-000f53304e51",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/volumes/7724db7c-e098-11e5-b522-000f53304e51/actions",
+      "body": "{\"droplet_id\":3164444,\"region\":\"nyc1\",\"type\":\"attach\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000012,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/actions/990000012",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000012\",\"status\":\"completed\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/volumes/7724db7c-e098-11e5-b522-000f53304e51",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"droplet_ids\":[3164444]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/volumes/7724db7c-e098-11e5-b522-000f53304e51",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"droplet_ids\":[3164444]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/volumes/7724db7c-e098-11e5-b522-000f53304e51/actions",
+      "body": "{\"droplet_id\":3164444,\"region\":\"nyc1\",\"type\":\"detach\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000013,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/actions/990000013",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000013\",\"status\":\"completed\"}}\n"
+    }
+  ]
+}
