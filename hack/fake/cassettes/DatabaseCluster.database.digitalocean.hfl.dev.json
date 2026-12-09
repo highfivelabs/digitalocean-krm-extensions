@@ -1,30 +1,33 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
       "path": "/v2/databases",
-      "body": "{\"engine\":\"mysql\",\"name\":\"backend\",\"num_nodes\":2,\"region\":\"nyc3\",\"size\":\"db-s-2vcpu-4gb\"}",
+      "body": "{\"engine\":\"pg\",\"name\":\"{{name}}\",\"num_nodes\":1,\"region\":\"nyc3\",\"size\":\"db-s-1vcpu-1gb\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"database\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"db_names\":[],\"engine\":\"mysql\",\"id\":270000009,\"metrics_endpoints\":[],\"name\":\"backend\",\"num_nodes\":2,\"region\":\"nyc3\",\"semantic_version\":\"8.0.28\",\"size\":\"db-s-2vcpu-4gb\",\"status\":\"online\",\"users\":[],\"version_end_of_availability\":\"2023-05-09T00:00:00Z\",\"version_end_of_life\":\"2023-11-09T00:00:00Z\"}}\n"
+      "response": "{\"database\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"db_names\":[],\"engine\":\"pg\",\"id\":270000013,\"metrics_endpoints\":[],\"name\":\"{{name}}\",\"num_nodes\":1,\"region\":\"nyc3\",\"semantic_version\":\"8.0.28\",\"size\":\"db-s-1vcpu-1gb\",\"status\":\"online\",\"users\":[],\"version_end_of_availability\":\"2023-05-09T00:00:00Z\",\"version_end_of_life\":\"2023-11-09T00:00:00Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/databases/270000009",
+      "path": "/v2/databases/270000013",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"database\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"db_names\":[],\"engine\":\"mysql\",\"id\":270000009,\"metrics_endpoints\":[],\"name\":\"backend\",\"num_nodes\":2,\"region\":\"nyc3\",\"semantic_version\":\"8.0.28\",\"size\":\"db-s-2vcpu-4gb\",\"status\":\"online\",\"users\":[],\"version_end_of_availability\":\"2023-05-09T00:00:00Z\",\"version_end_of_life\":\"2023-11-09T00:00:00Z\"}}\n"
+      "response": "{\"database\":{\"created_at\":\"2019-01-11T18:37:36Z\",\"db_names\":[],\"engine\":\"pg\",\"id\":270000013,\"metrics_endpoints\":[],\"name\":\"{{name}}\",\"num_nodes\":1,\"region\":\"nyc3\",\"semantic_version\":\"8.0.28\",\"size\":\"db-s-1vcpu-1gb\",\"status\":\"online\",\"users\":[],\"version_end_of_availability\":\"2023-05-09T00:00:00Z\",\"version_end_of_life\":\"2023-11-09T00:00:00Z\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/databases/270000009",
+      "path": "/v2/databases/270000013",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/databases/270000009",
+      "path": "/v2/databases/270000013",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

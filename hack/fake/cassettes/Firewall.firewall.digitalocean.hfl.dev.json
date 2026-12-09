@@ -5,78 +5,78 @@
     {
       "method": "POST",
       "path": "/v2/firewalls",
-      "body": "{\"name\":\"firewall\"}",
+      "body": "{\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"firewall\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"firewall\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"firewall\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/firewalls/270000013",
-      "body": "{\"name\":\"changed-name\"}",
+      "path": "/v2/firewalls/270000005",
+      "body": "{\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"changed-name\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-2\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"changed-name\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-2\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/firewalls/270000013",
-      "body": "{\"name\":\"hfl-live-drift\"}",
+      "path": "/v2/firewalls/270000005",
+      "body": "{\"name\":\"{{name}}-3\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"hfl-live-drift\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-3\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"hfl-live-drift\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-3\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/firewalls/270000013",
-      "body": "{\"name\":\"changed-name\"}",
+      "path": "/v2/firewalls/270000005",
+      "body": "{\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-2\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"changed-name\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-2\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000013,\"name\":\"changed-name\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
+      "response": "{\"firewall\":{\"created_at\":\"2020-05-23T21:24:00Z\",\"id\":270000005,\"inbound_rules\":[{\"ports\":\"22\",\"protocol\":\"tcp\",\"sources\":{\"addresses\":[\"192.0.2.0/24\"]}}],\"name\":\"{{name}}-2\",\"pending_changes\":[],\"status\":\"succeeded\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/firewalls/270000013",
+      "path": "/v2/firewalls/270000005",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

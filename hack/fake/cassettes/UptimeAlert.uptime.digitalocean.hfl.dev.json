@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,75 +11,75 @@
       "body": "{\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"Landing page degraded performance\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "body": "{\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"hfl-live-drift\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"hfl-live-drift\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"hfl-live-drift\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"hfl-live-drift\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "body": "{\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert\":{\"id\":270000028,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
+      "response": "{\"alert\":{\"id\":270000030,\"name\":\"changed-name\",\"notifications\":{\"email\":[],\"slack\":[]},\"period\":\"2m\",\"type\":\"latency\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/example-check-id/alerts/270000028",
+      "path": "/v2/uptime/checks/example-check-id/alerts/270000030",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

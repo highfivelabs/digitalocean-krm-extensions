@@ -5,26 +5,26 @@
     {
       "method": "POST",
       "path": "/v2/reserved_ips",
-      "body": "{\"region\":\"example-region\"}",
+      "body": "{\"region\":\"nyc3\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"reserved_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000025,\"locked\":true,\"region\":\"example-region\"}}\n"
+      "response": "{\"reserved_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000010,\"locked\":true,\"region\":\"nyc3\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/reserved_ips/270000025",
+      "path": "/v2/reserved_ips/270000010",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"reserved_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000025,\"locked\":true,\"region\":\"example-region\"}}\n"
+      "response": "{\"reserved_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000010,\"locked\":true,\"region\":\"nyc3\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/reserved_ips/270000025",
+      "path": "/v2/reserved_ips/270000010",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/reserved_ips/270000025",
+      "path": "/v2/reserved_ips/270000010",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
