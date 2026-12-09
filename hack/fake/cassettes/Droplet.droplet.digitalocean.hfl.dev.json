@@ -5,29 +5,29 @@
     {
       "method": "POST",
       "path": "/v2/droplets",
-      "body": "{\"image\":\"ubuntu-20-04-x64\",\"name\":\"example.com\",\"size\":\"s-1vcpu-1gb\"}",
+      "body": "{\"image\":\"ubuntu-24-04-x64\",\"name\":\"{{name}}\",\"region\":\"nyc3\",\"size\":\"s-1vcpu-512mb-10gb\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"example.com\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"example.com\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"example.com\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "POST",
-      "path": "/v2/droplets/270000011/actions",
-      "body": "{\"name\":\"changed-name\",\"type\":\"rename\"}",
+      "path": "/v2/droplets/270000007/actions",
+      "body": "{\"name\":\"{{name}}-2\",\"type\":\"rename\"}",
       "status": 201,
       "contentType": "application/json",
       "response": "{\"action\":{\"id\":990000001,\"status\":\"in-progress\"}}\n"
@@ -41,29 +41,29 @@
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"changed-name\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}-2\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"changed-name\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}-2\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"changed-name\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}-2\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "POST",
-      "path": "/v2/droplets/270000011/actions",
-      "body": "{\"name\":\"hfl-live-drift\",\"type\":\"rename\"}",
+      "path": "/v2/droplets/270000007/actions",
+      "body": "{\"name\":\"{{name}}-3\",\"type\":\"rename\"}",
       "status": 201,
       "contentType": "application/json",
       "response": "{\"action\":{\"id\":990000002,\"status\":\"in-progress\"}}\n"
@@ -77,15 +77,15 @@
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"hfl-live-drift\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}-3\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "POST",
-      "path": "/v2/droplets/270000011/actions",
-      "body": "{\"name\":\"changed-name\",\"type\":\"rename\"}",
+      "path": "/v2/droplets/270000007/actions",
+      "body": "{\"name\":\"{{name}}-2\",\"type\":\"rename\"}",
       "status": 201,
       "contentType": "application/json",
       "response": "{\"action\":{\"id\":990000003,\"status\":\"in-progress\"}}\n"
@@ -99,26 +99,26 @@
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"changed-name\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}-2\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000011,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-20-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"changed-name\",\"networks\":{},\"next_backup_window\":{},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-1gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
+      "response": "{\"droplet\":{\"backup_ids\":[],\"created_at\":\"2020-07-21T18:37:44Z\",\"disk\":25,\"disk_info\":[],\"features\":[],\"gpu_info\":{},\"id\":270000007,\"image\":{\"id\":\"1\",\"slug\":\"ubuntu-24-04-x64\"},\"kernel\":{},\"locked\":false,\"memory\":1024,\"name\":\"{{name}}-2\",\"networks\":{},\"next_backup_window\":{},\"region\":{\"id\":\"1\",\"slug\":\"nyc3\"},\"size\":{\"id\":\"1\",\"slug\":\"s-1vcpu-512mb-10gb\"},\"size_slug\":\"s-1vcpu-1gb\",\"snapshot_ids\":[],\"status\":\"active\",\"vcpus\":1,\"volume_ids\":[]}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/droplets/270000011",
+      "path": "/v2/droplets/270000007",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

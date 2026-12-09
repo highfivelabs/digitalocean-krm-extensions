@@ -8,8 +8,131 @@
 # How it works and what the {{...}} templates mean: krm-rest-runtime
 # docs/live.md.
 #
-# No live DigitalOcean account yet: no kind is run live, and none is listed.
+# A dedicated test account. Kinds run cheapest first: the free ones, then
+# those billed by the hour (each deleted as soon as its kind finishes), then
+# one Kubernetes cluster and one database cluster, both the smallest. A whole
+# pass costs well under a dollar. The krm-live workflow takes at most ten
+# kinds a run, so a pass from a pull request is two runs (kinds=...).
 secret: krm-live-digitalocean   # JSON: {"token": "<personal access token>"}
 target: api.digitalocean.com
+redactFields: [owner_uuid, owner_id]   # the account's own identifiers
 
-kinds: []
+before:
+# The first VPC made in a region becomes its default, which cannot be
+# deleted. Make sure nyc3 has one, so no test VPC is ever it (a 422 means the
+# name is taken: it is already there). It is free and is never swept.
+- {method: POST, path: /v2/vpcs, body: {name: default-nyc3, region: nyc3}, ok: [422]}
+
+# Dependents first: a VPC is only deleted once nothing is in it. Reserved and
+# floating IPs have no name, so no sweep finds them: if a run is killed during
+# those two kinds, release them in the console.
+sweep:
+- {list: "/v2/kubernetes/clusters?per_page=200", items: kubernetes_clusters, name: name, id: id, delete: "/v2/kubernetes/clusters/{id}"}
+- {list: "/v2/databases?per_page=200", items: databases, name: name, id: id, delete: "/v2/databases/{id}"}
+- {list: "/v2/load_balancers?per_page=200", items: load_balancers, name: name, id: id, delete: "/v2/load_balancers/{id}"}
+- {list: "/v2/droplets?per_page=200", items: droplets, name: name, id: id, delete: "/v2/droplets/{id}"}
+- {list: "/v2/volumes?per_page=200", items: volumes, name: name, id: id, delete: "/v2/volumes/{id}"}
+- {list: "/v2/firewalls?per_page=200", items: firewalls, name: name, id: id, delete: "/v2/firewalls/{id}"}
+- {list: "/v2/certificates?per_page=200", items: certificates, name: name, id: id, delete: "/v2/certificates/{id}"}
+- {list: "/v2/domains?per_page=200", items: domains, name: name, delete: "/v2/domains/{id}"}
+- {list: "/v2/projects?per_page=200", items: projects, name: name, id: id, delete: "/v2/projects/{id}"}
+- {list: "/v2/vpcs?per_page=200", items: vpcs, name: name, id: id, delete: "/v2/vpcs/{id}"}
+- {list: "/v2/account/keys?per_page=200", items: ssh_keys, name: name, id: id, delete: "/v2/account/keys/{id}"}
+- {list: "/v2/tags?per_page=200", items: tags, name: name, delete: "/v2/tags/{id}"}
+
+kinds:
+# Free.
+- kind: Tag
+  replaceSample: true
+  spec: {name: "{{name}}"}
+
+- kind: SshKey
+  replaceSample: true
+  # A throwaway key: its private half was never kept.
+  spec: {name: "{{name}}", public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAVtmLLl9SlOSCN3ftbgseyng1LzFzAZI+87kOD2IQg4 hfl-live"}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-3"
+
+- kind: Domain
+  replaceSample: true
+  spec: {name: "{{name}}.example.com"}
+
+- kind: Record
+  replaceSample: true
+  before:
+  - {method: POST, path: /v2/domains, body: {name: "{{name}}.example.com"}}
+  after:
+  - {method: DELETE, path: "/v2/domains/{{name}}.example.com", ok: [404]}
+  spec: {domainName: "{{name}}.example.com", type: TXT, name: "{{name}}", data: hfl-live, ttl: 600}
+  change: {data: hfl-live-2}
+  drift: hfl-live-3
+
+- kind: Project
+  replaceSample: true
+  spec: {name: "{{name}}", purpose: Service or API, description: hfl-live}
+  change: {description: hfl-live-2}
+  drift: hfl-live-3
+
+- kind: Vpc
+  replaceSample: true
+  spec: {name: "{{name}}", region: nyc3, description: hfl-live}
+  change: {description: hfl-live-2}
+  drift: hfl-live-3
+
+- kind: Firewall
+  replaceSample: true
+  spec: {name: "{{name}}", inbound_rules: [{protocol: tcp, ports: "22", sources: {addresses: [192.0.2.0/24]}}]}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-3"
+
+- kind: Certificate
+  replaceSample: true
+  # A self-signed pair live_test.go makes for each run; nothing is stored.
+  spec: {name: "{{name}}", type: custom, private_key: "{{env:HFL_LIVE_TLS_KEY}}", leaf_certificate: "{{env:HFL_LIVE_TLS_CERT}}"}
+
+# Billed by the hour.
+- kind: Droplet
+  replaceSample: true
+  spec: {name: "{{name}}", region: nyc3, size: s-1vcpu-512mb-10gb, image: ubuntu-24-04-x64}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-3"
+  busyWait: 5m
+  deleteWait: 5m
+
+- kind: Volume
+  replaceSample: true
+  spec: {name: "{{name}}", region: nyc3, size_gigabytes: 1}
+  change: {size_gigabytes: 2}
+  noDrift: a volume cannot be made smaller, so a larger one is not put back
+
+- kind: FloatingIp
+  replaceSample: true
+  spec: {region: nyc3}
+
+- kind: ReservedIp
+  replaceSample: true
+  spec: {region: nyc3}
+
+- kind: Loadbalancer
+  replaceSample: true
+  spec: {name: "{{name}}", region: nyc3, size_unit: 1, forwarding_rules: [{entry_protocol: http, entry_port: 80, target_protocol: http, target_port: 80}]}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-3"
+  busyWait: 10m
+  deleteWait: 5m
+
+# One run each, the smallest.
+- kind: KubernetesCluster
+  replaceSample: true
+  before:
+  - {method: GET, path: /v2/kubernetes/options, save: {k8sVersion: options/versions/0/slug}}
+  spec: {name: "{{name}}", region: nyc3, version: "{{var:k8sVersion}}", node_pools: [{name: "{{name}}-pool", size: s-1vcpu-2gb, count: 1}]}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-3"
+  busyWait: 10m
+  deleteWait: 10m
+
+- kind: DatabaseCluster
+  replaceSample: true
+  spec: {name: "{{name}}", engine: pg, num_nodes: 1, region: nyc3, size: db-s-1vcpu-1gb, writeSecretRef: {name: "{{name}}"}}
+  deleteWait: 5m

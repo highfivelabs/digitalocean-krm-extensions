@@ -5,26 +5,26 @@
     {
       "method": "POST",
       "path": "/v2/certificates",
-      "body": "{\"name\":\"web-cert-01\"}",
+      "body": "{\"leaf_certificate\":\"{{env:HFL_LIVE_TLS_CERT}}\",\"name\":\"{{name}}\",\"private_key\":\"{{env:HFL_LIVE_TLS_KEY}}\",\"type\":\"custom\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"certificate\":{\"created_at\":\"2017-02-08T16:02:37Z\",\"id\":270000007,\"name\":\"web-cert-01\",\"not_after\":\"2017-02-22T00:23:00Z\",\"sha1_fingerprint\":\"dfcc9f57d86bf58e321c2c6c31c7a971be244ac7\",\"state\":\"verified\"}}\n"
+      "response": "{\"certificate\":{\"created_at\":\"2017-02-08T16:02:37Z\",\"id\":270000006,\"name\":\"{{name}}\",\"not_after\":\"2017-02-22T00:23:00Z\",\"sha1_fingerprint\":\"dfcc9f57d86bf58e321c2c6c31c7a971be244ac7\",\"state\":\"verified\",\"type\":\"custom\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/certificates/270000007",
+      "path": "/v2/certificates/270000006",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"certificate\":{\"created_at\":\"2017-02-08T16:02:37Z\",\"id\":270000007,\"name\":\"web-cert-01\",\"not_after\":\"2017-02-22T00:23:00Z\",\"sha1_fingerprint\":\"dfcc9f57d86bf58e321c2c6c31c7a971be244ac7\",\"state\":\"verified\"}}\n"
+      "response": "{\"certificate\":{\"created_at\":\"2017-02-08T16:02:37Z\",\"id\":270000006,\"name\":\"{{name}}\",\"not_after\":\"2017-02-22T00:23:00Z\",\"sha1_fingerprint\":\"dfcc9f57d86bf58e321c2c6c31c7a971be244ac7\",\"state\":\"verified\",\"type\":\"custom\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/certificates/270000007",
+      "path": "/v2/certificates/270000006",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/certificates/270000007",
+      "path": "/v2/certificates/270000006",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
