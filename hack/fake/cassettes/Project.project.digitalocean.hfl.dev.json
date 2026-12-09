@@ -5,78 +5,78 @@
     {
       "method": "POST",
       "path": "/v2/projects",
-      "body": "{\"name\":\"my-web-api\",\"purpose\":\"Service or API\"}",
+      "body": "{\"description\":\"hfl-live\",\"name\":\"{{name}}\",\"purpose\":\"Service or API\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"my-web-api\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"my-web-api\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"my-web-api\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/projects/270000030",
-      "body": "{\"name\":\"changed-name\",\"purpose\":\"Service or API\"}",
+      "path": "/v2/projects/270000003",
+      "body": "{\"description\":\"hfl-live-2\",\"name\":\"{{name}}\",\"purpose\":\"Service or API\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"changed-name\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live-2\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"changed-name\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live-2\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/projects/270000030",
-      "body": "{\"name\":\"hfl-live-drift\"}",
+      "path": "/v2/projects/270000003",
+      "body": "{\"description\":\"hfl-live-3\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"hfl-live-drift\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live-3\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"hfl-live-drift\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live-3\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/projects/270000030",
-      "body": "{\"name\":\"changed-name\",\"purpose\":\"Service or API\"}",
+      "path": "/v2/projects/270000003",
+      "body": "{\"description\":\"hfl-live-2\",\"name\":\"{{name}}\",\"purpose\":\"Service or API\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"changed-name\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live-2\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"id\":270000030,\"is_default\":false,\"name\":\"changed-name\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
+      "response": "{\"project\":{\"created_at\":\"2018-09-27T20:10:35Z\",\"description\":\"hfl-live-2\",\"id\":270000003,\"is_default\":false,\"name\":\"{{name}}\",\"owner_id\":258992,\"owner_uuid\":\"99525febec065ca37b2ffe4f852fd2b2581895e7\",\"purpose\":\"Service or API\",\"updated_at\":\"2018-09-27T20:10:35Z\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/projects/270000030",
+      "path": "/v2/projects/270000003",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

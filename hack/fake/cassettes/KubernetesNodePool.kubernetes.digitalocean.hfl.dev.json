@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,75 +11,75 @@
       "body": "{\"count\":3,\"name\":\"frontend-pool\",\"size\":\"s-1vcpu-2gb\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"frontend-pool\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"frontend-pool\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"frontend-pool\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"frontend-pool\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"frontend-pool\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"frontend-pool\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "body": "{\"count\":3,\"name\":\"changed-name\",\"size\":\"s-1vcpu-2gb\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"hfl-live-drift\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"hfl-live-drift\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"hfl-live-drift\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"hfl-live-drift\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "body": "{\"count\":3,\"name\":\"changed-name\",\"size\":\"s-1vcpu-2gb\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"node_pool\":{\"count\":3,\"id\":270000021,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
+      "response": "{\"node_pool\":{\"count\":3,\"id\":270000028,\"name\":\"changed-name\",\"nodes\":[],\"size\":\"s-1vcpu-2gb\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000021",
+      "path": "/v2/kubernetes/clusters/example-cluster-id/node_pools/270000028",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

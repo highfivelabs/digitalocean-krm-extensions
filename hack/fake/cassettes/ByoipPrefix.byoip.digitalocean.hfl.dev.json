@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,75 +11,75 @@
       "body": "{\"prefix\":\"203.11.13.0/24\",\"region\":\"nyc3\",\"signature\":\"{{redacted}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"203.11.13.0/24\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"203.11.13.0/24\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"203.11.13.0/24\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"203.11.13.0/24\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"203.11.13.0/24\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"203.11.13.0/24\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "body": "{\"prefix\":\"changed-prefix\",\"region\":\"nyc3\",\"signature\":\"{{redacted}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "body": "{\"prefix\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"hfl-live-drift\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"hfl-live-drift\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"hfl-live-drift\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"hfl-live-drift\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "body": "{\"prefix\":\"changed-prefix\",\"region\":\"nyc3\",\"signature\":\"{{redacted}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000010,\"validations\":[]}}\n"
+      "response": "{\"byoip_prefix\":{\"advertised\":true,\"failure_reason\":\"example-failure-reason\",\"locked\":false,\"name\":\"example-name\",\"prefix\":\"changed-prefix\",\"project_id\":\"12345678-1234-1234-1234-123456789012\",\"region\":\"nyc3\",\"status\":\"active\",\"uuid\":270000023,\"validations\":[]}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/byoip_prefixes/270000010",
+      "path": "/v2/byoip_prefixes/270000023",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

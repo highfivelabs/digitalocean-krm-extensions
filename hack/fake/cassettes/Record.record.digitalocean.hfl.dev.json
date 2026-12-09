@@ -4,82 +4,95 @@
   "interactions": [
     {
       "method": "POST",
-      "path": "/v2/domains/example-domain-name/records",
-      "body": "{\"type\":\"NS\"}",
+      "path": "/v2/domains",
+      "body": "{\"name\":\"{{name}}.example.com\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"NS\"}}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000002,\"name\":\"{{name}}.example.com\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/domains/{{name}}.example.com/records",
+      "body": "{\"data\":\"hfl-live\",\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"domain_record\":{\"data\":\"hfl-live\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"NS\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"NS\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/domains/example-domain-name/records/270000031",
-      "body": "{\"type\":\"changed-type\"}",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
+      "body": "{\"data\":\"hfl-live-2\",\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"changed-type\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live-2\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"changed-type\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live-2\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/domains/example-domain-name/records/270000031",
-      "body": "{\"type\":\"hfl-live-drift\"}",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
+      "body": "{\"data\":\"hfl-live-3\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live-3\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"hfl-live-drift\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live-3\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/v2/domains/example-domain-name/records/270000031",
-      "body": "{\"type\":\"changed-type\"}",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
+      "body": "{\"data\":\"hfl-live-2\",\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"changed-type\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live-2\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"domain_record\":{\"id\":270000031,\"type\":\"changed-type\"}}\n"
+      "response": "{\"domain_record\":{\"data\":\"hfl-live-2\",\"id\":270000002,\"name\":\"{{name}}\",\"ttl\":600,\"type\":\"TXT\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/domains/example-domain-name/records/270000031",
+      "path": "/v2/domains/{{name}}.example.com/records/270000002",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/domains/{{name}}.example.com",
+      "status": 204
     }
   ]
 }

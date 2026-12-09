@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,75 +11,75 @@
       "body": "{\"enabled\":true,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"Landing page check\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "body": "{\"enabled\":true,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"hfl-live-drift\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"hfl-live-drift\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"hfl-live-drift\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"hfl-live-drift\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "body": "{\"enabled\":true,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"check\":{\"enabled\":true,\"id\":270000036,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
+      "response": "{\"check\":{\"enabled\":true,\"id\":270000038,\"name\":\"changed-name\",\"regions\":[],\"target\":\"https://www.landingpage.com\",\"type\":\"https\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/uptime/checks/270000036",
+      "path": "/v2/uptime/checks/270000038",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

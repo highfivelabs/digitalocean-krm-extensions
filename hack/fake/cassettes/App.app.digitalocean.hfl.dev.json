@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,23 +11,23 @@
       "body": "{\"spec\":{\"name\":\"web-app-01\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"app\":{\"active_deployment\":{},\"created_at\":\"2020-11-19T20:27:18Z\",\"dedicated_ips\":[],\"default_ingress\":\"digitalocean.com\",\"domains\":[],\"id\":270000009,\"in_progress_deployment\":{},\"last_deployment_created_at\":\"2020-11-19T20:27:18Z\",\"live_domain\":\"live_domain\",\"live_url\":\"google.com\",\"live_url_base\":\"digitalocean.com\",\"owner_uuid\":\"4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf\",\"pending_deployment\":{},\"pinned_deployment\":{},\"region\":{},\"spec\":{\"name\":\"web-app-01\"},\"tier_slug\":\"basic\",\"updated_at\":\"2020-12-01T00:42:16Z\",\"vpc\":{}}}\n"
+      "response": "{\"app\":{\"active_deployment\":{},\"created_at\":\"2020-11-19T20:27:18Z\",\"dedicated_ips\":[],\"default_ingress\":\"digitalocean.com\",\"domains\":[],\"id\":270000022,\"in_progress_deployment\":{},\"last_deployment_created_at\":\"2020-11-19T20:27:18Z\",\"live_domain\":\"live_domain\",\"live_url\":\"google.com\",\"live_url_base\":\"digitalocean.com\",\"owner_uuid\":\"4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf\",\"pending_deployment\":{},\"pinned_deployment\":{},\"region\":{},\"spec\":{\"name\":\"web-app-01\"},\"tier_slug\":\"basic\",\"updated_at\":\"2020-12-01T00:42:16Z\",\"vpc\":{}}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/apps/270000009",
+      "path": "/v2/apps/270000022",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"app\":{\"active_deployment\":{},\"created_at\":\"2020-11-19T20:27:18Z\",\"dedicated_ips\":[],\"default_ingress\":\"digitalocean.com\",\"domains\":[],\"id\":270000009,\"in_progress_deployment\":{},\"last_deployment_created_at\":\"2020-11-19T20:27:18Z\",\"live_domain\":\"live_domain\",\"live_url\":\"google.com\",\"live_url_base\":\"digitalocean.com\",\"owner_uuid\":\"4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf\",\"pending_deployment\":{},\"pinned_deployment\":{},\"region\":{},\"spec\":{\"name\":\"web-app-01\"},\"tier_slug\":\"basic\",\"updated_at\":\"2020-12-01T00:42:16Z\",\"vpc\":{}}}\n"
+      "response": "{\"app\":{\"active_deployment\":{},\"created_at\":\"2020-11-19T20:27:18Z\",\"dedicated_ips\":[],\"default_ingress\":\"digitalocean.com\",\"domains\":[],\"id\":270000022,\"in_progress_deployment\":{},\"last_deployment_created_at\":\"2020-11-19T20:27:18Z\",\"live_domain\":\"live_domain\",\"live_url\":\"google.com\",\"live_url_base\":\"digitalocean.com\",\"owner_uuid\":\"4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf\",\"pending_deployment\":{},\"pinned_deployment\":{},\"region\":{},\"spec\":{\"name\":\"web-app-01\"},\"tier_slug\":\"basic\",\"updated_at\":\"2020-12-01T00:42:16Z\",\"vpc\":{}}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/apps/270000009",
+      "path": "/v2/apps/270000022",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/apps/270000009",
+      "path": "/v2/apps/270000022",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

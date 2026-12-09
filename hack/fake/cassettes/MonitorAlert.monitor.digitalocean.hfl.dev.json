@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,75 +11,75 @@
       "body": "{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"value\":80,\"window\":\"5m\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"GreaterThan\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "body": "{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"value\":80,\"window\":\"5m\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "body": "{\"compare\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"hfl-live-drift\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"hfl-live-drift\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"hfl-live-drift\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"hfl-live-drift\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "body": "{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"value\":80,\"window\":\"5m\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000026,\"value\":80,\"window\":\"5m\"}}\n"
+      "response": "{\"policy\":{\"alerts\":{\"email\":[],\"slack\":[]},\"compare\":\"changed-compare\",\"description\":\"CPU Alert\",\"enabled\":true,\"entities\":[],\"tags\":[],\"type\":\"v1/insights/droplet/cpu\",\"uuid\":270000032,\"value\":80,\"window\":\"5m\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/monitoring/alerts/270000026",
+      "path": "/v2/monitoring/alerts/270000032",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

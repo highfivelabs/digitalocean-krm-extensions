@@ -1,6 +1,9 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,18 +11,18 @@
       "body": "{}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"url\":{\"default\":true,\"hostname\":\"01a0ef1a-d873-793d-ae6a-5dd6239be62a.mkc1.microvm.ondigitalocean.com\",\"id\":270000025,\"status\":\"ACTIVE\"}}\n"
+      "response": "{\"url\":{\"default\":true,\"hostname\":\"01a0ef1a-d873-793d-ae6a-5dd6239be62a.mkc1.microvm.ondigitalocean.com\",\"id\":270000031,\"status\":\"ACTIVE\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/microvms/example-microvm-id",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"microvm\":{\"urls\":[{\"id\":270000025}]}}\n"
+      "response": "{\"microvm\":{\"urls\":[{\"id\":270000031}]}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/microvms/example-microvm-id/urls/270000025",
+      "path": "/v2/microvms/example-microvm-id/urls/270000031",
       "status": 204
     },
     {
