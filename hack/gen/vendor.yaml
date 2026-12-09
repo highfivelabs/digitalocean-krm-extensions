@@ -189,6 +189,9 @@ overrides:
     /v2/gen-ai/custom_models/{uuid}:
       response: model
       request: ""
+    /v2/gen-ai/knowledge_bases/{uuid}:
+      response: knowledge_base
+      request: ""
     /v2/gen-ai/openai/keys/{api_key_uuid}:
       response: api_key_info
       request: ""
@@ -207,6 +210,9 @@ overrides:
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   idFrom:
+    /v2/gen-ai/knowledge_bases/{uuid}: uuid
+    /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: uuid
+    /v2/gen-ai/openai/keys/{api_key_uuid}: uuid
     /v2/action-gateway/mcp-servers/{server_ref}: serverRef
     /v2/byoip_prefixes/{byoip_prefix_uuid}: uuid
     /v2/registries/{registry_name}: name

@@ -15,7 +15,7 @@
       "body": "{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+      "response": "{\"agent\":{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
     },
     {
       "method": "GET",
@@ -37,7 +37,7 @@
       "body": "{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+      "response": "{\"agent\":{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
     },
     {
       "method": "GET",
@@ -52,7 +52,7 @@
       "body": "{\"faas_name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"faas_name\":\"hfl-live-drift\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+      "response": "{\"agent\":{\"faas_name\":\"hfl-live-drift\",\"faas_namespace\":\"fn-example\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
     },
     {
       "method": "GET",
@@ -67,7 +67,7 @@
       "body": "{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+      "response": "{\"agent\":{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
     },
     {
       "method": "GET",

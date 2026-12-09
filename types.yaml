@@ -344,24 +344,23 @@ kinds:
     path: /v2/gen-ai/knowledge_bases/{uuid}
   id:
     param: uuid
-    from: id
+    from: uuid
   writeOnly:
-  - database_id
   - datasources
-  - embedding_model_uuid
-  - name
-  - project_id
-  - region
-  - reranking_config
   - size
-  - tags
   - vpc_uuid
+  envelope: knowledge_base
   terraform:
   - digitalocean_agent_platform_knowledge_base
-  sample: {}
+  sample:
+    embedding_model_uuid: example-embedding-model-uuid
   serverFields:
-    database_status: CREATING
-    knowledge_base: {}
+    added_to_agent_at: '2023-01-01T00:00:00Z'
+    created_at: '2023-01-01T00:00:00Z'
+    is_public: true
+    last_indexing_job: {}
+    updated_at: '2023-01-01T00:00:00Z'
+    user_id: '12345'
   readiness: fake
 - kind: KnowledgeBaseDataSource
   group: knowledge.digitalocean.hfl.dev
@@ -389,7 +388,7 @@ kinds:
     field: knowledge_base_uuid
   id:
     param: data_source_uuid
-    from: id
+    from: uuid
   writeOnly:
   - knowledge_base_uuid
   envelope: knowledge_base_data_source
@@ -407,7 +406,6 @@ kinds:
     last_datasource_indexing_job: {}
     region: example string
     updated_at: '2023-01-01T00:00:00Z'
-    uuid: 123e4567-e89b-12d3-a456-426614174000
   readiness: fake
 - kind: OpenAIAPIKey
   group: open.digitalocean.hfl.dev
@@ -428,7 +426,7 @@ kinds:
     path: /v2/gen-ai/openai/keys/{api_key_uuid}
   id:
     param: api_key_uuid
-    from: id
+    from: uuid
   writeOnly:
   - api_key
   envelope: api_key_info
@@ -442,7 +440,6 @@ kinds:
     deleted_at: '2023-01-01T00:00:00Z'
     models: []
     updated_at: '2023-01-01T00:00:00Z'
-    uuid: 123e4567-e89b-12d3-a456-426614174000
   readiness: fake
 - kind: App
   group: app.digitalocean.hfl.dev
@@ -2228,6 +2225,8 @@ kinds:
       match:
         name: "{function_name}"
   envelope: agent
+  writeOnly:
+  - function_name
   terraform:
   - digitalocean_agent_platform_function
   sample:

@@ -8,21 +8,21 @@
       "body": "{\"name\":\"example-name\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"example-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"example-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/gen-ai/openai/keys/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"example-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"example-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/gen-ai/openai/keys/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"example-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"example-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "PUT",
@@ -30,14 +30,14 @@
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/gen-ai/openai/keys/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "PUT",
@@ -45,14 +45,14 @@
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"hfl-live-drift\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"hfl-live-drift\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/gen-ai/openai/keys/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"hfl-live-drift\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"hfl-live-drift\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "PUT",
@@ -60,14 +60,14 @@
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/gen-ai/openai/keys/270000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"id\":270000008,\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":\"{{redacted}}\"}}"
+      "response": "{\"api_key_info\":{\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by\":\"12345\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"models\":[],\"name\":\"changed-name\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000008}}\n"
     },
     {
       "method": "DELETE",

@@ -30,6 +30,8 @@ envelope: agent
 id:
   from: uuid
   find: {path: "/v2/gen-ai/agents/{agent_uuid}", list: agent/functions, match: {name: "{function_name}"}}
+# The API lists a function under name, not function_name.
+writeOnly: [function_name]
 createOnly: []
 secretOutputs: [api_key]
 create:
