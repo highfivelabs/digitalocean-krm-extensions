@@ -161,35 +161,19 @@ spec:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-25 of the 87 Terraform gap types have no kind: 20 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 5 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+9 of the 87 Terraform gap types have no kind: 9 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
-| `digitalocean_agent_platform_agent` | draft `AgentPlatformAgent` | path: the best match /v2/gen-ai/agents lacks the words platform; confirm it is this resource; fields from Terraform schema; confirm against API: agentGuardrail, anthropicApiKey, apiKeyInfos, apiKeys, chatbot, chatbotIdentifiers, childAgents, createdAt, deployment, functions, ifCase, k and 15 more |
-| `digitalocean_agent_platform_agent_knowledge_base_attachment` | draft `AgentPlatformAgentKnowledgeBaseAttachment` | path: the best match /v2/gen-ai/agents/{agent_uuid}/knowledge_bases lacks the words attachment, platform; confirm it is this resource; read: no GET on /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid} or /v2/gen-ai/agents/{agent_uuid}/knowledge_bases |
-| `digitalocean_agent_platform_agent_route` | draft `AgentPlatformAgentRoute` | path: the best match /v2/vpcs/{vpc_uuid}/routes lacks the words agent, platform; confirm it is this resource; create: no POST on a collection of /v2/vpcs/{vpc_uuid}/routes and no PUT on the item path |
-| `digitalocean_agent_platform_custom_model` | draft `AgentPlatformCustomModel` | path: the best match /v2/gen-ai/custom_models lacks the words agent, platform; confirm it is this resource; create: no POST on /v2/gen-ai/custom_models and no PUT on the item path |
-| `digitalocean_agent_platform_function` | draft `AgentPlatformFunction` | path: the best match /v2/gen-ai/agents/{agent_uuid}/functions lacks the words platform; confirm it is this resource; read: no GET on /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid} or /v2/gen-ai/agents/{agent_uuid}/functions |
-| `digitalocean_agent_platform_indexing_job_cancel` | draft `AgentPlatformIndexingJobCancel` | path: the best match /v2/gen-ai/indexing_jobs/{uuid}/cancel lacks the words agent, platform; confirm it is this resource; read: no GET on /v2/gen-ai/indexing_jobs/{uuid}/cancel |
-| `digitalocean_agent_platform_knowledge_base` | draft `AgentPlatformKnowledgeBase` | path: the best match /v2/gen-ai/agents/{agent_uuid}/knowledge_bases lacks the words platform; confirm it is this resource; read: no GET on /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid} or /v2/gen-ai/agents/{agent_uuid}/knowledge_bases |
-| `digitalocean_agent_platform_knowledge_base_data_source` | draft `AgentPlatformKnowledgeBaseDataSource` | path: the best match /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources lacks the words agent, platform; confirm it is this resource; read: no GET on the item path /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}; found only in a list (GET /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources): overrides.readFrom or listReads |
-| `digitalocean_agent_platform_openai_api_key` | draft `AgentPlatformOpenaiApiKey` | path: the best match /v2/gen-ai/openai/keys/{uuid}/agents lacks the words platform; confirm it is this resource; create: no POST on a collection of /v2/gen-ai/openai/keys/{uuid}/agents and no PUT on the item path |
-| `digitalocean_container_registry_docker_credentials` | draft `ContainerRegistryDockerCredentials` | path: the best match /v2/registry/docker-credentials lacks the words container; confirm it is this resource; create: no POST on a collection of /v2/registry/docker-credentials and no PUT on the item path |
-| `digitalocean_database_advanced_mysql_config` | draft `DatabaseAdvancedMysqlConfig` | path: the best match /v2/databases lacks the words advanced, mysql; confirm it is this resource; update: no PUT or PATCH on /v2/databases/{database_cluster_uuid}: every field would be create-only (confirm, or overrides.updates) |
-| `digitalocean_database_advanced_postgresql_config` | draft `DatabaseAdvancedPostgresqlConfig` | path: the best match /v2/databases lacks the words advanced, postgresql; confirm it is this resource; update: no PUT or PATCH on /v2/databases/{database_cluster_uuid}: every field would be create-only (confirm, or overrides.updates) |
-| `digitalocean_database_logsink_opensearch` | draft `DatabaseLogsinkOpensearch` | A log sink's create answers it inside {"sink": ...} and its read answers it bare; the generator has no option for a create's own envelope. |
-| `digitalocean_database_logsink_rsyslog` | draft `DatabaseLogsinkRsyslog` | As digitalocean_database_logsink_opensearch. |
-| `digitalocean_dedicated_inference_token` | draft `DedicatedInferenceToken` | read: no GET on the item path /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}; found only in a list (GET /v2/dedicated-inferences/{dedicated_inference_id}/tokens): overrides.readFrom or listReads; update: no PUT or PATCH on /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}: every field would be create-only (confirm, or overrides.updates) |
-| `digitalocean_droplet_snapshot` | draft `DropletSnapshot` | Made by a Droplet action (POST /v2/droplets/{droplet_id}/actions, type snapshot), read and deleted as a snapshot (/v2/snapshots/{snapshot_id}); no kind shape for a create by action yet. |
-| `digitalocean_microvm_checkpoint` | draft `MicrovmCheckpoint` | create: no POST on /v2/microvms/checkpoints and no PUT on the item path; update: no PUT or PATCH on /v2/microvms/checkpoints/{checkpoint_id}: every field would be create-only (confirm, or overrides.updates) |
-| `digitalocean_microvm_ingress` | draft `MicrovmIngress` | path: the best match /v2/microvms lacks the words ingress; confirm it is this resource; path: /v2/microvms/{microvm_id} is Microvm's already; a second kind there needs overrides.map or creates |
-| `digitalocean_nfs_snapshot` | draft `NfsSnapshot` | Made by an NFS action (POST /v2/nfs/{nfs_id}/actions, type snapshot), read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}; no kind shape for a create by action yet. |
+| `digitalocean_agent_platform_indexing_job_cancel` | not built | Not a resource: PUT /v2/gen-ai/indexing_jobs/{uuid}/cancel is a one-time operation on a job. It leaves nothing to read back, repair or delete. |
+| `digitalocean_container_registry_docker_credentials` | not built | Not a resource: each GET of docker-credentials answers a new credential. Nothing is created that could be read back, updated or deleted. |
+| `digitalocean_database_advanced_mysql_config` | not built | The API's spec has no mysql_parameters field and no configuration schema for the advanced_mysql engine (PATCH /v2/databases/{uuid}/config). |
+| `digitalocean_database_advanced_postgresql_config` | not built | The API's spec has no pg_parameters field and no configuration schema for the advanced_pg engine (PATCH /v2/databases/{uuid}/config). |
 | `digitalocean_spaces_bucket` | not built | Spaces buckets are managed through Spaces' S3-compatible API (per-region hosts, AWS SigV4 signing with a Spaces access key), which DigitalOcean's OpenAPI spec does not describe. |
 | `digitalocean_spaces_bucket_cors_configuration` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_logging` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_object` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_policy` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
-| `digitalocean_spaces_key` | draft `SpacesKey` | A Spaces key's create answers {"key": ...} and its read a list, {"keys": [...]}; the secret key is answered only by the create. |
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

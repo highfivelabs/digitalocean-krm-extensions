@@ -8,23 +8,23 @@
       "body": "{\"region\":\"example-region\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"floating_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000014,\"locked\":true,\"region\":\"example-region\"}}\n"
+      "response": "{\"floating_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000019,\"locked\":true,\"region\":\"example-region\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/floating_ips/270000014",
+      "path": "/v2/floating_ips/270000019",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"floating_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000014,\"locked\":true,\"region\":\"example-region\"}}\n"
+      "response": "{\"floating_ip\":{\"droplet\":\"example-droplet\",\"ip\":270000019,\"locked\":true,\"region\":\"example-region\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/floating_ips/270000014",
+      "path": "/v2/floating_ips/270000019",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/floating_ips/270000014",
+      "path": "/v2/floating_ips/270000019",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

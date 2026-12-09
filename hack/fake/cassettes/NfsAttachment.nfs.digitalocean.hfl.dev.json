@@ -15,14 +15,14 @@
       "body": "{\"params\":{\"vpc_id\":\"5a4981aa-9653-4bd1-bef5-d6bff52042e4\"},\"region\":\"atl1\",\"type\":\"attach\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":990000006,\"status\":\"in-progress\"}}\n"
+      "response": "{\"action\":{\"id\":990000007,\"status\":\"in-progress\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/actions/990000006",
+      "path": "/v2/actions/990000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":\"990000006\",\"status\":\"completed\"}}\n"
+      "response": "{\"action\":{\"id\":\"990000007\",\"status\":\"completed\"}}\n"
     },
     {
       "method": "GET",
@@ -44,14 +44,14 @@
       "body": "{\"params\":{\"vpc_id\":\"5a4981aa-9653-4bd1-bef5-d6bff52042e4\"},\"region\":\"atl1\",\"type\":\"detach\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":990000007,\"status\":\"in-progress\"}}\n"
+      "response": "{\"action\":{\"id\":990000008,\"status\":\"in-progress\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/actions/990000007",
+      "path": "/v2/actions/990000008",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":\"990000007\",\"status\":\"completed\"}}\n"
+      "response": "{\"action\":{\"id\":\"990000008\",\"status\":\"completed\"}}\n"
     }
   ]
 }

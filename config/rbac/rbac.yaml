@@ -30,11 +30,13 @@ rules:
   - droplet.digitalocean.hfl.dev
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
+  - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
+  - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
@@ -52,24 +54,17 @@ rules:
   - actiongatewaymcpservers
   - actiongatewayprovidercredentials
   - actiongatewaytoolbelts
-  - agentplatformagentknowledgebaseattachments
-  - agentplatformagentroutes
-  - agentplatformagents
-  - agentplatformcustommodels
-  - agentplatformfunctions
-  - agentplatformindexingjobcancels
-  - agentplatformknowledgebasedatasources
-  - agentplatformknowledgebases
-  - agentplatformopenaiapikeys
+  - agentfunctions
+  - agentknowledgebaseattachments
+  - agentroutes
+  - agents
   - apps
   - byoipprefixes
   - cdns
   - certificates
   - containerregistries
-  - containerregistrydockercredentialses
   - customimages
-  - databaseadvancedmysqlconfigs
-  - databaseadvancedpostgresqlconfigs
+  - custommodels
   - databaseclusters
   - databaseconfigs
   - databaseconnectionpools
@@ -91,6 +86,8 @@ rules:
   - firewalls
   - floatingipassignments
   - floatingips
+  - knowledgebasedatasources
+  - knowledgebases
   - kubernetesclusters
   - kubernetesnodepools
   - loadbalancers
@@ -102,6 +99,7 @@ rules:
   - nfsattachments
   - nfses
   - nfssnapshots
+  - openaiapikeys
   - partnerattachments
   - projectresources
   - projects
@@ -143,11 +141,13 @@ rules:
   - droplet.digitalocean.hfl.dev
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
+  - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
+  - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
@@ -165,24 +165,17 @@ rules:
   - actiongatewaymcpservers/status
   - actiongatewayprovidercredentials/status
   - actiongatewaytoolbelts/status
-  - agentplatformagentknowledgebaseattachments/status
-  - agentplatformagentroutes/status
-  - agentplatformagents/status
-  - agentplatformcustommodels/status
-  - agentplatformfunctions/status
-  - agentplatformindexingjobcancels/status
-  - agentplatformknowledgebasedatasources/status
-  - agentplatformknowledgebases/status
-  - agentplatformopenaiapikeys/status
+  - agentfunctions/status
+  - agentknowledgebaseattachments/status
+  - agentroutes/status
+  - agents/status
   - apps/status
   - byoipprefixes/status
   - cdns/status
   - certificates/status
   - containerregistries/status
-  - containerregistrydockercredentialses/status
   - customimages/status
-  - databaseadvancedmysqlconfigs/status
-  - databaseadvancedpostgresqlconfigs/status
+  - custommodels/status
   - databaseclusters/status
   - databaseconfigs/status
   - databaseconnectionpools/status
@@ -204,6 +197,8 @@ rules:
   - firewalls/status
   - floatingipassignments/status
   - floatingips/status
+  - knowledgebasedatasources/status
+  - knowledgebases/status
   - kubernetesclusters/status
   - kubernetesnodepools/status
   - loadbalancers/status
@@ -215,6 +210,7 @@ rules:
   - nfsattachments/status
   - nfses/status
   - nfssnapshots/status
+  - openaiapikeys/status
   - partnerattachments/status
   - projectresources/status
   - projects/status
@@ -254,11 +250,13 @@ rules:
   - droplet.digitalocean.hfl.dev
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
+  - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
+  - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
@@ -276,24 +274,17 @@ rules:
   - actiongatewaymcpservers/finalizers
   - actiongatewayprovidercredentials/finalizers
   - actiongatewaytoolbelts/finalizers
-  - agentplatformagentknowledgebaseattachments/finalizers
-  - agentplatformagentroutes/finalizers
-  - agentplatformagents/finalizers
-  - agentplatformcustommodels/finalizers
-  - agentplatformfunctions/finalizers
-  - agentplatformindexingjobcancels/finalizers
-  - agentplatformknowledgebasedatasources/finalizers
-  - agentplatformknowledgebases/finalizers
-  - agentplatformopenaiapikeys/finalizers
+  - agentfunctions/finalizers
+  - agentknowledgebaseattachments/finalizers
+  - agentroutes/finalizers
+  - agents/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
   - cdns/finalizers
   - certificates/finalizers
   - containerregistries/finalizers
-  - containerregistrydockercredentialses/finalizers
   - customimages/finalizers
-  - databaseadvancedmysqlconfigs/finalizers
-  - databaseadvancedpostgresqlconfigs/finalizers
+  - custommodels/finalizers
   - databaseclusters/finalizers
   - databaseconfigs/finalizers
   - databaseconnectionpools/finalizers
@@ -315,6 +306,8 @@ rules:
   - firewalls/finalizers
   - floatingipassignments/finalizers
   - floatingips/finalizers
+  - knowledgebasedatasources/finalizers
+  - knowledgebases/finalizers
   - kubernetesclusters/finalizers
   - kubernetesnodepools/finalizers
   - loadbalancers/finalizers
@@ -326,6 +319,7 @@ rules:
   - nfsattachments/finalizers
   - nfses/finalizers
   - nfssnapshots/finalizers
+  - openaiapikeys/finalizers
   - partnerattachments/finalizers
   - projectresources/finalizers
   - projects/finalizers

@@ -1,0 +1,50 @@
+# A database's rsyslog log sink: POST /v2/databases/{database_cluster_uuid}/logsink
+# with sink_type rsyslog; read, changed and deleted at .../logsink/{logsink_id}.
+# The create answers it inside {"sink": ...}, the read bare.
+terraform: [digitalocean_database_logsink_rsyslog]
+kind: DatabaseLogsinkRsyslog
+group: database
+shape: crud
+params:
+  database_cluster_uuid:
+    type: string
+fields:
+  sink_name:
+    type: string
+  config:
+    type: object
+    properties:
+      server: {type: string}
+      port: {type: integer}
+      tls: {type: boolean}
+      format: {type: string, enum: [rfc5424, rfc3164, custom]}
+      logline: {type: string}
+      sd: {type: string}
+      ca: {type: string}
+      key: {type: string}
+      cert: {type: string}
+    required: [server, port, tls, format]
+required: [sink_name, config]
+id:
+  from: sink_id
+createOnly: [sink_name]
+secretOutputs: [config.key]
+create:
+  method: POST
+  path: /v2/databases/{database_cluster_uuid}/logsink
+  request: {sink_name: "{sink_name}", sink_type: rsyslog, config: "{config}"}
+  envelope: sink
+read:
+  method: GET
+  path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+update:
+  method: PUT
+  path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+  request: {config: "{config}"}
+delete:
+  method: DELETE
+  path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+sample:
+  database_cluster_uuid: 3f2a1c90-0000-4000-8000-000000000004
+  sink_name: example-sink
+  config: {server: logs.example.com, port: 514, tls: false, format: rfc5424}

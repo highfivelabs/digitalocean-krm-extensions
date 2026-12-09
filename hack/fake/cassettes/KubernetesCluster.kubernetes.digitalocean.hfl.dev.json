@@ -8,75 +8,75 @@
       "body": "{\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"version\":\"1.18.6-do.0\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"prod-cluster-01\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "body": "{\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"version\":\"1.18.6-do.0\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"hfl-live-drift\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"hfl-live-drift\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"hfl-live-drift\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"hfl-live-drift\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "body": "{\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"version\":\"1.18.6-do.0\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000015,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
+      "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000020,\"ipv4\":\"68.183.121.157\",\"name\":\"changed-name\",\"node_pools\":[],\"region\":\"nyc1\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"1.18.6-do.0\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/kubernetes/clusters/270000015",
+      "path": "/v2/kubernetes/clusters/270000020",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

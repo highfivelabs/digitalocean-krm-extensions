@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/knowledge_bases/example-knowledge-base-uuid/data_sources",
+      "body": "{}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"knowledge_base_data_source\":{\"bucket_name\":\"example name\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dropbox_data_source\":{},\"file_upload_data_source\":{},\"google_drive_data_source\":{},\"id\":270000007,\"item_path\":\"example string\",\"last_datasource_indexing_job\":{},\"region\":\"example string\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000007}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/knowledge_bases/example-knowledge-base-uuid/data_sources",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"knowledge_base_data_sources\":[{\"id\":270000007,\"uuid\":270000007}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/knowledge_bases/example-knowledge-base-uuid/data_sources/270000007",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/knowledge_bases/example-knowledge-base-uuid/data_sources",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"knowledge_base_data_sources\":[]}\n"
+    }
+  ]
+}

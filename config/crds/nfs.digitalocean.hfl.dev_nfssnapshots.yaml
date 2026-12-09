@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: databaseadvancedmysqlconfigs.database.digitalocean.hfl.dev
+  name: nfssnapshots.nfs.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_database_advanced_mysql_config
-    hfl.dev/api-path: /v2/databases/{database_cluster_uuid}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_nfs_snapshot
+    hfl.dev/api-path: POST /v2/nfs/{share_id}/actions; GET /v2/nfs/snapshots/{id}; DELETE /v2/nfs/snapshots/{id}
+    hfl.dev/readiness: fake
 spec:
-  group: database.digitalocean.hfl.dev
+  group: nfs.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: DatabaseAdvancedMysqlConfig
-    listKind: DatabaseAdvancedMysqlConfigList
-    plural: databaseadvancedmysqlconfigs
-    singular: databaseadvancedmysqlconfig
+    kind: NfsSnapshot
+    listKind: NfsSnapshotList
+    plural: nfssnapshots
+    singular: nfssnapshot
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "DatabaseAdvancedMysqlConfig: DRAFT for Terraform's digitalocean_database_advanced_mysql_config, not reconciled (no controller runs for it). Open items: path: the best match /v2/databases lacks the words advanced, mysql; confirm it is this resource; update: no PUT or PATCH on /v2/databases/{database_cluster_uuid}: every field would be create-only (confirm, or overrides.updates); path: /v2/databases/{database_cluster_uuid} is DatabaseCluster's already; a second kind there needs overrides.map or creates; fields from Terraform schema; confirm against API: clusterId, mysqlParameters"
+        description: "NfsSnapshot: crud resource at POST /v2/nfs/{share_id}/actions; GET /v2/nfs/snapshots/{id}; DELETE /v2/nfs/snapshots/{id}. Terraform equivalent: digitalocean_nfs_snapshot. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,39 +48,12 @@ spec:
           spec:
             type: object
             properties:
-              database_cluster_uuid:
+              share_id:
                 type: string
-                description: Fills {database_cluster_uuid} in the API path.
-              clusterId:
-                type: string
-              mysqlParameters:
-                type: object
-                additionalProperties:
-                  type: string
-              engine:
-                description: "A slug representing the database engine used for the cluster. The possible values are: \"pg\" for PostgreSQL, \"mysql\" for MySQL, \"redis\" for Caching, \"mongodb\" for MongoDB, \"kafka\" for Kafka, \"opensearch\" for OpenSearch, \"valkey\" for Valkey, \"advanced_pg\" for PostgreSQL Advanced Edition, and \"advanced_mysql\" for MySQL Advanced Edition. Advanced Edition engines are currently in public preview."
-                type: string
-                enum:
-                - pg
-                - mysql
-                - redis
-                - valkey
-                - mongodb
-                - kafka
-                - opensearch
-                - advanced_pg
-                - advanced_mysql
+                description: The NFS share's ID.
               name:
-                description: A unique, human-readable name referring to a database cluster.
                 type: string
-              num_nodes:
-                description: The number of nodes in the database cluster.
-                type: integer
               region:
-                description: The slug identifier for the region where the database cluster is located.
-                type: string
-              size:
-                description: The slug identifier representing the size of the nodes in the database cluster.
                 type: string
               connectionRef:
                 type: object
@@ -121,14 +94,13 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - clusterId
-            - database_cluster_uuid
-            - engine
-            - name
-            - num_nodes
-            - region
-            - size
+            x-kubernetes-validations:
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.region) || (has(self.fieldRefs) && 'region' in self.fieldRefs) || (has(self.secretRefs) && 'region' in self.secretRefs)
+              message: spec.region is required (or set it from spec.fieldRefs.region or spec.secretRefs.region)
+            - rule: has(self.share_id) || (has(self.fieldRefs) && 'share_id' in self.fieldRefs)
+              message: spec.share_id is required (or set it from spec.fieldRefs.share_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

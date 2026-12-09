@@ -1,0 +1,42 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/knowledge_bases/3f2a1c90-0000-4000-8000-000000000002",
+      "body": "{\"knowledge_base_uuid\":\"3f2a1c90-0000-4000-8000-000000000002\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"status\":\"ok\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"knowledge_bases\":[{\"uuid\":\"3f2a1c90-0000-4000-8000-000000000002\"}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"knowledge_bases\":[{\"uuid\":\"3f2a1c90-0000-4000-8000-000000000002\"}]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/knowledge_bases/3f2a1c90-0000-4000-8000-000000000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"status\":\"ok\"}\n"
+    }
+  ]
+}

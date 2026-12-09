@@ -39,23 +39,18 @@ hardBlocks:
     Spaces' S3-compatible API, as digitalocean_spaces_bucket.
   digitalocean_spaces_bucket_policy: >-
     Spaces' S3-compatible API, as digitalocean_spaces_bucket.
-draftNotes:
-  digitalocean_droplet_snapshot: >-
-    Made by a Droplet action (POST /v2/droplets/{droplet_id}/actions, type
-    snapshot), read and deleted as a snapshot (/v2/snapshots/{snapshot_id});
-    no kind shape for a create by action yet.
-  digitalocean_nfs_snapshot: >-
-    Made by an NFS action (POST /v2/nfs/{nfs_id}/actions, type snapshot),
-    read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}; no kind shape
-    for a create by action yet.
-  digitalocean_database_logsink_opensearch: >-
-    A log sink's create answers it inside {"sink": ...} and its read answers
-    it bare; the generator has no option for a create's own envelope.
-  digitalocean_database_logsink_rsyslog: >-
-    As digitalocean_database_logsink_opensearch.
-  digitalocean_spaces_key: >-
-    A Spaces key's create answers {"key": ...} and its read a list,
-    {"keys": [...]}; the secret key is answered only by the create.
+  digitalocean_agent_platform_indexing_job_cancel: >-
+    Not a resource: PUT /v2/gen-ai/indexing_jobs/{uuid}/cancel is a one-time
+    operation on a job. It leaves nothing to read back, repair or delete.
+  digitalocean_container_registry_docker_credentials: >-
+    Not a resource: each GET of docker-credentials answers a new credential.
+    Nothing is created that could be read back, updated or deleted.
+  digitalocean_database_advanced_mysql_config: >-
+    The API's spec has no mysql_parameters field and no configuration schema
+    for the advanced_mysql engine (PATCH /v2/databases/{uuid}/config).
+  digitalocean_database_advanced_postgresql_config: >-
+    The API's spec has no pg_parameters field and no configuration schema for
+    the advanced_pg engine (PATCH /v2/databases/{uuid}/config).
 overrides:
   # Not the /v2 control-plane API: the agent and inference APIs the spec
   # also describes (/v1/..., /tools, /approvals, /code, /api), which answer
@@ -68,6 +63,13 @@ overrides:
   - /api/
   - /<upload_url>
   map:
+    digitalocean_agent_platform_agent: /v2/gen-ai/agents/{uuid}
+    digitalocean_agent_platform_custom_model: /v2/gen-ai/custom_models/{uuid}
+    digitalocean_agent_platform_knowledge_base: /v2/gen-ai/knowledge_bases/{uuid}
+    digitalocean_agent_platform_knowledge_base_data_source: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
+    digitalocean_agent_platform_openai_api_key: /v2/gen-ai/openai/keys/{api_key_uuid}
+    digitalocean_microvm_checkpoint: /v2/microvms/checkpoints/{checkpoint_id}
+    digitalocean_microvm_ingress: /v2/microvms/{microvm_id}/urls/{url_id}
     digitalocean_reserved_ip: /v2/reserved_ips/{reserved_ip}
     digitalocean_floating_ip: /v2/floating_ips/{floating_ip}
     digitalocean_loadbalancer: /v2/load_balancers/{lb_id}
@@ -154,19 +156,45 @@ overrides:
   compare:
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
     /v2/volumes/{volume_id}: {region: slugObject}
+  # Read only in a list: of a knowledge base's data sources, and of the
+  # URLs on a MicroVM.
+  readFrom:
+    /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: {path: "/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources", list: knowledge_base_data_sources, field: uuid}
+    /v2/microvms/{microvm_id}/urls/{url_id}: {path: "/v2/microvms/{microvm_id}", list: microvm/urls, field: id}
+  updates:
+    /v2/gen-ai/custom_models/{uuid}: {path: "/v2/gen-ai/custom_models/{uuid}/metadata", method: patch}
   kindNames:
+    /v2/gen-ai/agents/{uuid}: Agent
+    /v2/gen-ai/custom_models/{uuid}: CustomModel
+    /v2/gen-ai/knowledge_bases/{uuid}: KnowledgeBase
+    /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: KnowledgeBaseDataSource
+    /v2/gen-ai/openai/keys/{api_key_uuid}: OpenAIAPIKey
+    /v2/microvms/checkpoints/{checkpoint_id}: MicrovmCheckpoint
+    /v2/microvms/{microvm_id}/urls/{url_id}: MicrovmIngress
     /v2/registries/{registry_name}: ContainerRegistry
     /v2/databases/{database_cluster_uuid}/config: DatabaseConfig
   creates:
     /v2/volumes/snapshots/{snapshot_id}: /v2/volumes/{volume_id}/snapshots
     /v2/nfs/access_points/{access_point_id}: /v2/nfs/shares/{share_id}/access_points
-  # Paths that would make a wrong kind (draftNotes, above, say why).
+    /v2/gen-ai/custom_models/{uuid}: /v2/gen-ai/custom_models/import
+    /v2/microvms/checkpoints/{checkpoint_id}: /v2/microvms/{microvm_id}/checkpoints
+    /v2/microvms/{microvm_id}/urls/{url_id}: /v2/microvms/{microvm_id}/urls
+  # Paths whose kinds are written by hand (hack/gen/kinds/).
   excludePaths:
   - /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
   - /v2/spaces/keys/{access_key}
   # Reads that answer the object beside other fields, not alone in an
   # envelope named for it.
   envelope:
+    /v2/gen-ai/custom_models/{uuid}:
+      response: model
+      request: ""
+    /v2/gen-ai/openai/keys/{api_key_uuid}:
+      response: api_key_info
+      request: ""
+    /v2/microvms/{microvm_id}/urls/{url_id}:
+      response: url
+      request: ""
     /v2/action-gateway/connections/{id}:
       response: connection
       request: ""
@@ -196,6 +224,15 @@ overrides:
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
   secretOutputs:
+    # An agent's reads carry its API keys, and its functions' and routes'
+    # own: none of them is kept in a status.
+    /v2/gen-ai/agents/{uuid}:
+    - api_keys
+    - api_key_infos
+    - mcp_servers
+    - functions
+    - child_agents
+    - parent_agents
     /v2/databases/{database_cluster_uuid}:
     - connection.password
     - connection.uri

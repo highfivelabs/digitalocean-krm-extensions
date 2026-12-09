@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: spaceskeys.spaces.digitalocean.hfl.dev
+  name: agentknowledgebaseattachments.agent.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_spaces_key
-    hfl.dev/api-path: /v2/spaces/keys/{access_key}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_agent_platform_agent_knowledge_base_attachment
+    hfl.dev/api-path: POST /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}; GET /v2/gen-ai/agents/{agent_uuid}; DELETE /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
+    hfl.dev/readiness: fake
 spec:
-  group: spaces.digitalocean.hfl.dev
+  group: agent.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: SpacesKey
-    listKind: SpacesKeyList
-    plural: spaceskeys
-    singular: spaceskey
+    kind: AgentKnowledgeBaseAttachment
+    listKind: AgentKnowledgeBaseAttachmentList
+    plural: agentknowledgebaseattachments
+    singular: agentknowledgebaseattachment
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "SpacesKey: DRAFT for Terraform's digitalocean_spaces_key, not reconciled (no controller runs for it). Open items: known blocker: A Spaces key's create answers {\"key\": ...} and its read a list, {\"keys\": [...]}; the secret key is answered only by the create.; fields from Terraform schema; confirm against API: grant"
+        description: "AgentKnowledgeBaseAttachment: assoc resource at POST /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}; GET /v2/gen-ai/agents/{agent_uuid}; DELETE /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}. Terraform equivalent: digitalocean_agent_platform_agent_knowledge_base_attachment. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,23 +48,10 @@ spec:
           spec:
             type: object
             properties:
-              access_key:
+              agent_uuid:
                 type: string
-                description: Fills {access_key} in the API path.
-              grant:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    bucket:
-                      type: string
-                    permission:
-                      type: string
-                  required:
-                  - bucket
-                  - permission
-              name:
-                description: The access key's name.
+                description: The agent's ID.
+              knowledge_base_uuid:
                 type: string
               connectionRef:
                 type: object
@@ -105,9 +92,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - access_key
-            - name
+            x-kubernetes-validations:
+            - rule: has(self.agent_uuid) || (has(self.fieldRefs) && 'agent_uuid' in self.fieldRefs)
+              message: spec.agent_uuid is required (or set it from spec.fieldRefs.agent_uuid)
+            - rule: has(self.knowledge_base_uuid) || (has(self.fieldRefs) && 'knowledge_base_uuid' in self.fieldRefs)
+              message: spec.knowledge_base_uuid is required (or set it from spec.fieldRefs.knowledge_base_uuid)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -121,7 +110,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: access_key, created_at, secret_key"
               conditions:
                 type: array
                 items:

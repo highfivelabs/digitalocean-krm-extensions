@@ -1,0 +1,34 @@
+# A snapshot of an NFS share: made by an NFS action (POST
+# /v2/nfs/{nfs_id}/actions, type snapshot), found in the share's snapshots by
+# its name, then read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}.
+terraform: [digitalocean_nfs_snapshot]
+kind: NfsSnapshot
+group: nfs
+shape: crud
+params:
+  share_id:
+    type: string
+    description: The NFS share's ID.
+fields:
+  name:
+    type: string
+  region:
+    type: string
+required: [name, region]
+envelope: snapshot
+id:
+  from: id
+  find: {path: /v2/nfs/snapshots, query: {share_id: "{share_id}"}, list: snapshots, match: {name: "{name}"}}
+create:
+  method: POST
+  path: /v2/nfs/{share_id}/actions
+  request: {type: snapshot, region: "{region}", params: {name: "{name}"}}
+read:
+  method: GET
+  path: /v2/nfs/snapshots/{id}
+  query: {region: "{region}"}
+delete:
+  method: DELETE
+  path: /v2/nfs/snapshots/{id}
+  query: {region: "{region}"}
+sample: {share_id: 3f2a1c90-0000-4000-8000-000000000006, name: nightly, region: atl1}

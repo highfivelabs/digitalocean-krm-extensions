@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/microvms/example-microvm-id/checkpoints",
+      "body": "{\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"checkpoint\":{\"created_at\":\"2026-09-29T14:35:59Z\",\"disk_bytes\":1073741824,\"egress_policy\":{},\"failure_reason\":\"another checkpoint of this MicroVM is in progress; retry shortly\",\"id\":270000024,\"memory_bytes\":2147483648,\"microvm_id\":\"01a0ed71-4efb-718f-9598-ca9cba942595\",\"microvm_name\":\"example-microvm\",\"name\":\"example-name\",\"region\":\"mkc1\",\"size\":{\"cpu\":1,\"memory\":2048},\"status\":\"CHECKPOINT_AVAILABLE\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/microvms/checkpoints/270000024",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"checkpoint\":{\"created_at\":\"2026-09-29T14:35:59Z\",\"disk_bytes\":1073741824,\"egress_policy\":{},\"failure_reason\":\"another checkpoint of this MicroVM is in progress; retry shortly\",\"id\":270000024,\"memory_bytes\":2147483648,\"microvm_id\":\"01a0ed71-4efb-718f-9598-ca9cba942595\",\"microvm_name\":\"example-microvm\",\"name\":\"example-name\",\"region\":\"mkc1\",\"size\":{\"cpu\":1,\"memory\":2048},\"status\":\"CHECKPOINT_AVAILABLE\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/microvms/checkpoints/270000024",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/microvms/checkpoints/270000024",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

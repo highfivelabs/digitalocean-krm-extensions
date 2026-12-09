@@ -8,75 +8,75 @@
       "body": "{\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"type\":\"PUBLIC\",\"vpcs\":[]}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"my-vpc-nat-gateway\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "body": "{\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"type\":\"PUBLIC\",\"vpcs\":[]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"hfl-live-drift\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"hfl-live-drift\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"hfl-live-drift\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"hfl-live-drift\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "body": "{\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"type\":\"PUBLIC\",\"vpcs\":[]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000034,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
+      "response": "{\"vpc_nat_gateway\":{\"created_at\":\"2020-07-28T18:00:00Z\",\"id\":270000041,\"name\":\"changed-name\",\"region\":\"tor1\",\"size\":1,\"state\":\"ACTIVE\",\"type\":\"PUBLIC\",\"updated_at\":\"2020-07-28T18:00:00Z\",\"vpcs\":[]}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/vpc_nat_gateways/270000034",
+      "path": "/v2/vpc_nat_gateways/270000041",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

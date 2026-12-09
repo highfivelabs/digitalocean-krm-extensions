@@ -1,0 +1,92 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/functions",
+      "body": "{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[{\"faas_name\":\"orders/lookup\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/functions/270000043",
+      "body": "{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/functions/270000043",
+      "body": "{\"faas_name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"faas_name\":\"hfl-live-drift\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[{\"faas_name\":\"hfl-live-drift\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/functions/270000043",
+      "body": "{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[{\"faas_name\":\"changed-faas_name\",\"faas_namespace\":\"fn-example\",\"function_name\":\"lookup-order\",\"input_schema\":{\"type\":\"object\"},\"uuid\":270000043}]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/functions/270000043",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"functions\":[]}}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# A route from an agent to a child agent: POST, PUT and DELETE
+# /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}, read
+# back in the parent's list of children.
+terraform: [digitalocean_agent_platform_agent_route]
+kind: AgentRoute
+group: agent
+shape: upsert
+params:
+  parent_agent_uuid:
+    type: string
+  child_agent_uuid:
+    type: string
+fields:
+  route_name:
+    type: string
+  if_case:
+    type: string
+required: []
+secretOutputs: [api_keys, api_key_infos, mcp_servers, functions, child_agents, parent_agents]
+create:
+  method: POST
+  path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}
+read:
+  method: GET
+  path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents
+  find: {list: children, field: uuid, param: child_agent_uuid}
+update:
+  method: PUT
+  path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}
+delete:
+  method: DELETE
+  path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}
+sample: {parent_agent_uuid: 3f2a1c90-0000-4000-8000-000000000001, child_agent_uuid: 3f2a1c90-0000-4000-8000-000000000003, route_name: billing, if_case: Questions about invoices}

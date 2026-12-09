@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/databases/3f2a1c90-0000-4000-8000-000000000004/logsink",
+      "body": "{\"config\":{\"index_prefix\":\"db-logs\",\"url\":\"https://logs.example.com:9200\"},\"sink_name\":\"example-sink\",\"sink_type\":\"opensearch\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"sink\":{\"config\":{\"index_prefix\":\"db-logs\",\"url\":\"https://logs.example.com:9200\"},\"sink_id\":270000044,\"sink_name\":\"example-sink\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/3f2a1c90-0000-4000-8000-000000000004/logsink/270000044",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"index_prefix\":\"db-logs\",\"url\":\"https://logs.example.com:9200\"},\"sink_id\":270000044,\"sink_name\":\"example-sink\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/databases/3f2a1c90-0000-4000-8000-000000000004/logsink/270000044",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/3f2a1c90-0000-4000-8000-000000000004/logsink/270000044",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

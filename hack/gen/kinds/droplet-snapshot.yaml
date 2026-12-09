@@ -1,0 +1,32 @@
+# A snapshot of a Droplet: made by an action (POST
+# /v2/droplets/{droplet_id}/actions, type snapshot), which is waited for;
+# found among the Droplet's snapshots by its name, then read and deleted as a
+# snapshot (/v2/snapshots/{snapshot_id}).
+terraform: [digitalocean_droplet_snapshot]
+kind: DropletSnapshot
+group: droplet
+shape: crud
+params:
+  droplet_id:
+    type: string
+    description: The Droplet's ID.
+fields:
+  name:
+    type: string
+required: [name]
+envelope: snapshot
+id:
+  from: id
+  find: {path: "/v2/droplets/{droplet_id}/snapshots", list: snapshots, match: {name: "{name}"}}
+create:
+  method: POST
+  path: /v2/droplets/{droplet_id}/actions
+  request: {type: snapshot, name: "{name}"}
+  await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored], timeout: 1800}
+read:
+  method: GET
+  path: /v2/snapshots/{id}
+delete:
+  method: DELETE
+  path: /v2/snapshots/{id}
+sample: {droplet_id: "3164444", name: before-upgrade}
