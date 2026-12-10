@@ -1,0 +1,95 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents/3f2a1c90-0000-4000-8000-000000000003",
+      "body": "{\"if_case\":\"Questions about invoices\",\"route_name\":\"billing\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"if_case\":\"Questions about invoices\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[{\"if_case\":\"Questions about invoices\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[{\"if_case\":\"Questions about invoices\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents/3f2a1c90-0000-4000-8000-000000000003",
+      "body": "{\"if_case\":\"changed-if_case\",\"route_name\":\"billing\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"if_case\":\"changed-if_case\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[{\"if_case\":\"changed-if_case\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents/3f2a1c90-0000-4000-8000-000000000003",
+      "body": "{\"if_case\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"if_case\":\"hfl-live-drift\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[{\"if_case\":\"hfl-live-drift\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents/3f2a1c90-0000-4000-8000-000000000003",
+      "body": "{\"if_case\":\"changed-if_case\",\"route_name\":\"billing\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"if_case\":\"changed-if_case\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[{\"if_case\":\"changed-if_case\",\"route_name\":\"billing\",\"uuid\":\"3f2a1c90-0000-4000-8000-000000000003\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents/3f2a1c90-0000-4000-8000-000000000003",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/agents/3f2a1c90-0000-4000-8000-000000000001/child_agents",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"children\":[]}\n"
+    }
+  ]
+}

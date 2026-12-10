@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/droplets/3164444/snapshots",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"snapshots\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/droplets/3164444/actions",
+      "body": "{\"name\":\"before-upgrade\",\"type\":\"snapshot\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000005,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/actions/990000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000005\",\"status\":\"completed\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/droplets/3164444/snapshots",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"snapshots\":[{\"id\":270000047,\"name\":\"before-upgrade\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/snapshots/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"snapshot\":{\"id\":270000047,\"name\":\"before-upgrade\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/snapshots/270000047",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/snapshots/270000047",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# A Spaces access key: POST /v2/spaces/keys answers it in {"key": ...} with
+# its secret key, only then; GET /v2/spaces/keys/{access_key} answers it in a
+# list, {"keys": [...]}; PUT and DELETE are on the same path.
+terraform: [digitalocean_spaces_key]
+kind: SpacesKey
+group: spaces
+shape: crud
+params: {}
+fields:
+  name:
+    type: string
+  grants:
+    type: array
+    items:
+      type: object
+      properties:
+        bucket: {type: string}
+        permission: {type: string, enum: [read, readwrite, fullaccess, ""]}
+      required: [bucket, permission]
+required: [name]
+id:
+  from: access_key
+secretOutputs: [secret_key]
+create:
+  method: POST
+  path: /v2/spaces/keys
+  envelope: key
+read:
+  method: GET
+  path: /v2/spaces/keys/{id}
+  find: {list: keys, field: access_key}
+update:
+  method: PUT
+  path: /v2/spaces/keys/{id}
+  envelope: key
+delete:
+  method: DELETE
+  path: /v2/spaces/keys/{id}
+serverFields: {secret_key: example-secret-key}
+sample: {name: ci-uploads, grants: [{bucket: example-bucket, permission: readwrite}]}

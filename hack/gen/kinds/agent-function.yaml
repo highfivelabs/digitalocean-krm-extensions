@@ -1,0 +1,55 @@
+# A function an agent may call: POST /v2/gen-ai/agents/{agent_uuid}/functions,
+# PUT and DELETE .../functions/{function_uuid}. The create answers the agent,
+# not the function's ID, so the function is found among the agent's functions
+# by its name; there it is read back too.
+terraform: [digitalocean_agent_platform_function]
+kind: AgentFunction
+group: agent
+shape: crud
+params:
+  agent_uuid:
+    type: string
+    description: The agent's ID.
+fields:
+  function_name:
+    type: string
+  description:
+    type: string
+  faas_name:
+    type: string
+  faas_namespace:
+    type: string
+  input_schema:
+    type: object
+    x-kubernetes-preserve-unknown-fields: true
+  output_schema:
+    type: object
+    x-kubernetes-preserve-unknown-fields: true
+required: [function_name, faas_name, faas_namespace, input_schema]
+envelope: agent
+id:
+  from: uuid
+  find: {path: "/v2/gen-ai/agents/{agent_uuid}", list: agent/functions, match: {name: "{function_name}"}}
+# The API lists a function under name, not function_name.
+writeOnly: [function_name]
+createOnly: []
+secretOutputs: [api_key]
+create:
+  method: POST
+  path: /v2/gen-ai/agents/{agent_uuid}/functions
+read:
+  method: GET
+  path: /v2/gen-ai/agents/{agent_uuid}
+  find: {list: agent/functions, field: uuid}
+update:
+  method: PUT
+  path: /v2/gen-ai/agents/{agent_uuid}/functions/{id}
+delete:
+  method: DELETE
+  path: /v2/gen-ai/agents/{agent_uuid}/functions/{id}
+sample:
+  agent_uuid: 3f2a1c90-0000-4000-8000-000000000001
+  function_name: lookup-order
+  faas_name: orders/lookup
+  faas_namespace: fn-example
+  input_schema: {type: object}

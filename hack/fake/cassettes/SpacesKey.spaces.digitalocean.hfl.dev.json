@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/spaces/keys",
+      "body": "{\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"ci-uploads\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"key\":{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"ci-uploads\",\"secret_key\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"keys\":[{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"ci-uploads\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"keys\":[{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"ci-uploads\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/spaces/keys/270000049",
+      "body": "{\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"key\":{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"changed-name\",\"secret_key\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"keys\":[{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"changed-name\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/spaces/keys/270000049",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"key\":{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"hfl-live-drift\",\"secret_key\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"keys\":[{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"hfl-live-drift\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/spaces/keys/270000049",
+      "body": "{\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"key\":{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"changed-name\",\"secret_key\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"keys\":[{\"access_key\":270000049,\"grants\":[{\"bucket\":\"example-bucket\",\"permission\":\"readwrite\"}],\"name\":\"changed-name\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/spaces/keys/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"keys\":[]}\n"
+    }
+  ]
+}

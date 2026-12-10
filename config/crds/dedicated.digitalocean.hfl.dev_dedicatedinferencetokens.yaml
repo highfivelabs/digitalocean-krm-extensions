@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: agentplatformagentroutes.agent.digitalocean.hfl.dev
+  name: dedicatedinferencetokens.dedicated.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_agent_platform_agent_route
-    hfl.dev/api-path: /v2/vpcs/{vpc_uuid}/routes
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_dedicated_inference_token
+    hfl.dev/api-path: POST /v2/dedicated-inferences/{dedicated_inference_id}/tokens; GET /v2/dedicated-inferences/{dedicated_inference_id}/tokens; DELETE /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{id}
+    hfl.dev/readiness: fake
 spec:
-  group: agent.digitalocean.hfl.dev
+  group: dedicated.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: AgentPlatformAgentRoute
-    listKind: AgentPlatformAgentRouteList
-    plural: agentplatformagentroutes
-    singular: agentplatformagentroute
+    kind: DedicatedInferenceToken
+    listKind: DedicatedInferenceTokenList
+    plural: dedicatedinferencetokens
+    singular: dedicatedinferencetoken
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AgentPlatformAgentRoute: DRAFT for Terraform's digitalocean_agent_platform_agent_route, not reconciled (no controller runs for it). Open items: path: the best match /v2/vpcs/{vpc_uuid}/routes lacks the words agent, platform; confirm it is this resource; create: no POST on a collection of /v2/vpcs/{vpc_uuid}/routes and no PUT on the item path; update: no PUT or PATCH on /v2/vpcs/{vpc_uuid}/routes: every field would be create-only (confirm, or overrides.updates); delete: no DELETE on the item path /v2/vpcs/{vpc_uuid}/routes (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does); body: no request body in the spec for the create or update; fields from Terraform schema; confirm against API: childAgentUuid, ifCase, parentAgentUuid, rollback, routeName"
+        description: "DedicatedInferenceToken: crud resource at POST /v2/dedicated-inferences/{dedicated_inference_id}/tokens; GET /v2/dedicated-inferences/{dedicated_inference_id}/tokens; DELETE /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{id}. Terraform equivalent: digitalocean_dedicated_inference_token. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,18 +48,9 @@ spec:
           spec:
             type: object
             properties:
-              vpc_uuid:
+              dedicated_inference_id:
                 type: string
-                description: Fills {vpc_uuid} in the API path.
-              childAgentUuid:
-                type: string
-              ifCase:
-                type: string
-              parentAgentUuid:
-                type: string
-              rollback:
-                type: boolean
-              routeName:
+              name:
                 type: string
               connectionRef:
                 type: object
@@ -100,10 +91,19 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - childAgentUuid
-            - parentAgentUuid
-            - vpc_uuid
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in value to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                required:
+                - name
+            x-kubernetes-validations:
+            - rule: has(self.dedicated_inference_id) || (has(self.fieldRefs) && 'dedicated_inference_id' in self.fieldRefs)
+              message: spec.dedicated_inference_id is required (or set it from spec.fieldRefs.dedicated_inference_id)
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -117,7 +117,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: uuid"
               conditions:
                 type: array
                 items:

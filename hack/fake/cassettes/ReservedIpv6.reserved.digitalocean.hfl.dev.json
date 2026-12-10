@@ -11,23 +11,23 @@
       "body": "{\"region_slug\":\"nyc3\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"reserved_ipv6\":{\"droplet\":\"example-droplet\",\"ip\":270000029,\"region_slug\":\"nyc3\",\"reserved_at\":\"2024-11-20T11:08:30Z\"}}\n"
+      "response": "{\"reserved_ipv6\":{\"droplet\":\"example-droplet\",\"ip\":270000036,\"region_slug\":\"nyc3\",\"reserved_at\":\"2024-11-20T11:08:30Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/reserved_ipv6/270000029",
+      "path": "/v2/reserved_ipv6/270000036",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"reserved_ipv6\":{\"droplet\":\"example-droplet\",\"ip\":270000029,\"region_slug\":\"nyc3\",\"reserved_at\":\"2024-11-20T11:08:30Z\"}}\n"
+      "response": "{\"reserved_ipv6\":{\"droplet\":\"example-droplet\",\"ip\":270000036,\"region_slug\":\"nyc3\",\"reserved_at\":\"2024-11-20T11:08:30Z\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/reserved_ipv6/270000029",
+      "path": "/v2/reserved_ipv6/270000036",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/reserved_ipv6/270000029",
+      "path": "/v2/reserved_ipv6/270000036",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

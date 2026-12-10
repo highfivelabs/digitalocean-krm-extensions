@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: agentplatformfunctions.agent.digitalocean.hfl.dev
+  name: databaselogsinkrsyslogs.database.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_agent_platform_function
-    hfl.dev/api-path: /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_database_logsink_rsyslog
+    hfl.dev/api-path: POST /v2/databases/{database_cluster_uuid}/logsink; GET /v2/databases/{database_cluster_uuid}/logsink/{id}; PUT /v2/databases/{database_cluster_uuid}/logsink/{id}; DELETE /v2/databases/{database_cluster_uuid}/logsink/{id}
+    hfl.dev/readiness: fake
 spec:
-  group: agent.digitalocean.hfl.dev
+  group: database.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: AgentPlatformFunction
-    listKind: AgentPlatformFunctionList
-    plural: agentplatformfunctions
-    singular: agentplatformfunction
+    kind: DatabaseLogsinkRsyslog
+    listKind: DatabaseLogsinkRsyslogList
+    plural: databaselogsinkrsyslogs
+    singular: databaselogsinkrsyslog
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AgentPlatformFunction: DRAFT for Terraform's digitalocean_agent_platform_function, not reconciled (no controller runs for it). Open items: path: the best match /v2/gen-ai/agents/{agent_uuid}/functions lacks the words platform; confirm it is this resource; read: no GET on /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid} or /v2/gen-ai/agents/{agent_uuid}/functions; fields from Terraform schema; confirm against API: agentId"
+        description: "DatabaseLogsinkRsyslog: crud resource at POST /v2/databases/{database_cluster_uuid}/logsink; GET /v2/databases/{database_cluster_uuid}/logsink/{id}; PUT /v2/databases/{database_cluster_uuid}/logsink/{id}; DELETE /v2/databases/{database_cluster_uuid}/logsink/{id}. Terraform equivalent: digitalocean_database_logsink_rsyslog. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,31 +48,40 @@ spec:
           spec:
             type: object
             properties:
-              agent_uuid:
+              database_cluster_uuid:
                 type: string
-                description: Fills {agent_uuid} in the API path.
-              function_uuid:
+              sink_name:
                 type: string
-                description: Fills {function_uuid} in the API path.
-              agentId:
-                type: string
-              faas_name:
-                description: The name of the function in the DigitalOcean functions platform
-                type: string
-              faas_namespace:
-                description: The namespace of the function in the DigitalOcean functions platform
-                type: string
-              function_name:
-                description: Function name
-                type: string
-              input_schema:
-                description: Describe the input schema for the function so the agent may call it
+              config:
                 type: object
-                x-kubernetes-preserve-unknown-fields: true
-              output_schema:
-                description: Describe the output schema for the function so the agent handle its response
-                type: object
-                x-kubernetes-preserve-unknown-fields: true
+                properties:
+                  server:
+                    type: string
+                  port:
+                    type: integer
+                  tls:
+                    type: boolean
+                  format:
+                    type: string
+                    enum:
+                    - rfc5424
+                    - rfc3164
+                    - custom
+                  logline:
+                    type: string
+                  sd:
+                    type: string
+                  ca:
+                    type: string
+                  key:
+                    type: string
+                  cert:
+                    type: string
+                required:
+                - format
+                - port
+                - server
+                - tls
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -112,13 +121,21 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - agentId
-            - agent_uuid
-            - faas_namespace
-            - function_name
-            - function_uuid
-            - input_schema
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in config.key to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                required:
+                - name
+            x-kubernetes-validations:
+            - rule: has(self.config) || (has(self.fieldRefs) && 'config' in self.fieldRefs) || (has(self.secretRefs) && 'config' in self.secretRefs)
+              message: spec.config is required (or set it from spec.fieldRefs.config or spec.secretRefs.config)
+            - rule: has(self.database_cluster_uuid) || (has(self.fieldRefs) && 'database_cluster_uuid' in self.fieldRefs)
+              message: spec.database_cluster_uuid is required (or set it from spec.fieldRefs.database_cluster_uuid)
+            - rule: has(self.sink_name) || (has(self.fieldRefs) && 'sink_name' in self.fieldRefs) || (has(self.secretRefs) && 'sink_name' in self.secretRefs)
+              message: spec.sink_name is required (or set it from spec.fieldRefs.sink_name or spec.secretRefs.sink_name)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -132,7 +149,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: function_uuid"
               conditions:
                 type: array
                 items:

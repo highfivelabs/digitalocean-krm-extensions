@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: agentplatformopenaiapikeys.agent.digitalocean.hfl.dev
+  name: spaceskeys.spaces.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_agent_platform_openai_api_key
-    hfl.dev/api-path: /v2/gen-ai/openai/keys/{uuid}/agents
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_spaces_key
+    hfl.dev/api-path: POST /v2/spaces/keys; GET /v2/spaces/keys/{id}; PUT /v2/spaces/keys/{id}; DELETE /v2/spaces/keys/{id}
+    hfl.dev/readiness: fake
 spec:
-  group: agent.digitalocean.hfl.dev
+  group: spaces.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: AgentPlatformOpenaiApiKey
-    listKind: AgentPlatformOpenaiApiKeyList
-    plural: agentplatformopenaiapikeys
-    singular: agentplatformopenaiapikey
+    kind: SpacesKey
+    listKind: SpacesKeyList
+    plural: spaceskeys
+    singular: spaceskey
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AgentPlatformOpenaiApiKey: DRAFT for Terraform's digitalocean_agent_platform_openai_api_key, not reconciled (no controller runs for it). Open items: path: the best match /v2/gen-ai/openai/keys/{uuid}/agents lacks the words platform; confirm it is this resource; create: no POST on a collection of /v2/gen-ai/openai/keys/{uuid}/agents and no PUT on the item path; update: no PUT or PATCH on /v2/gen-ai/openai/keys/{uuid}/agents: every field would be create-only (confirm, or overrides.updates); delete: no DELETE on the item path /v2/gen-ai/openai/keys/{uuid}/agents (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does); body: no request body in the spec for the create or update; fields from Terraform schema; confirm against API: apiKey, model, name"
+        description: "SpacesKey: crud resource at POST /v2/spaces/keys; GET /v2/spaces/keys/{id}; PUT /v2/spaces/keys/{id}; DELETE /v2/spaces/keys/{id}. Terraform equivalent: digitalocean_spaces_key. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,60 +48,25 @@ spec:
           spec:
             type: object
             properties:
-              uuid:
+              name:
                 type: string
-                description: Fills {uuid} in the API path.
-              apiKey:
-                type: string
-              model:
+              grants:
                 type: array
                 items:
                   type: object
                   properties:
-                    inferenceName:
+                    bucket:
                       type: string
-                    inferenceVersion:
+                    permission:
                       type: string
-                    isFoundational:
-                      type: boolean
-                    name:
-                      type: string
-                    parentUuid:
-                      type: string
-                    provider:
-                      type: string
-                    uploadComplete:
-                      type: boolean
-                    url:
-                      type: string
-                    usecases:
-                      type: array
-                      items:
-                        type: string
-                    agreement:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          name:
-                            type: string
-                          url:
-                            type: string
-                          uuid:
-                            type: string
-                    versions:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          major:
-                            type: number
-                          minor:
-                            type: number
-                          patch:
-                            type: number
-              name:
-                type: string
+                      enum:
+                      - read
+                      - readwrite
+                      - fullaccess
+                      - ""
+                  required:
+                  - bucket
+                  - permission
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -141,10 +106,17 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - apiKey
-            - name
-            - uuid
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in secret_key to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                required:
+                - name
+            x-kubernetes-validations:
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -158,7 +130,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: created_at, created_by, deleted_at, updated_at, uuid"
               conditions:
                 type: array
                 items:

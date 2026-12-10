@@ -11,23 +11,23 @@
       "body": "{\"name\":\"big-data-snapshot1475261774\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"snapshot\":{\"created_at\":\"2020-07-28T16:47:44Z\",\"id\":270000033,\"min_disk_size\":25,\"name\":\"big-data-snapshot1475261774\",\"regions\":[],\"resource_id\":\"200776916\",\"resource_type\":\"droplet\",\"size_gigabytes\":2.34}}\n"
+      "response": "{\"snapshot\":{\"created_at\":\"2020-07-28T16:47:44Z\",\"id\":270000040,\"min_disk_size\":25,\"name\":\"big-data-snapshot1475261774\",\"regions\":[],\"resource_id\":\"200776916\",\"resource_type\":\"droplet\",\"size_gigabytes\":2.34}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/volumes/snapshots/270000033",
+      "path": "/v2/volumes/snapshots/270000040",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"snapshot\":{\"created_at\":\"2020-07-28T16:47:44Z\",\"id\":270000033,\"min_disk_size\":25,\"name\":\"big-data-snapshot1475261774\",\"regions\":[],\"resource_id\":\"200776916\",\"resource_type\":\"droplet\",\"size_gigabytes\":2.34}}\n"
+      "response": "{\"snapshot\":{\"created_at\":\"2020-07-28T16:47:44Z\",\"id\":270000040,\"min_disk_size\":25,\"name\":\"big-data-snapshot1475261774\",\"regions\":[],\"resource_id\":\"200776916\",\"resource_type\":\"droplet\",\"size_gigabytes\":2.34}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/volumes/snapshots/270000033",
+      "path": "/v2/volumes/snapshots/270000040",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/volumes/snapshots/270000033",
+      "path": "/v2/volumes/snapshots/270000040",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

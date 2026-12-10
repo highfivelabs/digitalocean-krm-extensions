@@ -197,6 +197,250 @@ kinds:
     tool_count: 2
     updated_at: '2026-06-11T12:00:00Z'
   readiness: fake
+- kind: Agent
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agents
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/agents
+  read:
+    method: GET
+    path: /v2/gen-ai/agents/{uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/agents/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/agents/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  writeOnly:
+  - anthropic_key_uuid
+  - knowledge_base_uuid
+  - model_provider_key_uuid
+  - model_router_uuid
+  - model_uuid
+  - open_ai_key_uuid
+  - router_preset_slug
+  - workspace_uuid
+  envelope: agent
+  terraform:
+  - digitalocean_agent_platform_agent
+  sample:
+    description: example-description
+  serverFields:
+    anthropic_api_key: {}
+    api_key_infos: []
+    api_keys: []
+    chatbot: {}
+    chatbot_identifiers: []
+    child_agents: []
+    conversation_logs_enabled: true
+    created_at: '2023-01-01T00:00:00Z'
+    deployment: {}
+    functions: []
+    guardrails: []
+    if_case: example string
+    k: 123
+    knowledge_bases: []
+    logging_config: {}
+    max_tokens: 123
+    model: {}
+    model_provider_key: {}
+    model_router: {}
+    openai_api_key: {}
+    parent_agents: []
+    provide_citations: true
+    retrieval_method: RETRIEVAL_METHOD_UNKNOWN
+    route_created_at: '2023-01-01T00:00:00Z'
+    route_created_by: '12345'
+    route_name: example name
+    route_uuid: 123e4567-e89b-12d3-a456-426614174000
+    temperature: 123
+    template: {}
+    top_p: 123
+    updated_at: '2023-01-01T00:00:00Z'
+    url: example string
+    user_id: '12345'
+    version_hash: example string
+    vpc_egress_ips: []
+    vpc_uuid: "\"12345678-1234-1234-1234-123456789012\""
+    workspace: {}
+  secretOutputs:
+  - api_key_infos
+  - api_keys
+  - child_agents
+  - functions
+  - mcp_servers
+  - parent_agents
+  readiness: fake
+- kind: CustomModel
+  group: custom.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: custommodels
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/custom_models/import
+  read:
+    method: GET
+    path: /v2/gen-ai/custom_models/{uuid}
+  update:
+    method: PATCH
+    path: /v2/gen-ai/custom_models/{uuid}/metadata
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/custom_models/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  writeOnly:
+  - accept_hf_token_storage
+  - accept_terms_and_conditions
+  - preferred_gpu_region
+  envelope: model
+  terraform:
+  - digitalocean_agent_platform_custom_model
+  sample:
+    description: example-description
+  serverFields:
+    active_deployments: []
+    architecture: example string
+    config_json: {}
+    context_length: 123
+    cost_estimate_per_month: 123
+    created_at: '2023-01-01T00:00:00Z'
+    error_message: example string
+    file_count: 123
+    input_modalities: []
+    license: example string
+    output_modalities: []
+    parameters: '12345'
+    status: STATUS_UNSPECIFIED
+    storage_region: example string
+    team_id: '12345'
+    total_size_bytes: '12345'
+    updated_at: '2023-01-01T00:00:00Z'
+  readiness: fake
+- kind: KnowledgeBase
+  group: knowledge.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: knowledgebases
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/knowledge_bases
+  read:
+    method: GET
+    path: /v2/gen-ai/knowledge_bases/{uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/knowledge_bases/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/knowledge_bases/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  writeOnly:
+  - datasources
+  - size
+  - vpc_uuid
+  envelope: knowledge_base
+  terraform:
+  - digitalocean_agent_platform_knowledge_base
+  sample:
+    embedding_model_uuid: example-embedding-model-uuid
+  serverFields:
+    added_to_agent_at: '2023-01-01T00:00:00Z'
+    created_at: '2023-01-01T00:00:00Z'
+    is_public: true
+    last_indexing_job: {}
+    updated_at: '2023-01-01T00:00:00Z'
+    user_id: '12345'
+  readiness: fake
+- kind: KnowledgeBaseDataSource
+  group: knowledge.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: knowledgebasedatasources
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
+  read:
+    method: GET
+    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
+    find:
+      list: knowledge_base_data_sources
+      field: uuid
+      param: data_source_uuid
+  update:
+    method: PUT
+    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
+  params:
+  - name: knowledge_base_uuid
+    field: knowledge_base_uuid
+  id:
+    param: data_source_uuid
+    from: uuid
+  writeOnly:
+  - knowledge_base_uuid
+  envelope: knowledge_base_data_source
+  terraform:
+  - digitalocean_agent_platform_knowledge_base_data_source
+  sample:
+    knowledge_base_uuid: example-knowledge-base-uuid
+  serverFields:
+    bucket_name: example name
+    created_at: '2023-01-01T00:00:00Z'
+    dropbox_data_source: {}
+    file_upload_data_source: {}
+    google_drive_data_source: {}
+    item_path: example string
+    last_datasource_indexing_job: {}
+    region: example string
+    updated_at: '2023-01-01T00:00:00Z'
+  readiness: fake
+- kind: OpenAIAPIKey
+  group: open.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: openaiapikeys
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/openai/keys
+  read:
+    method: GET
+    path: /v2/gen-ai/openai/keys/{api_key_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/openai/keys/{api_key_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/openai/keys/{api_key_uuid}
+  id:
+    param: api_key_uuid
+    from: uuid
+  writeOnly:
+  - api_key
+  envelope: api_key_info
+  terraform:
+  - digitalocean_agent_platform_openai_api_key
+  sample:
+    name: example-name
+  serverFields:
+    created_at: '2023-01-01T00:00:00Z'
+    created_by: '12345'
+    deleted_at: '2023-01-01T00:00:00Z'
+    models: []
+    updated_at: '2023-01-01T00:00:00Z'
+  readiness: fake
 - kind: App
   group: app.digitalocean.hfl.dev
   version: v1alpha1
@@ -1254,6 +1498,80 @@ kinds:
     state: running
     urls: []
   readiness: fake
+- kind: MicrovmCheckpoint
+  group: microvm.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: microvmcheckpoints
+  shape: crud
+  create:
+    method: POST
+    path: /v2/microvms/{microvm_id}/checkpoints
+  read:
+    method: GET
+    path: /v2/microvms/checkpoints/{checkpoint_id}
+  delete:
+    method: DELETE
+    path: /v2/microvms/checkpoints/{checkpoint_id}
+  params:
+  - name: microvm_id
+    field: microvmID
+  id:
+    param: checkpoint_id
+    from: id
+  envelope: checkpoint
+  terraform:
+  - digitalocean_microvm_checkpoint
+  sample:
+    microvmID: example-microvm-id
+    name: example-name
+  serverFields:
+    created_at: '2026-09-29T14:35:59Z'
+    disk_bytes: 1073741824
+    egress_policy: {}
+    failure_reason: another checkpoint of this MicroVM is in progress; retry shortly
+    memory_bytes: 2147483648
+    microvm_id: 01a0ed71-4efb-718f-9598-ca9cba942595
+    microvm_name: example-microvm
+    region: mkc1
+    size:
+      cpu: 1
+      memory: 2048
+    status: CHECKPOINT_AVAILABLE
+  readiness: fake
+- kind: MicrovmIngress
+  group: microvm.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: microvmingresses
+  shape: crud
+  create:
+    method: POST
+    path: /v2/microvms/{microvm_id}/urls
+  read:
+    method: GET
+    path: /v2/microvms/{microvm_id}
+    find:
+      list: microvm/urls
+      field: id
+      param: url_id
+  delete:
+    method: DELETE
+    path: /v2/microvms/{microvm_id}/urls/{url_id}
+  params:
+  - name: microvm_id
+    field: microvmID
+  id:
+    param: url_id
+    from: id
+  envelope: url
+  terraform:
+  - digitalocean_microvm_ingress
+  sample:
+    microvmID: example-microvm-id
+  serverFields:
+    default: true
+    hostname: 01a0ef1a-d873-793d-ae6a-5dd6239be62a.mkc1.microvm.ondigitalocean.com
+    status: ACTIVE
+  readiness: fake
 - kind: MonitorAlert
   group: monitor.digitalocean.hfl.dev
   version: v1alpha1
@@ -1872,6 +2190,298 @@ kinds:
     created_at: '2020-03-13T19:20:47.442049222Z'
     status: ACTIVE
   readiness: fake
+- kind: AgentFunction
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentfunctions
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/agents/{agent_uuid}/functions
+  read:
+    method: GET
+    path: /v2/gen-ai/agents/{agent_uuid}
+    find:
+      list: agent/functions
+      field: uuid
+      param: id
+  update:
+    method: PUT
+    path: /v2/gen-ai/agents/{agent_uuid}/functions/{id}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/agents/{agent_uuid}/functions/{id}
+  params:
+  - name: agent_uuid
+    field: agent_uuid
+  id:
+    param: id
+    from: uuid
+    find:
+      method: GET
+      path: /v2/gen-ai/agents/{agent_uuid}
+      find:
+        list: agent/functions
+      match:
+        name: "{function_name}"
+  envelope: agent
+  writeOnly:
+  - function_name
+  terraform:
+  - digitalocean_agent_platform_function
+  sample:
+    agent_uuid: 3f2a1c90-0000-4000-8000-000000000001
+    function_name: lookup-order
+    faas_name: orders/lookup
+    faas_namespace: fn-example
+    input_schema:
+      type: object
+  secretOutputs:
+  - api_key
+  readiness: fake
+- kind: AgentKnowledgeBaseAttachment
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentknowledgebaseattachments
+  shape: assoc
+  create:
+    method: POST
+    path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
+  read:
+    method: GET
+    path: /v2/gen-ai/agents/{agent_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
+  link:
+    at: knowledge_bases
+    field: knowledge_base_uuid
+    key: uuid
+  params:
+  - name: agent_uuid
+    field: agent_uuid
+  - name: knowledge_base_uuid
+    field: knowledge_base_uuid
+    inBody: true
+  envelope: agent
+  terraform:
+  - digitalocean_agent_platform_agent_knowledge_base_attachment
+  sample:
+    agent_uuid: 3f2a1c90-0000-4000-8000-000000000001
+    knowledge_base_uuid: 3f2a1c90-0000-4000-8000-000000000002
+  readiness: fake
+- kind: AgentRoute
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentroutes
+  shape: upsert
+  create:
+    method: POST
+    path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}
+  read:
+    method: GET
+    path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents
+    find:
+      list: children
+      field: uuid
+      param: child_agent_uuid
+  update:
+    method: PUT
+    path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}
+  params:
+  - name: parent_agent_uuid
+    field: parent_agent_uuid
+  - name: child_agent_uuid
+    field: child_agent_uuid
+  terraform:
+  - digitalocean_agent_platform_agent_route
+  sample:
+    parent_agent_uuid: 3f2a1c90-0000-4000-8000-000000000001
+    child_agent_uuid: 3f2a1c90-0000-4000-8000-000000000003
+    route_name: billing
+    if_case: Questions about invoices
+  secretOutputs:
+  - api_key_infos
+  - api_keys
+  - child_agents
+  - functions
+  - mcp_servers
+  - parent_agents
+  readiness: fake
+- kind: DatabaseLogsinkOpensearch
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaselogsinkopensearches
+  shape: crud
+  create:
+    method: POST
+    path: /v2/databases/{database_cluster_uuid}/logsink
+    envelope: sink
+    request:
+      sink_name: "{sink_name}"
+      sink_type: opensearch
+      config: "{config}"
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+    request:
+      config: "{config}"
+  delete:
+    method: DELETE
+    path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+  params:
+  - name: database_cluster_uuid
+    field: database_cluster_uuid
+  id:
+    param: id
+    from: sink_id
+  createOnly:
+  - sink_name
+  terraform:
+  - digitalocean_database_logsink_opensearch
+  sample:
+    database_cluster_uuid: 3f2a1c90-0000-4000-8000-000000000004
+    sink_name: example-sink
+    config:
+      url: https://logs.example.com:9200
+      index_prefix: db-logs
+  secretOutputs:
+  - config.key
+  readiness: fake
+- kind: DatabaseLogsinkRsyslog
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaselogsinkrsyslogs
+  shape: crud
+  create:
+    method: POST
+    path: /v2/databases/{database_cluster_uuid}/logsink
+    envelope: sink
+    request:
+      sink_name: "{sink_name}"
+      sink_type: rsyslog
+      config: "{config}"
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+    request:
+      config: "{config}"
+  delete:
+    method: DELETE
+    path: /v2/databases/{database_cluster_uuid}/logsink/{id}
+  params:
+  - name: database_cluster_uuid
+    field: database_cluster_uuid
+  id:
+    param: id
+    from: sink_id
+  createOnly:
+  - sink_name
+  terraform:
+  - digitalocean_database_logsink_rsyslog
+  sample:
+    database_cluster_uuid: 3f2a1c90-0000-4000-8000-000000000004
+    sink_name: example-sink
+    config:
+      server: logs.example.com
+      port: 514
+      tls: false
+      format: rfc5424
+  secretOutputs:
+  - config.key
+  readiness: fake
+- kind: DedicatedInferenceToken
+  group: dedicated.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: dedicatedinferencetokens
+  shape: crud
+  create:
+    method: POST
+    path: /v2/dedicated-inferences/{dedicated_inference_id}/tokens
+    envelope: token
+  read:
+    method: GET
+    path: /v2/dedicated-inferences/{dedicated_inference_id}/tokens
+    query:
+      per_page: '200'
+    find:
+      list: tokens
+      field: id
+      param: id
+  delete:
+    method: DELETE
+    path: /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{id}
+  params:
+  - name: dedicated_inference_id
+    field: dedicated_inference_id
+  id:
+    param: id
+    from: id
+  terraform:
+  - digitalocean_dedicated_inference_token
+  sample:
+    dedicated_inference_id: 3f2a1c90-0000-4000-8000-000000000005
+    name: ci
+  serverFields:
+    value: example-token-value
+  secretOutputs:
+  - value
+  readiness: fake
+- kind: DropletSnapshot
+  group: droplet.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: dropletsnapshots
+  shape: crud
+  create:
+    method: POST
+    path: /v2/droplets/{droplet_id}/actions
+    request:
+      type: snapshot
+      name: "{name}"
+    await:
+      id: action/id
+      path: /v2/actions/{id}
+      status: action/status
+      done:
+      - completed
+      failed:
+      - errored
+      timeout: 1800
+  read:
+    method: GET
+    path: /v2/snapshots/{id}
+  delete:
+    method: DELETE
+    path: /v2/snapshots/{id}
+  params:
+  - name: droplet_id
+    field: droplet_id
+  id:
+    param: id
+    from: id
+    find:
+      method: GET
+      path: /v2/droplets/{droplet_id}/snapshots
+      find:
+        list: snapshots
+      match:
+        name: "{name}"
+  envelope: snapshot
+  terraform:
+  - digitalocean_droplet_snapshot
+  sample:
+    droplet_id: '3164444'
+    name: before-upgrade
+  readiness: fake
 - kind: FloatingIpAssignment
   group: floating.digitalocean.hfl.dev
   version: v1alpha1
@@ -1976,6 +2586,52 @@ kinds:
   sample:
     nfs_id: 0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d
     vpc_id: 5a4981aa-9653-4bd1-bef5-d6bff52042e4
+    region: atl1
+  readiness: fake
+- kind: NfsSnapshot
+  group: nfs.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: nfssnapshots
+  shape: crud
+  create:
+    method: POST
+    path: /v2/nfs/{share_id}/actions
+    request:
+      type: snapshot
+      region: "{region}"
+      params:
+        name: "{name}"
+  read:
+    method: GET
+    path: /v2/nfs/snapshots/{id}
+    query:
+      region: "{region}"
+  delete:
+    method: DELETE
+    path: /v2/nfs/snapshots/{id}
+    query:
+      region: "{region}"
+  params:
+  - name: share_id
+    field: share_id
+  id:
+    param: id
+    from: id
+    find:
+      method: GET
+      path: /v2/nfs/snapshots
+      query:
+        share_id: "{share_id}"
+      find:
+        list: snapshots
+      match:
+        name: "{name}"
+  envelope: snapshot
+  terraform:
+  - digitalocean_nfs_snapshot
+  sample:
+    share_id: 3f2a1c90-0000-4000-8000-000000000006
+    name: nightly
     region: atl1
   readiness: fake
 - kind: ProjectResource
@@ -2111,6 +2767,44 @@ kinds:
     reserved_ipv6: 2409:40d0:f7:1017:74b4:3a96:105e:1c4f
     droplet_id: 3164444
   readiness: fake
+- kind: SpacesKey
+  group: spaces.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: spaceskeys
+  shape: crud
+  create:
+    method: POST
+    path: /v2/spaces/keys
+    envelope: key
+  read:
+    method: GET
+    path: /v2/spaces/keys/{id}
+    find:
+      list: keys
+      field: access_key
+      param: id
+  update:
+    method: PUT
+    path: /v2/spaces/keys/{id}
+    envelope: key
+  delete:
+    method: DELETE
+    path: /v2/spaces/keys/{id}
+  id:
+    param: id
+    from: access_key
+  terraform:
+  - digitalocean_spaces_key
+  sample:
+    name: ci-uploads
+    grants:
+    - bucket: example-bucket
+      permission: readwrite
+  serverFields:
+    secret_key: example-secret-key
+  secretOutputs:
+  - secret_key
+  readiness: fake
 - kind: VolumeAttachment
   group: volume.digitalocean.hfl.dev
   version: v1alpha1
@@ -2163,714 +2857,3 @@ kinds:
     droplet_id: 3164444
     region: nyc1
   readiness: fake
-- kind: AgentPlatformAgent
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformagents
-  shape: crud
-  create:
-    method: POST
-    path: /v2/gen-ai/agents
-  read:
-    method: GET
-    path: /v2/gen-ai/agents/{uuid}
-  update:
-    method: PUT
-    path: /v2/gen-ai/agents/{uuid}
-  delete:
-    method: DELETE
-    path: /v2/gen-ai/agents/{uuid}
-  params:
-  - name: uuid
-    field: uuid
-  terraform:
-  - digitalocean_agent_platform_agent
-  sample:
-    instruction: example-instruction
-    model_uuid: example-model-uuid
-    name: example-name
-    project_id: example-project-id
-    region: example-region
-    uuid: example-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/agents lacks the words platform; confirm it is this resource"
-    - "fields from Terraform schema; confirm against API: agentGuardrail, anthropicApiKey, apiKeyInfos, apiKeys, chatbot, chatbotIdentifiers, childAgents, createdAt, deployment, functions, ifCase, k and 15 more"
-    candidates:
-    - GET POST /v2/gen-ai/agents/{agent_uuid}/api_keys
-    - POST /v2/gen-ai/agents/{agent_uuid}/functions
-    - PUT DELETE /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}
-    - PUT DELETE /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}
-- kind: AgentPlatformAgentKnowledgeBaseAttachment
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformagentknowledgebaseattachments
-  shape: crud
-  create:
-    method: POST
-    path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases
-  read: {}
-  delete:
-    method: DELETE
-    path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
-  params:
-  - name: agent_uuid
-    field: agent_uuid
-  - name: knowledge_base_uuid
-    field: knowledge_base_uuid
-  terraform:
-  - digitalocean_agent_platform_agent_knowledge_base_attachment
-  sample:
-    agent_uuid: example-agent-uuid
-    knowledge_base_uuid: example-knowledge-base-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/agents/{agent_uuid}/knowledge_bases lacks the words attachment, platform; confirm it is this resource"
-    - "read: no GET on /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid} or /v2/gen-ai/agents/{agent_uuid}/knowledge_bases"
-    - "update: no PUT or PATCH on /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}: every field would be create-only (confirm, or overrides.updates)"
-    candidates:
-    - GET POST /v2/gen-ai/knowledge_bases
-    - GET PUT DELETE /v2/gen-ai/knowledge_bases/{uuid}
-    - GET POST /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
-    - PUT DELETE /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
-- kind: AgentPlatformAgentRoute
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformagentroutes
-  shape: crud
-  read:
-    method: GET
-    path: /v2/vpcs/{vpc_uuid}/routes
-  params:
-  - name: vpc_uuid
-    field: vpc_uuid
-  terraform:
-  - digitalocean_agent_platform_agent_route
-  sample:
-    childAgentUuid: example-childAgentUuid
-    parentAgentUuid: example-parentAgentUuid
-    vpc_uuid: example-vpc-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/vpcs/{vpc_uuid}/routes lacks the words agent, platform; confirm it is this resource"
-    - "create: no POST on a collection of /v2/vpcs/{vpc_uuid}/routes and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/vpcs/{vpc_uuid}/routes: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /v2/vpcs/{vpc_uuid}/routes (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: childAgentUuid, ifCase, parentAgentUuid, rollback, routeName"
-    candidates:
-    - GET POST /v2/gen-ai/agents
-    - GET PUT DELETE /v2/gen-ai/agents/{uuid}
-    - GET POST /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes
-    - PATCH DELETE /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}
-    - GET POST /v2/gen-ai/agents/{agent_uuid}/api_keys
-- kind: AgentPlatformCustomModel
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformcustommodels
-  shape: crud
-  read:
-    method: GET
-    path: /v2/gen-ai/custom_models/{uuid}
-  delete:
-    method: DELETE
-    path: /v2/gen-ai/custom_models/{uuid}
-  params:
-  - name: uuid
-    field: uuid
-  terraform:
-  - digitalocean_agent_platform_custom_model
-  sample:
-    name: example-name
-    sourceRef: []
-    sourceType: example-sourceType
-    uuid: example-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/custom_models lacks the words agent, platform; confirm it is this resource"
-    - "create: no POST on /v2/gen-ai/custom_models and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/gen-ai/custom_models/{uuid}: every field would be create-only (confirm, or overrides.updates)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: acceptTermsAndConditions, inputModalities, license, name, outputModalities, parameters, preferredGpuRegion, sourceRef, sourceType, tags"
-    candidates:
-    - POST /v2/gen-ai/custom_models/import
-    - PATCH /v2/gen-ai/custom_models/{uuid}/metadata
-    - GET POST /v2/gen-ai/agents
-    - GET PUT DELETE /v2/gen-ai/agents/{uuid}
-- kind: AgentPlatformFunction
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformfunctions
-  shape: crud
-  create:
-    method: POST
-    path: /v2/gen-ai/agents/{agent_uuid}/functions
-  read: {}
-  update:
-    method: PUT
-    path: /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}
-  delete:
-    method: DELETE
-    path: /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}
-  params:
-  - name: agent_uuid
-    field: agent_uuid
-  - name: function_uuid
-    field: function_uuid
-  terraform:
-  - digitalocean_agent_platform_function
-  sample:
-    agentId: example-agentId
-    agent_uuid: example-agent-uuid
-    faas_namespace: example-faas-namespace
-    function_name: example-function-name
-    function_uuid: example-function-uuid
-    input_schema: {}
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/agents/{agent_uuid}/functions lacks the words platform; confirm it is this resource"
-    - "read: no GET on /v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid} or /v2/gen-ai/agents/{agent_uuid}/functions"
-    - "fields from Terraform schema; confirm against API: agentId"
-    candidates:
-    - GET POST /v2/functions/namespaces
-    - GET DELETE /v2/functions/namespaces/{namespace_id}
-    - GET POST /v2/gen-ai/agents
-    - GET PUT DELETE /v2/gen-ai/agents/{uuid}
-- kind: AgentPlatformIndexingJobCancel
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformindexingjobcancels
-  shape: settings
-  read: {}
-  update:
-    method: PUT
-    path: /v2/gen-ai/indexing_jobs/{uuid}/cancel
-  params:
-  - name: uuid
-    field: uuid
-  terraform:
-  - digitalocean_agent_platform_indexing_job_cancel
-  sample:
-    uuid: example-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/indexing_jobs/{uuid}/cancel lacks the words agent, platform; confirm it is this resource"
-    - "read: no GET on /v2/gen-ai/indexing_jobs/{uuid}/cancel"
-    candidates:
-    - GET POST /v2/gen-ai/indexing_jobs
-    - GET /v2/gen-ai/indexing_jobs/{uuid}
-    - POST /v2/apps/{app_id}/job-invocations/{job_invocation_id}/cancel
-    - GET /v2/gen-ai/indexing_jobs/{indexing_job_uuid}/data_sources
-    - GET /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs
-- kind: AgentPlatformKnowledgeBase
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformknowledgebases
-  shape: crud
-  create:
-    method: POST
-    path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases
-  read: {}
-  delete:
-    method: DELETE
-    path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
-  params:
-  - name: agent_uuid
-    field: agent_uuid
-  - name: knowledge_base_uuid
-    field: knowledge_base_uuid
-  terraform:
-  - digitalocean_agent_platform_knowledge_base
-  sample:
-    agent_uuid: example-agent-uuid
-    datasources: []
-    embeddingModelUuid: example-embeddingModelUuid
-    knowledge_base_uuid: example-knowledge-base-uuid
-    name: example-name
-    projectId: example-projectId
-    region: example-region
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/agents/{agent_uuid}/knowledge_bases lacks the words platform; confirm it is this resource"
-    - "read: no GET on /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid} or /v2/gen-ai/agents/{agent_uuid}/knowledge_bases"
-    - "update: no PUT or PATCH on /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}: every field would be create-only (confirm, or overrides.updates)"
-    - "fields from Terraform schema; confirm against API: addedToAgentAt, databaseId, datasources, embeddingModelUuid, isPublic, lastIndexingJob, name, projectId, region, tags, vpcUuid"
-    candidates:
-    - GET POST /v2/gen-ai/knowledge_bases
-    - GET PUT DELETE /v2/gen-ai/knowledge_bases/{uuid}
-    - GET POST /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
-    - PUT DELETE /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
-- kind: AgentPlatformKnowledgeBaseDataSource
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformknowledgebasedatasources
-  shape: crud
-  create:
-    method: POST
-    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
-  read:
-    method: GET
-    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
-  update:
-    method: PUT
-    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
-  delete:
-    method: DELETE
-    path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
-  params:
-  - name: knowledge_base_uuid
-    field: knowledge_base_uuid
-  - name: data_source_uuid
-    field: data_source_uuid
-  terraform:
-  - digitalocean_agent_platform_knowledge_base_data_source
-  sample:
-    data_source_uuid: example-data-source-uuid
-    knowledge_base_uuid: example-knowledge-base-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources lacks the words agent, platform; confirm it is this resource"
-    - "read: no GET on the item path /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}; found only in a list (GET /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources): overrides.readFrom or listReads"
-    candidates:
-    - POST /v2/gen-ai/agents/{agent_uuid}/knowledge_bases
-    - POST DELETE /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
-    - POST /v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls
-    - GET POST /v2/gen-ai/knowledge_bases
-- kind: AgentPlatformOpenaiApiKey
-  group: agent.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: agentplatformopenaiapikeys
-  shape: crud
-  read:
-    method: GET
-    path: /v2/gen-ai/openai/keys/{uuid}/agents
-  params:
-  - name: uuid
-    field: uuid
-  terraform:
-  - digitalocean_agent_platform_openai_api_key
-  sample:
-    apiKey: example-apiKey
-    name: example-name
-    uuid: example-uuid
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/gen-ai/openai/keys/{uuid}/agents lacks the words platform; confirm it is this resource"
-    - "create: no POST on a collection of /v2/gen-ai/openai/keys/{uuid}/agents and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/gen-ai/openai/keys/{uuid}/agents: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /v2/gen-ai/openai/keys/{uuid}/agents (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: apiKey, model, name"
-    candidates:
-    - GET POST /v2/gen-ai/openai/keys
-    - GET PUT DELETE /v2/gen-ai/openai/keys/{api_key_uuid}
-    - GET POST /v2/gen-ai/agents/{agent_uuid}/api_keys
-    - PUT DELETE /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}
-    - GET /v2/gen-ai/anthropic/keys/{uuid}/agents
-- kind: ContainerRegistryDockerCredentials
-  group: container.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: containerregistrydockercredentialses
-  shape: crud
-  read:
-    method: GET
-    path: /v2/registry/docker-credentials
-  terraform:
-  - digitalocean_container_registry_docker_credentials
-  sample:
-    registryName: example-registryName
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/registry/docker-credentials lacks the words container; confirm it is this resource"
-    - "create: no POST on a collection of /v2/registry/docker-credentials and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/registry/docker-credentials: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /v2/registry/docker-credentials (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: expirySeconds, registryName, write"
-    candidates:
-    - GET /v2/registries/{registry_name}/docker-credentials
-    - GET POST DELETE /v2/registry
-    - GET POST /v2/registries
-    - GET DELETE /v2/registries/{registry_name}
-    - POST DELETE /v2/kubernetes/registry
-- kind: DatabaseAdvancedMysqlConfig
-  group: database.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: databaseadvancedmysqlconfigs
-  shape: crud
-  create:
-    method: POST
-    path: /v2/databases
-  read:
-    method: GET
-    path: /v2/databases/{database_cluster_uuid}
-  delete:
-    method: DELETE
-    path: /v2/databases/{database_cluster_uuid}
-  params:
-  - name: database_cluster_uuid
-    field: database_cluster_uuid
-  terraform:
-  - digitalocean_database_advanced_mysql_config
-  sample:
-    clusterId: example-clusterId
-    database_cluster_uuid: example-database-cluster-uuid
-    engine: pg
-    name: example-name
-    num_nodes: 1
-    region: example-region
-    size: example-size
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/databases lacks the words advanced, mysql; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/databases/{database_cluster_uuid}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/databases/{database_cluster_uuid} is DatabaseCluster's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: clusterId, mysqlParameters"
-    candidates:
-    - GET PATCH /v2/databases/{database_cluster_uuid}/config
-    - GET /v2/monitoring/metrics/database/mysql/load
-    - GET POST /v2/vector-databases
-    - GET PUT DELETE /v2/vector-databases/{id}
-- kind: DatabaseAdvancedPostgresqlConfig
-  group: database.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: databaseadvancedpostgresqlconfigs
-  shape: crud
-  create:
-    method: POST
-    path: /v2/databases
-  read:
-    method: GET
-    path: /v2/databases/{database_cluster_uuid}
-  delete:
-    method: DELETE
-    path: /v2/databases/{database_cluster_uuid}
-  params:
-  - name: database_cluster_uuid
-    field: database_cluster_uuid
-  terraform:
-  - digitalocean_database_advanced_postgresql_config
-  sample:
-    clusterId: example-clusterId
-    database_cluster_uuid: example-database-cluster-uuid
-    engine: pg
-    name: example-name
-    num_nodes: 1
-    region: example-region
-    size: example-size
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/databases lacks the words advanced, postgresql; confirm it is this resource"
-    - "update: no PUT or PATCH on /v2/databases/{database_cluster_uuid}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /v2/databases/{database_cluster_uuid} is DatabaseCluster's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: clusterId, pgParameters"
-    candidates:
-    - GET PATCH /v2/databases/{database_cluster_uuid}/config
-    - GET POST /v2/vector-databases
-    - GET PUT DELETE /v2/vector-databases/{id}
-    - GET POST /v2/databases/{database_cluster_uuid}/pools
-- kind: DatabaseLogsinkOpensearch
-  group: database.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: databaselogsinkopensearches
-  shape: crud
-  create:
-    method: POST
-    path: /v2/databases/{database_cluster_uuid}/logsink
-  read:
-    method: GET
-    path: /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
-  update:
-    method: PUT
-    path: /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
-  delete:
-    method: DELETE
-    path: /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
-  params:
-  - name: database_cluster_uuid
-    field: database_cluster_uuid
-  - name: logsink_id
-    field: logsink_id
-  terraform:
-  - digitalocean_database_logsink_opensearch
-  sample:
-    clusterId: example-clusterId
-    config: {}
-    database_cluster_uuid: example-database-cluster-uuid
-    endpoint: example-endpoint
-    indexPrefix: example-indexPrefix
-    logsink_id: example-logsink-id
-    name: example-name
-    sink_name: example-sink-name
-    sink_type: rsyslog
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: A log sink's create answers it inside {\"sink\": ...} and its read answers it bare; the generator has no option for a create's own envelope."
-    - "path: the best match /v2/databases/{database_cluster_uuid}/logsink lacks the words opensearch; confirm it is this resource"
-    - "fields from Terraform schema; confirm against API: caCert, clusterId, endpoint, indexDaysMax, indexPrefix, name, timeoutSeconds"
-    candidates:
-    - GET POST /v2/databases
-    - GET DELETE /v2/databases/{database_cluster_uuid}
-    - GET PATCH /v2/databases/{database_cluster_uuid}/config
-    - GET POST /v2/vector-databases
-- kind: DatabaseLogsinkRsyslog
-  group: database.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: databaselogsinkrsyslogs
-  shape: crud
-  create:
-    method: POST
-    path: /v2/databases/{database_cluster_uuid}/logsink
-  read:
-    method: GET
-    path: /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
-  update:
-    method: PUT
-    path: /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
-  delete:
-    method: DELETE
-    path: /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
-  params:
-  - name: database_cluster_uuid
-    field: database_cluster_uuid
-  - name: logsink_id
-    field: logsink_id
-  terraform:
-  - digitalocean_database_logsink_rsyslog
-  sample:
-    clusterId: example-clusterId
-    config: {}
-    database_cluster_uuid: example-database-cluster-uuid
-    logsink_id: example-logsink-id
-    name: example-name
-    port: 1
-    server: example-server
-    sink_name: example-sink-name
-    sink_type: rsyslog
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: As digitalocean_database_logsink_opensearch."
-    - "path: the best match /v2/databases/{database_cluster_uuid}/logsink lacks the words rsyslog; confirm it is this resource"
-    - "fields from Terraform schema; confirm against API: caCert, clientCert, clientKey, clusterId, format, logline, name, port, server, structuredData, tls"
-    candidates:
-    - GET POST /v2/databases
-    - GET DELETE /v2/databases/{database_cluster_uuid}
-    - GET PATCH /v2/databases/{database_cluster_uuid}/config
-    - GET POST /v2/vector-databases
-- kind: DedicatedInferenceToken
-  group: dedicated.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: dedicatedinferencetokens
-  shape: crud
-  create:
-    method: POST
-    path: /v2/dedicated-inferences/{dedicated_inference_id}/tokens
-  read:
-    method: GET
-    path: /v2/dedicated-inferences/{dedicated_inference_id}/tokens
-  delete:
-    method: DELETE
-    path: /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}
-  params:
-  - name: dedicated_inference_id
-    field: dedicated_inference_id
-  - name: token_id
-    field: token_id
-  terraform:
-  - digitalocean_dedicated_inference_token
-  sample:
-    dedicated_inference_id: example-dedicated-inference-id
-    name: example-name
-    token_id: example-token-id
-  readiness: draft
-  draft:
-    open:
-    - "read: no GET on the item path /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}; found only in a list (GET /v2/dedicated-inferences/{dedicated_inference_id}/tokens): overrides.readFrom or listReads"
-    - "update: no PUT or PATCH on /v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}: every field would be create-only (confirm, or overrides.updates)"
-    candidates:
-    - GET POST /v2/dedicated-inferences
-    - GET PATCH DELETE /v2/dedicated-inferences/{dedicated_inference_id}
-    - GET /v2/dedicated-inferences/sizes
-    - GET /v2/dedicated-inferences/{dedicated_inference_id}/ca
-- kind: DropletSnapshot
-  group: droplet.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: dropletsnapshots
-  shape: crud
-  read:
-    method: GET
-    path: /v2/droplets/{droplet_id}/snapshots
-  params:
-  - name: droplet_id
-    field: droplet_id
-  terraform:
-  - digitalocean_droplet_snapshot
-  sample:
-    droplet_id: example-droplet-id
-    name: example-name
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Made by a Droplet action (POST /v2/droplets/{droplet_id}/actions, type snapshot), read and deleted as a snapshot (/v2/snapshots/{snapshot_id}); no kind shape for a create by action yet."
-    - "create: no POST on a collection of /v2/droplets/{droplet_id}/snapshots and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/droplets/{droplet_id}/snapshots: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /v2/droplets/{droplet_id}/snapshots (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: name"
-    candidates:
-    - GET POST DELETE /v2/droplets
-    - GET DELETE /v2/droplets/{droplet_id}
-    - GET /v2/snapshots
-    - GET DELETE /v2/snapshots/{snapshot_id}
-    - GET POST /v2/droplets/autoscale
-- kind: MicrovmCheckpoint
-  group: microvm.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: microvmcheckpoints
-  shape: crud
-  read:
-    method: GET
-    path: /v2/microvms/checkpoints/{checkpoint_id}
-  delete:
-    method: DELETE
-    path: /v2/microvms/checkpoints/{checkpoint_id}
-  params:
-  - name: checkpoint_id
-    field: checkpoint_id
-  terraform:
-  - digitalocean_microvm_checkpoint
-  sample:
-    checkpoint_id: example-checkpoint-id
-    microvmId: example-microvmId
-  readiness: draft
-  draft:
-    open:
-    - "create: no POST on /v2/microvms/checkpoints and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/microvms/checkpoints/{checkpoint_id}: every field would be create-only (confirm, or overrides.updates)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: microvmId, name"
-    candidates:
-    - POST /v2/microvms/{microvm_id}/checkpoints
-    - GET POST /v2/microvms
-    - GET PATCH DELETE /v2/microvms/{microvm_id}
-    - POST /v2/microvms/{microvm_id}/urls
-- kind: MicrovmIngress
-  group: microvm.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: microvmingresses
-  shape: crud
-  create:
-    method: POST
-    path: /v2/microvms
-  read:
-    method: GET
-    path: /v2/microvms/{microvm_id}
-  update:
-    method: PATCH
-    path: /v2/microvms/{microvm_id}
-  delete:
-    method: DELETE
-    path: /v2/microvms/{microvm_id}
-  params:
-  - name: microvm_id
-    field: microvm_id
-  terraform:
-  - digitalocean_microvm_ingress
-  sample:
-    microvm_id: example-microvm-id
-    name: example-name
-    source: {}
-  readiness: draft
-  draft:
-    open:
-    - "path: the best match /v2/microvms lacks the words ingress; confirm it is this resource"
-    - "path: /v2/microvms/{microvm_id} is Microvm's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: port"
-    candidates:
-    - GET /v2/microvms/checkpoints
-    - POST /v2/microvms/{microvm_id}/urls
-    - GET PUT /v2/microvms/{microvm_id}/files
-    - DELETE /v2/microvms/{microvm_id}/urls/{url_id}
-- kind: NfsSnapshot
-  group: nfs.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: nfssnapshots
-  shape: crud
-  read:
-    method: GET
-    path: /v2/nfs/snapshots/{nfs_snapshot_id}
-  delete:
-    method: DELETE
-    path: /v2/nfs/snapshots/{nfs_snapshot_id}
-  params:
-  - name: nfs_snapshot_id
-    field: nfs_snapshot_id
-  terraform:
-  - digitalocean_nfs_snapshot
-  sample:
-    name: example-name
-    nfs_snapshot_id: example-nfs-snapshot-id
-    region: example-region
-    shareId: example-shareId
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Made by an NFS action (POST /v2/nfs/{nfs_id}/actions, type snapshot), read and deleted at /v2/nfs/snapshots/{nfs_snapshot_id}; no kind shape for a create by action yet."
-    - "create: no POST on /v2/nfs/snapshots and no PUT on the item path"
-    - "update: no PUT or PATCH on /v2/nfs/snapshots/{nfs_snapshot_id}: every field would be create-only (confirm, or overrides.updates)"
-    - "body: no request body in the spec for the create or update"
-    - "fields from Terraform schema; confirm against API: name, region, shareId"
-    candidates:
-    - GET POST /v2/nfs
-    - GET DELETE /v2/nfs/{nfs_id}
-    - GET /v2/snapshots
-    - GET DELETE /v2/snapshots/{snapshot_id}
-- kind: SpacesKey
-  group: spaces.digitalocean.hfl.dev
-  version: v1alpha1
-  plural: spaceskeys
-  shape: crud
-  create:
-    method: POST
-    path: /v2/spaces/keys
-  read:
-    method: GET
-    path: /v2/spaces/keys/{access_key}
-  update:
-    method: PATCH
-    path: /v2/spaces/keys/{access_key}
-  delete:
-    method: DELETE
-    path: /v2/spaces/keys/{access_key}
-  params:
-  - name: access_key
-    field: access_key
-  terraform:
-  - digitalocean_spaces_key
-  sample:
-    access_key: example-access-key
-    name: example-name
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: A Spaces key's create answers {\"key\": ...} and its read a list, {\"keys\": [...]}; the secret key is answered only by the create."
-    - "fields from Terraform schema; confirm against API: grant"
-    candidates:
-    - GET POST /v2/account/keys
-    - GET PUT DELETE /v2/account/keys/{ssh_key_identifier}
-    - GET POST /v2/functions/namespaces/{namespace_id}/keys
-    - PUT DELETE /v2/functions/namespaces/{namespace_id}/keys/{key_id}

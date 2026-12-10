@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/custom_models/import",
+      "body": "{\"description\":\"example-description\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/gen-ai/custom_models/270000018/metadata",
+      "body": "{\"description\":\"changed-description\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"changed-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"changed-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/gen-ai/custom_models/270000018/metadata",
+      "body": "{\"description\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"hfl-live-drift\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"hfl-live-drift\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/gen-ai/custom_models/270000018/metadata",
+      "body": "{\"description\":\"changed-description\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"changed-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"model\":{\"active_deployments\":[],\"architecture\":\"example string\",\"config_json\":{},\"context_length\":123,\"cost_estimate_per_month\":123,\"created_at\":\"2023-01-01T00:00:00Z\",\"description\":\"changed-description\",\"error_message\":\"example string\",\"file_count\":123,\"input_modalities\":[],\"license\":\"example string\",\"output_modalities\":[],\"parameters\":\"12345\",\"status\":\"STATUS_UNSPECIFIED\",\"storage_region\":\"example string\",\"team_id\":\"12345\",\"total_size_bytes\":\"12345\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"uuid\":270000018}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/custom_models/270000018",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

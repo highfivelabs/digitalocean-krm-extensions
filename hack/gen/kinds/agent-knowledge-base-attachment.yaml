@@ -1,0 +1,28 @@
+# A knowledge base attached to an agent: POST and DELETE
+# /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}, read
+# back as the agent's knowledge_bases.
+terraform: [digitalocean_agent_platform_agent_knowledge_base_attachment]
+kind: AgentKnowledgeBaseAttachment
+group: agent
+shape: assoc
+params:
+  agent_uuid:
+    type: string
+    description: The agent's ID.
+  knowledge_base_uuid:
+    type: string
+    inBody: true
+fields: {}
+required: []
+envelope: agent
+link: {at: knowledge_bases, field: knowledge_base_uuid, key: uuid}
+create:
+  method: POST
+  path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
+read:
+  method: GET
+  path: /v2/gen-ai/agents/{agent_uuid}
+delete:
+  method: DELETE
+  path: /v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}
+sample: {agent_uuid: 3f2a1c90-0000-4000-8000-000000000001, knowledge_base_uuid: 3f2a1c90-0000-4000-8000-000000000002}

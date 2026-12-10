@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: agentplatformcustommodels.agent.digitalocean.hfl.dev
+  name: agentfunctions.agent.digitalocean.hfl.dev
   annotations:
-    hfl.dev/terraform: digitalocean_agent_platform_custom_model
-    hfl.dev/api-path: /v2/gen-ai/custom_models/{uuid}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: digitalocean_agent_platform_function
+    hfl.dev/api-path: POST /v2/gen-ai/agents/{agent_uuid}/functions; GET /v2/gen-ai/agents/{agent_uuid}; PUT /v2/gen-ai/agents/{agent_uuid}/functions/{id}; DELETE /v2/gen-ai/agents/{agent_uuid}/functions/{id}
+    hfl.dev/readiness: fake
 spec:
   group: agent.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: AgentPlatformCustomModel
-    listKind: AgentPlatformCustomModelList
-    plural: agentplatformcustommodels
-    singular: agentplatformcustommodel
+    kind: AgentFunction
+    listKind: AgentFunctionList
+    plural: agentfunctions
+    singular: agentfunction
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AgentPlatformCustomModel: DRAFT for Terraform's digitalocean_agent_platform_custom_model, not reconciled (no controller runs for it). Open items: path: the best match /v2/gen-ai/custom_models lacks the words agent, platform; confirm it is this resource; create: no POST on /v2/gen-ai/custom_models and no PUT on the item path; update: no PUT or PATCH on /v2/gen-ai/custom_models/{uuid}: every field would be create-only (confirm, or overrides.updates); body: no request body in the spec for the create or update; fields from Terraform schema; confirm against API: acceptTermsAndConditions, inputModalities, license, name, outputModalities, parameters, preferredGpuRegion, sourceRef, sourceType, tags"
+        description: "AgentFunction: crud resource at POST /v2/gen-ai/agents/{agent_uuid}/functions; GET /v2/gen-ai/agents/{agent_uuid}; PUT /v2/gen-ai/agents/{agent_uuid}/functions/{id}; DELETE /v2/gen-ai/agents/{agent_uuid}/functions/{id}. Terraform equivalent: digitalocean_agent_platform_function. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,53 +48,23 @@ spec:
           spec:
             type: object
             properties:
-              uuid:
+              agent_uuid:
                 type: string
-                description: Fills {uuid} in the API path.
-              acceptTermsAndConditions:
-                type: boolean
-              inputModalities:
-                type: array
-                items:
-                  type: string
-              license:
+                description: The agent's ID.
+              function_name:
                 type: string
-              name:
+              description:
                 type: string
-              outputModalities:
-                type: array
-                items:
-                  type: string
-              parameters:
+              faas_name:
                 type: string
-              preferredGpuRegion:
+              faas_namespace:
                 type: string
-              sourceRef:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    accessType:
-                      type: string
-                    bucket:
-                      type: string
-                    commitSha:
-                      type: string
-                    hfToken:
-                      type: string
-                      description: "Sensitive in Terraform: set it from a Secret (spec.secretRefs)."
-                    prefix:
-                      type: string
-                    region:
-                      type: string
-                    repoId:
-                      type: string
-              sourceType:
-                type: string
-              tags:
-                type: array
-                items:
-                  type: string
+              input_schema:
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              output_schema:
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -134,11 +104,25 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in api_key to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                required:
+                - name
+            x-kubernetes-validations:
+            - rule: has(self.agent_uuid) || (has(self.fieldRefs) && 'agent_uuid' in self.fieldRefs)
+              message: spec.agent_uuid is required (or set it from spec.fieldRefs.agent_uuid)
+            - rule: has(self.faas_name) || (has(self.fieldRefs) && 'faas_name' in self.fieldRefs) || (has(self.secretRefs) && 'faas_name' in self.secretRefs)
+              message: spec.faas_name is required (or set it from spec.fieldRefs.faas_name or spec.secretRefs.faas_name)
+            - rule: has(self.faas_namespace) || (has(self.fieldRefs) && 'faas_namespace' in self.fieldRefs) || (has(self.secretRefs) && 'faas_namespace' in self.secretRefs)
+              message: spec.faas_namespace is required (or set it from spec.fieldRefs.faas_namespace or spec.secretRefs.faas_namespace)
+            - rule: has(self.function_name) || (has(self.fieldRefs) && 'function_name' in self.fieldRefs) || (has(self.secretRefs) && 'function_name' in self.secretRefs)
+              message: spec.function_name is required (or set it from spec.fieldRefs.function_name or spec.secretRefs.function_name)
             required:
-            - name
-            - sourceRef
-            - sourceType
-            - uuid
+            - input_schema
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -152,7 +136,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: active_deployments, architecture, context_length, cost_estimate_per_month, created_at, error_message, file_count, status, storage_region, team_id, total_size_bytes, updated_at, uuid"
               conditions:
                 type: array
                 items:

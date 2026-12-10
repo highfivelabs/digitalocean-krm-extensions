@@ -18,14 +18,14 @@
       "body": "{\"droplet_id\":3164444,\"type\":\"assign\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":990000009,\"status\":\"in-progress\"}}\n"
+      "response": "{\"action\":{\"id\":990000010,\"status\":\"in-progress\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/actions/990000009",
+      "path": "/v2/actions/990000010",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":\"990000009\",\"status\":\"completed\"}}\n"
+      "response": "{\"action\":{\"id\":\"990000010\",\"status\":\"completed\"}}\n"
     },
     {
       "method": "GET",
@@ -47,14 +47,14 @@
       "body": "{\"type\":\"unassign\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":990000010,\"status\":\"in-progress\"}}\n"
+      "response": "{\"action\":{\"id\":990000011,\"status\":\"in-progress\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/actions/990000010",
+      "path": "/v2/actions/990000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"action\":{\"id\":\"990000010\",\"status\":\"completed\"}}\n"
+      "response": "{\"action\":{\"id\":\"990000011\",\"status\":\"completed\"}}\n"
     }
   ]
 }

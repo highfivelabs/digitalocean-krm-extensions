@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: agentplatformknowledgebasedatasources.agent.digitalocean.hfl.dev
+  name: knowledgebasedatasources.knowledge.digitalocean.hfl.dev
   annotations:
     hfl.dev/terraform: digitalocean_agent_platform_knowledge_base_data_source
-    hfl.dev/api-path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources
-    hfl.dev/readiness: draft
+    hfl.dev/api-path: /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}
+    hfl.dev/readiness: fake
 spec:
-  group: agent.digitalocean.hfl.dev
+  group: knowledge.digitalocean.hfl.dev
   scope: Namespaced
   names:
-    kind: AgentPlatformKnowledgeBaseDataSource
-    listKind: AgentPlatformKnowledgeBaseDataSourceList
-    plural: agentplatformknowledgebasedatasources
-    singular: agentplatformknowledgebasedatasource
+    kind: KnowledgeBaseDataSource
+    listKind: KnowledgeBaseDataSourceList
+    plural: knowledgebasedatasources
+    singular: knowledgebasedatasource
     categories:
     - hfl
     - digitalocean
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AgentPlatformKnowledgeBaseDataSource: DRAFT for Terraform's digitalocean_agent_platform_knowledge_base_data_source, not reconciled (no controller runs for it). Open items: path: the best match /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources lacks the words agent, platform; confirm it is this resource; read: no GET on the item path /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}; found only in a list (GET /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources): overrides.readFrom or listReads"
+        description: "KnowledgeBaseDataSource: crud resource at /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}. Terraform equivalent: digitalocean_agent_platform_knowledge_base_data_source. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -50,10 +50,47 @@ spec:
             properties:
               knowledge_base_uuid:
                 type: string
-                description: Fills {knowledge_base_uuid} in the API path; Terraform's knowledge_base_uuid.
-              data_source_uuid:
+                description: Fills {knowledge_base_uuid} in /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}.
+              aws_data_source:
+                description: AWS S3 Data Source
+                type: object
+                properties:
+                  bucket_name:
+                    description: Spaces bucket name
+                    type: string
+                  item_path:
+                    type: string
+                  key_id:
+                    description: The AWS Key ID
+                    type: string
+                  region:
+                    description: Region of bucket
+                    type: string
+                  secret_key:
+                    description: The AWS Secret Key
+                    type: string
+              chunking_algorithm:
                 type: string
-                description: Fills {data_source_uuid} in the API path.
+                enum:
+                - CHUNKING_ALGORITHM_UNKNOWN
+                - CHUNKING_ALGORITHM_SECTION_BASED
+                - CHUNKING_ALGORITHM_HIERARCHICAL
+                - CHUNKING_ALGORITHM_SEMANTIC
+                - CHUNKING_ALGORITHM_FIXED_LENGTH
+              chunking_options:
+                type: object
+                properties:
+                  child_chunk_size:
+                    type: integer
+                  max_chunk_size:
+                    description: Common options
+                    type: integer
+                  parent_chunk_size:
+                    description: Hierarchical options
+                    type: integer
+                  semantic_threshold:
+                    description: Semantic options
+                    type: number
               spaces_data_source:
                 description: Spaces Bucket Data Source
                 type: object
@@ -130,9 +167,9 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - data_source_uuid
-            - knowledge_base_uuid
+            x-kubernetes-validations:
+            - rule: has(self.knowledge_base_uuid) || (has(self.fieldRefs) && 'knowledge_base_uuid' in self.fieldRefs)
+              message: spec.knowledge_base_uuid is required (or set it from spec.fieldRefs.knowledge_base_uuid)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
