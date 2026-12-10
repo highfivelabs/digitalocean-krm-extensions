@@ -49,26 +49,19 @@ spec:
             type: object
             properties:
               accept_hf_token_storage:
-                description: Whether the caller accepts storage of their HuggingFace token for gated model access
                 type: boolean
               accept_terms_and_conditions:
-                description: Whether the caller accepts the terms and conditions for importing this model
                 type: boolean
               description:
-                description: Description of the model
                 type: string
               name:
-                description: Name for the imported model
                 type: string
               preferred_gpu_region:
-                description: Preferred GPU region for deployment
                 type: string
               source_ref:
-                description: Reference to the original source of the model
                 type: object
                 properties:
                   access_type:
-                    description: Access level required for the model repository
                     type: string
                     enum:
                     - ACCESS_TYPE_UNSPECIFIED
@@ -76,25 +69,18 @@ spec:
                     - ACCESS_TYPE_PRIVATE
                     - ACCESS_TYPE_GATED
                   bucket:
-                    description: Spaces bucket name
                     type: string
                   commit_sha:
-                    description: Git commit SHA of the model version
                     type: string
                   hf_token:
-                    description: User-provided HuggingFace token for gated/private models (not persisted in source_ref)
                     type: string
                   prefix:
-                    description: Object prefix path in the bucket
                     type: string
                   region:
-                    description: Spaces bucket region
                     type: string
                   repo_id:
-                    description: Huggingface repository identifier
                     type: string
               source_type:
-                description: Source from which the model was imported
                 type: string
                 enum:
                 - SOURCE_TYPE_UNSPECIFIED
@@ -103,11 +89,9 @@ spec:
                 - SOURCE_TYPE_SDK_UPLOAD
                 - SOURCE_TYPE_FINE_TUNING
               tags:
-                description: User-defined tags for organizing models
                 type: object
                 properties:
                   tags:
-                    description: List of tag strings
                     type: array
                     items:
                       type: string

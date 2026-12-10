@@ -8,7 +8,6 @@ shape: assoc
 params:
   agent_uuid:
     type: string
-    description: The agent's ID.
   knowledge_base_uuid:
     type: string
     inBody: true

@@ -50,12 +50,9 @@ spec:
             properties:
               volume_id:
                 type: string
-                description: The ID of the block storage volume.
               droplet_id:
-                description: The unique identifier for the Droplet the volume will be attached or detached from.
                 type: integer
               region:
-                description: The slug identifier for the region where the resource will initially be  available.
                 type: string
               connectionRef:
                 type: object

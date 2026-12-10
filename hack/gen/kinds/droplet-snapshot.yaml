@@ -9,7 +9,6 @@ shape: crud
 params:
   droplet_id:
     type: string
-    description: The Droplet's ID.
 fields:
   name:
     type: string

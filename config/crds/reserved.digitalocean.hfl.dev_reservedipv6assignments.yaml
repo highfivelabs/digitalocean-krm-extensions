@@ -50,9 +50,7 @@ spec:
             properties:
               reserved_ipv6:
                 type: string
-                description: A reserved IPv6 address.
               droplet_id:
-                description: The ID of the Droplet that the reserved IPv6 will be assigned to.
                 type: integer
               connectionRef:
                 type: object

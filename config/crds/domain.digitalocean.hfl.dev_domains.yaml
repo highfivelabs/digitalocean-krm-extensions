@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance, `example.com` is a valid domain name.
                 type: string
               ip_address:
-                description: This optional attribute may contain an IP address. When provided, an A record will be automatically created pointing to the apex domain.
                 type: string
               connectionRef:
                 type: object

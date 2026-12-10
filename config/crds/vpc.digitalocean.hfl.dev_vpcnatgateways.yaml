@@ -49,15 +49,12 @@ spec:
             type: object
             properties:
               name:
-                description: The human-readable name of the VPC NAT gateway.
                 type: string
               type:
-                description: The type of the VPC NAT gateway.
                 type: string
                 enum:
                 - PUBLIC
               region:
-                description: The region in which the VPC NAT gateway is created.
                 type: string
                 enum:
                 - nyc1
@@ -76,50 +73,37 @@ spec:
                 - syd1
                 - atl1
               size:
-                description: The size of the VPC NAT gateway.
                 type: integer
               vpcs:
-                description: An array of VPCs associated with the VPC NAT gateway.
                 type: array
                 items:
                   type: object
                   properties:
                     vpc_uuid:
-                      description: The unique identifier of the VPC to which the NAT gateway is attached.
                       type: string
                     subnet_uuid:
-                      description: The unique identifier of the VPC subnet to which the NAT gateway is attached.
                       type: string
                     default_gateway:
-                      description: The classification of the NAT gateway as the default egress route for the VPC traffic.
                       type: boolean
                   required:
                   - vpc_uuid
               udp_timeout_seconds:
-                description: The UDP timeout in seconds for the VPC NAT gateway.
                 type: integer
               icmp_timeout_seconds:
-                description: The ICMP timeout in seconds for the VPC NAT gateway.
                 type: integer
               tcp_timeout_seconds:
-                description: The TCP timeout in seconds for the VPC NAT gateway.
                 type: integer
               egresses:
-                description: An optional object specifying the public egress IP address to assign to the VPC NAT gateway. Provide this only to use a specific address. If omitted, DigitalOcean allocates a public IP address automatically.
                 type: object
                 properties:
                   public_gateways:
-                    description: An array containing a single public gateway object that sets the gateway's public egress IP address.
                     type: array
                     items:
-                      description: Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip` takes precedence if both are provided. The assigned address is returned in the `ipv4` field of GET and list responses.
                       type: object
                       properties:
                         ip:
-                          description: The public egress IP address to assign to the VPC NAT gateway, and the preferred field for setting it. Provide an unassigned Bring Your Own IP (BYOIP) address on your account in the same region to use your own IP address. This field is only applied when creating the gateway and cannot be changed afterward. The assigned address is returned as `ipv4` in GET and list responses.
                           type: string
                         ipv4:
-                          description: An alternative to `ip` for setting the public egress IP address on create. Accepts the same value as `ip`, which takes precedence if both are provided. This field is only applied when creating the gateway and cannot be changed afterward.
                           type: string
               connectionRef:
                 type: object

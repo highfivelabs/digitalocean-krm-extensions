@@ -55,25 +55,18 @@ spec:
                 type: object
                 properties:
                   host:
-                    description: The FQDN pointing to the database cluster's current primary node.
                     type: string
                   port:
-                    description: The port on which the database cluster is listening.
                     type: integer
                   dbname:
-                    description: The name of the default database.
                     type: string
                   username:
-                    description: The default user for the database.
                     type: string
                   password:
-                    description: The randomly generated password for the default user.
                     type: string
               disable_ssl:
-                description: Enables SSL encryption when connecting to the source database.
                 type: boolean
               ignore_dbs:
-                description: List of databases that should be ignored during migration.
                 type: array
                 items:
                   type: string

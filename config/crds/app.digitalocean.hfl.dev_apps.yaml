@@ -49,14 +49,11 @@ spec:
             type: object
             properties:
               spec:
-                description: The desired configuration of an application.
                 type: object
                 properties:
                   name:
-                    description: The name of the app. Must be unique across all apps in the same account.
                     type: string
                   region:
-                    description: "The slug form of the geographical origin of the app. Default: `nearest available`"
                     type: string
                     enum:
                     - atl
@@ -70,31 +67,19 @@ spec:
                     - sgp
                     - syd
                   disable_edge_cache:
-                    description: If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting a
                     type: boolean
                   disable_email_obfuscation:
-                    description: 'If set to `true`, email addresses in the app will not be obfuscated. This is
-
-                      useful for apps that require email addresses to be visible (in the HTML markup).'
                     type: boolean
                   enhanced_threat_control_enabled:
-                    description: If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
                     type: boolean
                   domains:
-                    description: A set of hostnames where the application will be available.
                     type: array
                     items:
                       type: object
                       properties:
                         domain:
-                          description: The hostname for the domain
                           type: string
                         type:
-                          description: '- DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
-
-                            - PRIMARY: The primary domain for this app that is displayed as the default in the control panel, used in bindable environment variables, and any other places that reference an app''s live URL. Only one domain may be set as primary.
-
-                            - ALIAS: A non-primary domain'
                           type: string
                           enum:
                           - UNSPECIFIED
@@ -102,22 +87,10 @@ spec:
                           - PRIMARY
                           - ALIAS
                         wildcard:
-                          description: Indicates whether the domain includes all sub-domains, in addition to the given domain
                           type: boolean
                         zone:
-                          description: 'Optional. If the domain uses DigitalOcean DNS and you would like App
-
-                            Platform to automatically manage it for you, set this to the name of the
-
-                            domain on your account.
-
-
-                            For example, If the domain you are adding is `app.domain.com`, the zone
-
-                            could be `domain.com`.'
                           type: string
                         minimum_tls_version:
-                          description: "The minimum version of TLS a client application can use to access resources for the domain.  Must be one of the following values wrapped within quotations: `\"1.2\"` or `\"1.3\"`."
                           type: string
                           enum:
                           - '1.2'
@@ -125,125 +98,86 @@ spec:
                       required:
                       - domain
                   services:
-                    description: Workloads which expose publicly-accessible HTTP services.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: The name. Must be unique across all components within the same app.
                           type: string
                         git:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             repo_clone_url:
-                              description: "The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`"
                               type: string
                         github:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         gitlab:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         bitbucket:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         image:
                           type: object
                           properties:
                             registry:
-                              description: The registry name. Must be left empty for the `DOCR` registry type.
                               type: string
                             registry_type:
-                              description: '- DOCKER_HUB: The DockerHub container registry type.
-
-                                - DOCR: The DigitalOcean container registry type.
-
-                                - GHCR: The Github container registry type.'
                               type: string
                               enum:
                               - DOCKER_HUB
                               - DOCR
                               - GHCR
                             registry_credentials:
-                              description: 'The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
-
-                                - "$username:$access_token" for registries of type `DOCKER_HUB`.
-
-                                - "$username:$access_token" for registries of type `GHCR`.'
                               type: string
                             repository:
-                              description: The repository name.
                               type: string
                             tag:
-                              description: The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
                               type: string
                             digest:
-                              description: The image digest. Cannot be specified if tag is provided.
                               type: string
                             deploy_on_push:
                               type: object
                               properties:
                                 enabled:
-                                  description: Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
                                   type: boolean
                         dockerfile_path:
-                          description: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
                           type: string
                         build_command:
-                          description: An optional build command to run while building this component from source.
                           type: string
                         run_command:
-                          description: An optional run command to override the component's default.
                           type: string
                         source_dir:
-                          description: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
                           type: string
                         envs:
-                          description: A list of environment variables made available to the component.
                           type: array
                           items:
                             type: object
                             properties:
                               key:
-                                description: The variable name
                                 type: string
                               scope:
-                                description: '- RUN_TIME: Made available only at run-time
-
-                                  - BUILD_TIME: Made available only at build-time
-
-                                  - RUN_AND_BUILD_TIME: Made available at both build and run-time'
                                 type: string
                                 enum:
                                 - UNSET
@@ -251,23 +185,17 @@ spec:
                                 - BUILD_TIME
                                 - RUN_AND_BUILD_TIME
                               type:
-                                description: '- GENERAL: A plain-text environment variable
-
-                                  - SECRET: A secret encrypted environment variable'
                                 type: string
                                 enum:
                                 - GENERAL
                                 - SECRET
                               value:
-                                description: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
                                 type: string
                             required:
                             - key
                         environment_slug:
-                          description: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
                           type: string
                         log_destinations:
-                          description: A list of configured log forwarding destinations.
                           type: array
                           items:
                             type: object
@@ -275,7 +203,6 @@ spec:
                               name:
                                 type: string
                               papertrail:
-                                description: Papertrail configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -283,7 +210,6 @@ spec:
                                 required:
                                 - endpoint
                               datadog:
-                                description: DataDog configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -293,13 +219,11 @@ spec:
                                 required:
                                 - api_key
                               logtail:
-                                description: Logtail configuration.
                                 type: object
                                 properties:
                                   token:
                                     x-kubernetes-preserve-unknown-fields: true
                               open_search:
-                                description: OpenSearch configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -313,38 +237,30 @@ spec:
                             required:
                             - name
                         instance_count:
-                          description: "The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used."
                           type: integer
                         instance_size_slug:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: "The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`"
                         autoscaling:
                           type: object
                           properties:
                             min_instance_count:
-                              description: The minimum amount of instances for this component.
                               type: integer
                             max_instance_count:
-                              description: The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
                               type: integer
                             metrics:
-                              description: The metrics that the component is scaled on.
                               type: object
                               properties:
                                 cpu:
-                                  description: Settings for scaling the component based on CPU utilization.
                                   type: object
                                   properties:
                                     percent:
                                       x-kubernetes-preserve-unknown-fields: true
                                 requests_per_second:
-                                  description: Settings for scaling the component based on requests per second.
                                   type: object
                                   properties:
                                     per_instance:
                                       x-kubernetes-preserve-unknown-fields: true
                                 request_duration:
-                                  description: Settings for scaling the component based on request duration.
                                   type: object
                                   properties:
                                     p95_milliseconds:
@@ -353,7 +269,6 @@ spec:
                           type: object
                           properties:
                             allow_origins:
-                              description: The set of allowed CORS origins.
                               type: array
                               items:
                                 type: object
@@ -365,240 +280,165 @@ spec:
                                   regex:
                                     x-kubernetes-preserve-unknown-fields: true
                             allow_methods:
-                              description: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
                               type: array
                               items:
                                 type: string
                             allow_headers:
-                              description: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
                               type: array
                               items:
                                 type: string
                             expose_headers:
-                              description: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
                               type: array
                               items:
                                 type: string
                             max_age:
-                              description: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
                               type: string
                             allow_credentials:
-                              description: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
                               type: boolean
                         health_check:
                           type: object
                           properties:
                             failure_threshold:
-                              description: The number of failed health checks before considered unhealthy.
                               type: integer
                             port:
-                              description: The port on which the health check will be performed. If not set, the health check will be performed on the component's http_port.
                               type: integer
                             http_path:
-                              description: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
                               type: string
                             initial_delay_seconds:
-                              description: The number of seconds to wait before beginning health checks.
                               type: integer
                             period_seconds:
-                              description: The number of seconds to wait between health checks.
                               type: integer
                             success_threshold:
-                              description: The number of successful health checks before considered healthy.
                               type: integer
                             timeout_seconds:
-                              description: The number of seconds after which the check times out.
                               type: integer
                         liveness_health_check:
                           type: object
                           properties:
                             failure_threshold:
-                              description: The number of failed health checks before considered unhealthy.
                               type: integer
                             port:
-                              description: The port on which the health check will be performed.
                               type: integer
                             http_path:
-                              description: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
                               type: string
                             initial_delay_seconds:
-                              description: The number of seconds to wait before beginning health checks.
                               type: integer
                             period_seconds:
-                              description: The number of seconds to wait between health checks.
                               type: integer
                             success_threshold:
-                              description: The number of successful health checks before considered healthy.
                               type: integer
                             timeout_seconds:
-                              description: The number of seconds after which the check times out.
                               type: integer
                         protocol:
-                          description: 'The protocol which the service uses to serve traffic on the http_port.
-
-
-                            - `HTTP`: The app is serving the HTTP protocol. Default.
-
-                            - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
-
-                            '
                           type: string
                           enum:
                           - HTTP
                           - HTTP2
                         http_port:
-                          description: 'The internal port on which this service''s run command will listen. Default: 8080
-
-                            If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.'
                           type: integer
                         internal_ports:
-                          description: The ports on which this service will listen for internal traffic.
                           type: array
                           items:
                             type: integer
                         routes:
-                          description: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
                           type: array
                           items:
                             type: object
                             properties:
                               path:
-                                description: (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
                                 type: string
                               preserve_path_prefix:
-                                description: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
                                 type: boolean
                         termination:
                           type: object
                           properties:
                             drain_seconds:
-                              description: The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
                               type: integer
                             grace_period_seconds:
-                              description: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
                               type: integer
                       required:
                       - name
                   static_sites:
-                    description: Content which can be rendered to static web assets.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: The name. Must be unique across all components within the same app.
                           type: string
                         git:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             repo_clone_url:
-                              description: "The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`"
                               type: string
                         github:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         gitlab:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         bitbucket:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         image:
                           type: object
                           properties:
                             registry:
-                              description: The registry name. Must be left empty for the `DOCR` registry type.
                               type: string
                             registry_type:
-                              description: '- DOCKER_HUB: The DockerHub container registry type.
-
-                                - DOCR: The DigitalOcean container registry type.
-
-                                - GHCR: The Github container registry type.'
                               type: string
                               enum:
                               - DOCKER_HUB
                               - DOCR
                               - GHCR
                             registry_credentials:
-                              description: 'The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
-
-                                - "$username:$access_token" for registries of type `DOCKER_HUB`.
-
-                                - "$username:$access_token" for registries of type `GHCR`.'
                               type: string
                             repository:
-                              description: The repository name.
                               type: string
                             tag:
-                              description: The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
                               type: string
                             digest:
-                              description: The image digest. Cannot be specified if tag is provided.
                               type: string
                             deploy_on_push:
                               type: object
                               properties:
                                 enabled:
-                                  description: Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
                                   type: boolean
                         dockerfile_path:
-                          description: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
                           type: string
                         build_command:
-                          description: An optional build command to run while building this component from source.
                           type: string
                         run_command:
-                          description: An optional run command to override the component's default.
                           type: string
                         source_dir:
-                          description: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
                           type: string
                         envs:
-                          description: A list of environment variables made available to the component.
                           type: array
                           items:
                             type: object
                             properties:
                               key:
-                                description: The variable name
                                 type: string
                               scope:
-                                description: '- RUN_TIME: Made available only at run-time
-
-                                  - BUILD_TIME: Made available only at build-time
-
-                                  - RUN_AND_BUILD_TIME: Made available at both build and run-time'
                                 type: string
                                 enum:
                                 - UNSET
@@ -606,23 +446,17 @@ spec:
                                 - BUILD_TIME
                                 - RUN_AND_BUILD_TIME
                               type:
-                                description: '- GENERAL: A plain-text environment variable
-
-                                  - SECRET: A secret encrypted environment variable'
                                 type: string
                                 enum:
                                 - GENERAL
                                 - SECRET
                               value:
-                                description: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
                                 type: string
                             required:
                             - key
                         environment_slug:
-                          description: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
                           type: string
                         log_destinations:
-                          description: A list of configured log forwarding destinations.
                           type: array
                           items:
                             type: object
@@ -630,7 +464,6 @@ spec:
                               name:
                                 type: string
                               papertrail:
-                                description: Papertrail configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -638,7 +471,6 @@ spec:
                                 required:
                                 - endpoint
                               datadog:
-                                description: DataDog configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -648,13 +480,11 @@ spec:
                                 required:
                                 - api_key
                               logtail:
-                                description: Logtail configuration.
                                 type: object
                                 properties:
                                   token:
                                     x-kubernetes-preserve-unknown-fields: true
                               open_search:
-                                description: OpenSearch configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -668,22 +498,17 @@ spec:
                             required:
                             - name
                         index_document:
-                          description: "The name of the index document to use when serving this static site. Default: index.html"
                           type: string
                         error_document:
-                          description: "The name of the error document to use when serving this static site. Default: 404.html. If no such file exists within the built assets, App Platform will supply one."
                           type: string
                         catchall_document:
-                          description: The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
                           type: string
                         output_dir:
-                          description: "An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`."
                           type: string
                         cors:
                           type: object
                           properties:
                             allow_origins:
-                              description: The set of allowed CORS origins.
                               type: array
                               items:
                                 type: object
@@ -695,160 +520,113 @@ spec:
                                   regex:
                                     x-kubernetes-preserve-unknown-fields: true
                             allow_methods:
-                              description: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
                               type: array
                               items:
                                 type: string
                             allow_headers:
-                              description: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
                               type: array
                               items:
                                 type: string
                             expose_headers:
-                              description: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
                               type: array
                               items:
                                 type: string
                             max_age:
-                              description: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
                               type: string
                             allow_credentials:
-                              description: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
                               type: boolean
                         routes:
-                          description: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
                           type: array
                           items:
                             type: object
                             properties:
                               path:
-                                description: (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
                                 type: string
                               preserve_path_prefix:
-                                description: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
                                 type: boolean
                       required:
                       - name
                   jobs:
-                    description: Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: The name. Must be unique across all components within the same app.
                           type: string
                         git:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             repo_clone_url:
-                              description: "The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`"
                               type: string
                         github:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         gitlab:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         bitbucket:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         image:
                           type: object
                           properties:
                             registry:
-                              description: The registry name. Must be left empty for the `DOCR` registry type.
                               type: string
                             registry_type:
-                              description: '- DOCKER_HUB: The DockerHub container registry type.
-
-                                - DOCR: The DigitalOcean container registry type.
-
-                                - GHCR: The Github container registry type.'
                               type: string
                               enum:
                               - DOCKER_HUB
                               - DOCR
                               - GHCR
                             registry_credentials:
-                              description: 'The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
-
-                                - "$username:$access_token" for registries of type `DOCKER_HUB`.
-
-                                - "$username:$access_token" for registries of type `GHCR`.'
                               type: string
                             repository:
-                              description: The repository name.
                               type: string
                             tag:
-                              description: The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
                               type: string
                             digest:
-                              description: The image digest. Cannot be specified if tag is provided.
                               type: string
                             deploy_on_push:
                               type: object
                               properties:
                                 enabled:
-                                  description: Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
                                   type: boolean
                         dockerfile_path:
-                          description: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
                           type: string
                         build_command:
-                          description: An optional build command to run while building this component from source.
                           type: string
                         run_command:
-                          description: An optional run command to override the component's default.
                           type: string
                         source_dir:
-                          description: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
                           type: string
                         envs:
-                          description: A list of environment variables made available to the component.
                           type: array
                           items:
                             type: object
                             properties:
                               key:
-                                description: The variable name
                                 type: string
                               scope:
-                                description: '- RUN_TIME: Made available only at run-time
-
-                                  - BUILD_TIME: Made available only at build-time
-
-                                  - RUN_AND_BUILD_TIME: Made available at both build and run-time'
                                 type: string
                                 enum:
                                 - UNSET
@@ -856,23 +634,17 @@ spec:
                                 - BUILD_TIME
                                 - RUN_AND_BUILD_TIME
                               type:
-                                description: '- GENERAL: A plain-text environment variable
-
-                                  - SECRET: A secret encrypted environment variable'
                                 type: string
                                 enum:
                                 - GENERAL
                                 - SECRET
                               value:
-                                description: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
                                 type: string
                             required:
                             - key
                         environment_slug:
-                          description: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
                           type: string
                         log_destinations:
-                          description: A list of configured log forwarding destinations.
                           type: array
                           items:
                             type: object
@@ -880,7 +652,6 @@ spec:
                               name:
                                 type: string
                               papertrail:
-                                description: Papertrail configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -888,7 +659,6 @@ spec:
                                 required:
                                 - endpoint
                               datadog:
-                                description: DataDog configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -898,13 +668,11 @@ spec:
                                 required:
                                 - api_key
                               logtail:
-                                description: Logtail configuration.
                                 type: object
                                 properties:
                                   token:
                                     x-kubernetes-preserve-unknown-fields: true
                               open_search:
-                                description: OpenSearch configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -918,19 +686,10 @@ spec:
                             required:
                             - name
                         instance_count:
-                          description: "The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used."
                           type: integer
                         instance_size_slug:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: "The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`"
                         kind:
-                          description: '- UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
-
-                            - PRE_DEPLOY: Indicates a job that runs before an app deployment.
-
-                            - POST_DEPLOY: Indicates a job that runs after an app deployment.
-
-                            - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.'
                           type: string
                           enum:
                           - UNSPECIFIED
@@ -941,130 +700,90 @@ spec:
                           type: object
                           properties:
                             grace_period_seconds:
-                              description: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
                               type: integer
                       required:
                       - name
                   workers:
-                    description: Workloads which do not expose publicly-accessible HTTP services.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: The name. Must be unique across all components within the same app.
                           type: string
                         git:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             repo_clone_url:
-                              description: "The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`"
                               type: string
                         github:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         gitlab:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         bitbucket:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         image:
                           type: object
                           properties:
                             registry:
-                              description: The registry name. Must be left empty for the `DOCR` registry type.
                               type: string
                             registry_type:
-                              description: '- DOCKER_HUB: The DockerHub container registry type.
-
-                                - DOCR: The DigitalOcean container registry type.
-
-                                - GHCR: The Github container registry type.'
                               type: string
                               enum:
                               - DOCKER_HUB
                               - DOCR
                               - GHCR
                             registry_credentials:
-                              description: 'The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
-
-                                - "$username:$access_token" for registries of type `DOCKER_HUB`.
-
-                                - "$username:$access_token" for registries of type `GHCR`.'
                               type: string
                             repository:
-                              description: The repository name.
                               type: string
                             tag:
-                              description: The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
                               type: string
                             digest:
-                              description: The image digest. Cannot be specified if tag is provided.
                               type: string
                             deploy_on_push:
                               type: object
                               properties:
                                 enabled:
-                                  description: Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
                                   type: boolean
                         dockerfile_path:
-                          description: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
                           type: string
                         build_command:
-                          description: An optional build command to run while building this component from source.
                           type: string
                         run_command:
-                          description: An optional run command to override the component's default.
                           type: string
                         source_dir:
-                          description: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
                           type: string
                         envs:
-                          description: A list of environment variables made available to the component.
                           type: array
                           items:
                             type: object
                             properties:
                               key:
-                                description: The variable name
                                 type: string
                               scope:
-                                description: '- RUN_TIME: Made available only at run-time
-
-                                  - BUILD_TIME: Made available only at build-time
-
-                                  - RUN_AND_BUILD_TIME: Made available at both build and run-time'
                                 type: string
                                 enum:
                                 - UNSET
@@ -1072,23 +791,17 @@ spec:
                                 - BUILD_TIME
                                 - RUN_AND_BUILD_TIME
                               type:
-                                description: '- GENERAL: A plain-text environment variable
-
-                                  - SECRET: A secret encrypted environment variable'
                                 type: string
                                 enum:
                                 - GENERAL
                                 - SECRET
                               value:
-                                description: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
                                 type: string
                             required:
                             - key
                         environment_slug:
-                          description: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
                           type: string
                         log_destinations:
-                          description: A list of configured log forwarding destinations.
                           type: array
                           items:
                             type: object
@@ -1096,7 +809,6 @@ spec:
                               name:
                                 type: string
                               papertrail:
-                                description: Papertrail configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -1104,7 +816,6 @@ spec:
                                 required:
                                 - endpoint
                               datadog:
-                                description: DataDog configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -1114,13 +825,11 @@ spec:
                                 required:
                                 - api_key
                               logtail:
-                                description: Logtail configuration.
                                 type: object
                                 properties:
                                   token:
                                     x-kubernetes-preserve-unknown-fields: true
                               open_search:
-                                description: OpenSearch configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -1134,27 +843,20 @@ spec:
                             required:
                             - name
                         instance_count:
-                          description: "The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used."
                           type: integer
                         instance_size_slug:
                           x-kubernetes-preserve-unknown-fields: true
-                          description: "The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`"
                         autoscaling:
-                          description: Configuration for automatically scaling this component based on metrics.
                           type: object
                           properties:
                             min_instance_count:
-                              description: The minimum amount of instances for this component.
                               type: integer
                             max_instance_count:
-                              description: The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
                               type: integer
                             metrics:
-                              description: The metrics that the component is scaled on.
                               type: object
                               properties:
                                 cpu:
-                                  description: Settings for scaling the component based on CPU utilization.
                                   type: object
                                   properties:
                                     percent:
@@ -1163,36 +865,27 @@ spec:
                           type: object
                           properties:
                             grace_period_seconds:
-                              description: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
                               type: integer
                         liveness_health_check:
                           type: object
                           properties:
                             failure_threshold:
-                              description: The number of failed health checks before considered unhealthy.
                               type: integer
                             port:
-                              description: The port on which the health check will be performed.
                               type: integer
                             http_path:
-                              description: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
                               type: string
                             initial_delay_seconds:
-                              description: The number of seconds to wait before beginning health checks.
                               type: integer
                             period_seconds:
-                              description: The number of seconds to wait between health checks.
                               type: integer
                             success_threshold:
-                              description: The number of successful health checks before considered healthy.
                               type: integer
                             timeout_seconds:
-                              description: The number of seconds after which the check times out.
                               type: integer
                       required:
                       - name
                   functions:
-                    description: Workloads which expose publicly-accessible HTTP services via Functions Components.
                     type: array
                     items:
                       type: object
@@ -1201,7 +894,6 @@ spec:
                           type: object
                           properties:
                             allow_origins:
-                              description: The set of allowed CORS origins.
                               type: array
                               items:
                                 type: object
@@ -1213,43 +905,33 @@ spec:
                                   regex:
                                     x-kubernetes-preserve-unknown-fields: true
                             allow_methods:
-                              description: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
                               type: array
                               items:
                                 type: string
                             allow_headers:
-                              description: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
                               type: array
                               items:
                                 type: string
                             expose_headers:
-                              description: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
                               type: array
                               items:
                                 type: string
                             max_age:
-                              description: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
                               type: string
                             allow_credentials:
-                              description: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
                               type: boolean
                         routes:
-                          description: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
                           type: array
                           items:
                             type: object
                             properties:
                               path:
-                                description: (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
                                 type: string
                               preserve_path_prefix:
-                                description: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
                                 type: boolean
                         name:
-                          description: The name. Must be unique across all components within the same app.
                           type: string
                         source_dir:
-                          description: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
                           type: string
                         alerts:
                           type: array
@@ -1278,7 +960,6 @@ spec:
                                 - REQUESTS_PER_SECOND
                                 - REQUEST_DURATION_P95_MS
                               disabled:
-                                description: Is the alert disabled?
                                 type: boolean
                               operator:
                                 type: string
@@ -1287,7 +968,6 @@ spec:
                                 - GREATER_THAN
                                 - LESS_THAN
                               value:
-                                description: Threshold value for alert
                                 type: number
                               window:
                                 type: string
@@ -1298,20 +978,13 @@ spec:
                                 - THIRTY_MINUTES
                                 - ONE_HOUR
                         envs:
-                          description: A list of environment variables made available to the component.
                           type: array
                           items:
                             type: object
                             properties:
                               key:
-                                description: The variable name
                                 type: string
                               scope:
-                                description: '- RUN_TIME: Made available only at run-time
-
-                                  - BUILD_TIME: Made available only at build-time
-
-                                  - RUN_AND_BUILD_TIME: Made available at both build and run-time'
                                 type: string
                                 enum:
                                 - UNSET
@@ -1319,15 +992,11 @@ spec:
                                 - BUILD_TIME
                                 - RUN_AND_BUILD_TIME
                               type:
-                                description: '- GENERAL: A plain-text environment variable
-
-                                  - SECRET: A secret encrypted environment variable'
                                 type: string
                                 enum:
                                 - GENERAL
                                 - SECRET
                               value:
-                                description: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
                                 type: string
                             required:
                             - key
@@ -1335,49 +1004,37 @@ spec:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             repo_clone_url:
-                              description: "The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`"
                               type: string
                         github:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         gitlab:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         bitbucket:
                           type: object
                           properties:
                             branch:
-                              description: The name of the branch to use
                               type: string
                             deploy_on_push:
-                              description: Whether to automatically deploy new commits made to the repo
                               type: boolean
                             repo:
-                              description: "The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`"
                               type: string
                         log_destinations:
-                          description: A list of configured log forwarding destinations.
                           type: array
                           items:
                             type: object
@@ -1385,7 +1042,6 @@ spec:
                               name:
                                 type: string
                               papertrail:
-                                description: Papertrail configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -1393,7 +1049,6 @@ spec:
                                 required:
                                 - endpoint
                               datadog:
-                                description: DataDog configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -1403,13 +1058,11 @@ spec:
                                 required:
                                 - api_key
                               logtail:
-                                description: Logtail configuration.
                                 type: object
                                 properties:
                                   token:
                                     x-kubernetes-preserve-unknown-fields: true
                               open_search:
-                                description: OpenSearch configuration.
                                 type: object
                                 properties:
                                   endpoint:
@@ -1425,36 +1078,17 @@ spec:
                       required:
                       - name
                   databases:
-                    description: 'Database instances which can provide persistence to workloads within the
-
-                      application.'
                     type: array
                     items:
                       type: object
                       properties:
                         cluster_name:
-                          description: The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
                           type: string
                         db_name:
-                          description: The name of the MySQL or PostgreSQL database to configure.
                           type: string
                         db_user:
-                          description: The name of the MySQL or PostgreSQL user to configure.
                           type: string
                         engine:
-                          description: '- MYSQL: MySQL
-
-                            - PG: PostgreSQL
-
-                            - REDIS: Caching
-
-                            - MONGODB: MongoDB
-
-                            - KAFKA: Kafka
-
-                            - OPENSEARCH: OpenSearch
-
-                            - VALKEY: ValKey'
                           type: string
                           enum:
                           - UNSET
@@ -1466,32 +1100,25 @@ spec:
                           - OPENSEARCH
                           - VALKEY
                         name:
-                          description: The database's name. The name must be unique across all components within the same app and cannot use capital letters.
                           type: string
                         production:
-                          description: Whether this is a production or dev database.
                           type: boolean
                         version:
-                          description: The version of the database engine
                           type: string
                       required:
                       - name
                   ingress:
-                    description: Specification for app ingress configurations.
                     type: object
                     properties:
                       rules:
-                        description: Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
                         type: array
                         items:
                           type: object
                           properties:
                             match:
-                              description: The match configuration for the rule.
                               type: object
                               properties:
                                 path:
-                                  description: The path to match on.
                                   type: object
                                   properties:
                                     prefix:
@@ -1499,7 +1126,6 @@ spec:
                                   required:
                                   - prefix
                                 authority:
-                                  description: The authority to match on.
                                   type: object
                                   properties:
                                     exact:
@@ -1510,76 +1136,52 @@ spec:
                               type: object
                               properties:
                                 allow_origins:
-                                  description: The set of allowed CORS origins.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 allow_methods:
-                                  description: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 allow_headers:
-                                  description: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 expose_headers:
-                                  description: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 max_age:
-                                  description: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
                                   type: string
                                 allow_credentials:
-                                  description: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
                                   type: boolean
                             component:
-                              description: The component to route to. Only one of `component` or `redirect` may be set.
                               type: object
                               properties:
                                 name:
-                                  description: The name of the component to route to.
                                   type: string
                                 preserve_path_prefix:
-                                  description: "An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for Functions Components and is mutuall"
                                   type: string
                                 rewrite:
-                                  description: "An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is "
                                   type: string
                               required:
                               - name
                             redirect:
-                              description: The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
                               type: object
                               properties:
                                 uri:
-                                  description: "An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be overwritten to this value, irrespective of the original request URI being matched."
                                   type: string
                                 authority:
-                                  description: "The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port."
                                   type: string
                                 port:
-                                  description: The port to redirect to.
                                   type: integer
                                 scheme:
-                                  description: "The scheme to redirect to. Supported values are `http` or `https`. Default: `https`."
                                   type: string
                                 redirect_code:
-                                  description: The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
                                   type: integer
                       custom_error_page_url:
-                        description: 'Optional HTTPS URL of a custom error page to display when the app is unreachable. The
-
-                          page is shown in a full-viewport iframe. The target must allow framing: avoid
-
-                          `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
-
-                          that blocks the platform. If omitted, the default platform error page is used.'
                         type: string
                   egress:
-                    description: Specification for app egress configurations.
                     type: object
                     properties:
                       type:
@@ -1588,26 +1190,17 @@ spec:
                         - AUTOASSIGN
                         - DEDICATED_IP
                   maintenance:
-                    description: Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
                     type: object
                     properties:
                       enabled:
-                        description: Indicates whether maintenance mode should be enabled for the app.
                         type: boolean
                       archive:
-                        description: Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
                         type: boolean
                       offline_page_url:
-                        description: A custom offline page to display when maintenance mode is enabled or the app is archived.
                         type: string
                 required:
                 - name
               project_id:
-                description: 'The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
-
-                  <br><br>Requires `project:assign_resource` and `project:update` scopes.
-
-                  '
                 type: string
               connectionRef:
                 type: object

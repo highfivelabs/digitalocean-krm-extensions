@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               api_key:
-                description: OpenAI API key
                 type: string
               name:
-                description: Name of the key
                 type: string
               connectionRef:
                 type: object

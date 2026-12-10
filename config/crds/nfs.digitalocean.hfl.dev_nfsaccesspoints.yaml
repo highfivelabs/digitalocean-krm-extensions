@@ -52,45 +52,17 @@ spec:
                 type: string
                 description: Fills {share_id} in /v2/nfs/access_points/{access_point_id}.
               name:
-                description: 'The name for the access point. Must be unique per share. Must be 2–63
-
-                  characters and match `^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$`.
-
-                  The name `default` is reserved (case-insensitive) for the implicit default
-
-                  access point created with each share.
-
-                  '
                 type: string
               path:
-                description: 'The export sub-path. Must start with `/`, must not be exactly `/` (reserved
-
-                  for the default access point), must be at most 1024 characters, may contain
-
-                  only alphanumerics, `-`, `_`, `.`, and `/`, and must not contain `..` path
-
-                  segments.
-
-                  '
                 type: string
               access_policy:
-                description: 'Provider-agnostic NFS access policy for an access point. Network CIDRs are
-
-                  managed by attach, detach, and managed-access workflows and are not part of
-
-                  this policy.
-
-                  '
                 type: object
                 properties:
                   anonuid:
-                    description: UID used for squashed users. Currently only 65534 is supported.
                     type: integer
                   anongid:
-                    description: GID used for squashed users. Currently only 65534 is supported.
                     type: integer
                   protocols:
-                    description: Allowed NFS protocols for this export.
                     type: array
                     items:
                       type: string
@@ -98,14 +70,12 @@ spec:
                       - NFS4
                       - NFS
                   squash_config:
-                    description: The squash mode applied to the access point export.
                     type: string
                     enum:
                     - NO_SQUASH
                     - ROOT_SQUASH
                     - ALL_SQUASH
                   identity_enforcement_enabled:
-                    description: Whether identity enforcement is enabled for this export.
                     type: boolean
                 required:
                 - anongid
@@ -114,13 +84,6 @@ spec:
                 - protocols
                 - squash_config
               vpc_id:
-                description: 'Required. The VPC this access point will be pinned to. A storage gateway is
-
-                  provisioned (or reused) in this VPC, and the access point becomes mountable from
-
-                  this VPC regardless of whether the parent share is currently attached to it.
-
-                  '
                 type: string
               connectionRef:
                 type: object

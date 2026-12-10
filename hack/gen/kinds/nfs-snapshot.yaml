@@ -8,7 +8,6 @@ shape: crud
 params:
   share_id:
     type: string
-    description: The NFS share's ID.
 fields:
   name:
     type: string

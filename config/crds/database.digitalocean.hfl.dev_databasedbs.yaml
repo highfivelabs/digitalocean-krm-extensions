@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/dbs/{database_name}.
               name:
-                description: The name of the database.
                 type: string
               connectionRef:
                 type: object

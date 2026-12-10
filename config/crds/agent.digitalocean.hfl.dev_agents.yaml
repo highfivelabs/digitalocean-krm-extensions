@@ -49,83 +49,63 @@ spec:
             type: object
             properties:
               anthropic_key_uuid:
-                description: Optional Anthropic API key ID to use with Anthropic models
                 type: string
               description:
-                description: A text description of the agent, not used in inference
                 type: string
               instruction:
-                description: Agent instruction. Instructions help your agent to perform its job effectively. See [Write Effective Agent Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions) for best practices.
                 type: string
               knowledge_base_uuid:
-                description: Ids of the knowledge base(s) to attach to the agent
                 type: array
                 items:
                   type: string
               mcp_servers:
-                description: MCP (Model Context Protocol) servers to attach to the agent
                 type: array
                 items:
-                  description: McpServer defines a remote MCP server configuration for an agent.
                   type: object
                   properties:
                     allowed_tools:
-                      description: Optional list of allowed tool names to expose from this server
                       type: array
                       items:
                         type: string
                     authorization:
-                      description: Optional authorization header value for the MCP server
                       type: string
                     headers:
-                      description: Optional additional headers to send to the MCP server
                       type: object
                       additionalProperties:
                         type: string
                     server_label:
-                      description: A label identifying this MCP server
                       type: string
                     server_url:
-                      description: The URL of the MCP server
                       type: string
               model_provider_key_uuid:
                 type: string
               model_router_uuid:
                 type: string
               model_uuid:
-                description: Identifier for the foundation model.
                 type: string
               name:
-                description: Agent name
                 type: string
               open_ai_key_uuid:
-                description: Optional OpenAI API key ID to use with OpenAI models
                 type: string
               project_id:
-                description: The id of the DigitalOcean project this agent will belong to
                 type: string
               reasoning_effort:
                 type: string
               region:
-                description: The DigitalOcean region to deploy your agent in
                 type: string
               router_preset_slug:
                 type: string
               tags:
-                description: Agent tag to organize related resources
                 type: array
                 items:
                   type: string
               thinking_token_budget:
                 type: integer
               web_fetch_enabled:
-                description: Whether the agent can use the built-in web_fetch tool to retrieve content from public web pages.
                 type: boolean
               web_search_enabled:
-                description: Whether the agent can use the built-in web_search tool to search the public web for current information.
                 type: boolean
               workspace_uuid:
-                description: Identifier for the workspace
                 type: string
               connectionRef:
                 type: object

@@ -49,27 +49,21 @@ spec:
             type: object
             properties:
               name:
-                description: A unique human-readable name referring to a certificate.
                 type: string
               type:
-                description: A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or `lets_encrypt` for one automatically generated with Let's Encrypt.
                 type: string
                 enum:
                 - custom
                 - lets_encrypt
               dns_names:
-                description: An array of fully qualified domain names (FQDNs) for which the certificate was issued. A certificate covering all subdomains can be issued using a wildcard (e.g. `*.example.com`).
                 type: array
                 items:
                   type: string
               private_key:
-                description: The contents of a PEM-formatted private-key corresponding to the SSL certificate.
                 type: string
               leaf_certificate:
-                description: The contents of a PEM-formatted public SSL certificate.
                 type: string
               certificate_chain:
-                description: The full PEM-formatted trust chain between the certificate authority's certificate and your domain's SSL certificate.
                 type: string
               connectionRef:
                 type: object

@@ -52,17 +52,14 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/schema-registry/{subject_name}.
               subject_name:
-                description: The name of the schema subject.
                 type: string
               schema_type:
-                description: The type of the schema.
                 type: string
                 enum:
                 - AVRO
                 - JSON
                 - PROTOBUF
               schema:
-                description: The schema definition in the specified format.
                 type: string
               connectionRef:
                 type: object

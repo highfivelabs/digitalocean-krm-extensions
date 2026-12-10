@@ -50,7 +50,6 @@ spec:
             properties:
               agent_uuid:
                 type: string
-                description: The agent's ID.
               function_name:
                 type: string
               description:

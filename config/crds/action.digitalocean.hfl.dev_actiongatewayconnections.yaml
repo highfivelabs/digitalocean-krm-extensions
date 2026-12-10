@@ -49,60 +49,45 @@ spec:
             type: object
             properties:
               provider:
-                description: Required provider slug, from the provider list.
                 type: string
               user_id:
-                description: "Required. Your identifier for the user the connection acts for: 1 to 64 characters from `[A-Za-z0-9._-]`. A session whose `actor_id` equals it uses this connection."
                 type: string
               scopes:
-                description: Optional OAuth scopes to request. Defaults to every scope the provider offers; scopes outside that set are rejected. Ignored for API-key credentials.
                 type: array
                 items:
                   type: string
               connection_parameters:
-                description: Values for the provider's `connection_parameters`, validated against their specifications.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               credential:
-                description: Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application.
                 type: object
                 properties:
                   digitalocean_oauth:
-                    description: Use DigitalOcean's shared OAuth application.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   team_credential:
-                    description: Use one of your team's provider credentials.
                     type: object
                     properties:
                       credential_id:
-                        description: Required. ID of an active provider credential for the same provider that you can use.
                         type: string
               network:
-                description: Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403 otherwise).
                 type: object
                 properties:
                   vpc:
-                    description: Route through a VPC.
                     type: object
                     properties:
                       vpc_uuid:
-                        description: UUID of a VPC owned by your team.
                         type: string
                       destinations:
-                        description: Private hosts the connection's calls may reach through the VPC. At least one is required.
                         type: array
                         items:
                           type: object
                           properties:
                             host:
-                              description: Host name or IP address. It must resolve only to private addresses.
                               type: string
                             port:
-                              description: Port, 1 to 65535.
                               type: integer
                             allowed_ip_cidrs:
-                              description: Optional CIDR ranges; when set, every address the host resolves to must fall within one of them.
                               type: array
                               items:
                                 type: string

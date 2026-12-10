@@ -49,15 +49,12 @@ spec:
             type: object
             properties:
               droplet_ids:
-                description: An array containing the IDs of the Droplets assigned to the load balancer.
                 type: array
                 items:
                   type: integer
               ip:
-                description: An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBA
                 type: string
               region:
-                description: The slug identifier for the region where the resource will initially be  available.
                 type: string
                 enum:
                 - ams1
@@ -76,47 +73,28 @@ spec:
                 - tor1
                 - syd1
               name:
-                description: A human-readable name for a load balancer instance.
                 type: string
               project_id:
-                description: The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
                 type: string
               size_unit:
-                description: How many nodes the load balancer contains. Each additional node increases the load balancer's ability to manage more connections. Load balancers can be scaled up or down, and you can change the number of nodes after creation up to once per hour. This field is currently not available in the AMS2, NYC2, or SFO1 regions. Use the `size` field to scale load balancers that reside in these regions.
                 type: integer
               size:
-                description: 'This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
-
-                  * `lb-small` = 1 node
-
-                  * `lb-medium` = 3 nodes
-
-                  * `lb-large` = 6 nodes
-
-
-                  You can resize load balancers after creation up to once per hour. You cannot resize a load balancer within the first hour of its cr'
                 type: string
                 enum:
                 - lb-small
                 - lb-medium
                 - lb-large
               algorithm:
-                description: This field has been deprecated. You can no longer specify an algorithm for load balancers.
                 type: string
                 enum:
                 - round_robin
                 - least_connections
               forwarding_rules:
-                description: An array of objects specifying the forwarding rules for a load balancer.
                 type: array
                 items:
-                  description: An object specifying a forwarding rule for a load balancer.
                   type: object
                   properties:
                     entry_protocol:
-                      description: 'The protocol used for traffic to the load balancer. The possible values are: `http`, `https`, `http2`, `http3`, `tcp`, or `udp`. If you set the  `entry_protocol` to `udp`, the `target_protocol` must be set to `udp`.  When using UDP, the load balancer requires that you set up a health  check with a port that uses TCP, HTTP, or HTTPS to work properly.
-
-                        '
                       type: string
                       enum:
                       - http
@@ -126,12 +104,8 @@ spec:
                       - tcp
                       - udp
                     entry_port:
-                      description: An integer representing the port on which the load balancer instance will listen.
                       type: integer
                     target_protocol:
-                      description: 'The protocol used for traffic from the load balancer to the backend Droplets. The possible values are: `http`, `https`, `http2`, `tcp`, or `udp`. If you set the `target_protocol` to `udp`, the `entry_protocol` must be set to  `udp`. When using UDP, the load balancer requires that you set up a health  check with a port that uses TCP, HTTP, or HTTPS to work properly.
-
-                        '
                       type: string
                       enum:
                       - http
@@ -140,13 +114,10 @@ spec:
                       - tcp
                       - udp
                     target_port:
-                      description: An integer representing the port on the backend Droplets to which the load balancer will send traffic.
                       type: integer
                     certificate_id:
-                      description: The ID of the TLS certificate used for SSL termination if enabled.
                       type: string
                     tls_passthrough:
-                      description: A boolean value indicating whether SSL encrypted traffic will be passed through to the backend Droplets.
                       type: boolean
                   required:
                   - entry_port
@@ -154,162 +125,122 @@ spec:
                   - target_port
                   - target_protocol
               health_check:
-                description: An object specifying health check settings for the load balancer.
                 type: object
                 properties:
                   protocol:
-                    description: The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`, or `tcp`.
                     type: string
                     enum:
                     - http
                     - https
                     - tcp
                   port:
-                    description: An integer representing the port on the backend Droplets on which the health check will attempt a connection.
                     type: integer
                   path:
-                    description: The path on the backend Droplets to which the load balancer instance will send a request.
                     type: string
                   check_interval_seconds:
-                    description: The number of seconds between between two consecutive health checks.
                     type: integer
                   response_timeout_seconds:
-                    description: The number of seconds the load balancer instance will wait for a response until marking a health check as failed.
                     type: integer
                   unhealthy_threshold:
-                    description: The number of times a health check must fail for a backend Droplet to be marked "unhealthy" and be removed from the pool.
                     type: integer
                   healthy_threshold:
-                    description: The number of times a health check must pass for a backend Droplet to be marked "healthy" and be re-added to the pool.
                     type: integer
               sticky_sessions:
-                description: An object specifying sticky sessions settings for the load balancer.
                 type: object
                 properties:
                   type:
-                    description: An attribute indicating how and if requests from a client will be persistently served by the same backend Droplet. The possible values are `cookies` or `none`.
                     type: string
                     enum:
                     - cookies
                     - none
                   cookie_name:
-                    description: The name of the cookie sent to the client. This attribute is only returned when using `cookies` for the sticky sessions type.
                     type: string
                   cookie_ttl_seconds:
-                    description: The number of seconds until the cookie set by the load balancer expires. This attribute is only returned when using `cookies` for the sticky sessions type.
                     type: integer
               redirect_http_to_https:
-                description: A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443.
                 type: boolean
               enable_proxy_protocol:
-                description: A boolean value indicating whether PROXY Protocol is in use.
                 type: boolean
               enable_backend_keepalive:
-                description: A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
                 type: boolean
               http_idle_timeout_seconds:
-                description: An integer value which configures the idle timeout for HTTP requests to the target droplets.
                 type: integer
               vpc_uuid:
-                description: A string specifying the UUID of the VPC to which the load balancer is assigned.
                 type: string
               subnet_uuid:
-                description: A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
                 type: string
               disable_lets_encrypt_dns_records:
-                description: A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer.
                 type: boolean
               firewall:
-                description: An object specifying allow and deny rules to control traffic to the load balancer.
                 type: object
                 properties:
                   deny:
-                    description: the rules for denying traffic to the load balancer (in the form 'ip:1.2.3.4' or 'cidr:1.2.0.0/16')
                     type: array
                     items:
                       type: string
                   allow:
-                    description: the rules for allowing traffic to the load balancer (in the form 'ip:1.2.3.4' or 'cidr:1.2.0.0/16')
                     type: array
                     items:
                       type: string
               network:
-                description: A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
                 type: string
                 enum:
                 - EXTERNAL
                 - INTERNAL
               network_stack:
-                description: A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
                 type: string
                 enum:
                 - IPV4
                 - DUALSTACK
               type:
-                description: A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
                 type: string
                 enum:
                 - REGIONAL
                 - REGIONAL_NETWORK
                 - GLOBAL
               domains:
-                description: An array of objects specifying the domain configurations for a Global load balancer.
                 type: array
                 items:
-                  description: An object specifying domain configurations for a Global load balancer.
                   type: object
                   properties:
                     name:
-                      description: FQDN to associate with a Global load balancer.
                       type: string
                     is_managed:
-                      description: A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
                       type: boolean
                     certificate_id:
-                      description: The ID of the TLS certificate used for SSL termination.
                       type: string
               glb_settings:
-                description: An object specifying forwarding configurations for a Global load balancer.
                 type: object
                 properties:
                   target_protocol:
-                    description: The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
                     type: string
                     enum:
                     - http
                     - https
                     - http2
                   target_port:
-                    description: An integer representing the port on the target backends which the load balancer will forward traffic to.
                     type: integer
                   cdn:
-                    description: An object specifying CDN configurations for a Global load balancer.
                     type: object
                     properties:
                       is_enabled:
-                        description: A boolean flag to enable CDN caching.
                         type: boolean
                   region_priorities:
-                    description: A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
                     type: object
                     additionalProperties:
                       type: integer
                   failover_threshold:
-                    description: An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
                     type: integer
               target_load_balancer_ids:
-                description: An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
                 type: array
                 items:
                   type: string
               tls_cipher_policy:
-                description: A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
                 type: string
                 enum:
                 - DEFAULT
                 - STRONG
               tag:
-                description: The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
                 type: string
               connectionRef:
                 type: object
