@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and periods.
                 type: string
               connection_bandwidth_in_mbps:
-                description: Bandwidth (in Mbps) of the connection.
                 type: integer
               region:
-                description: The region to create the partner attachment.
                 type: string
                 enum:
                 - nyc
@@ -66,28 +63,21 @@ spec:
               naas_provider:
                 type: string
               vpc_ids:
-                description: An array of VPCs IDs.
                 type: array
                 items:
                   type: string
               parent_uuid:
-                description: Optional associated partner attachment UUID
                 type: string
               bgp:
-                description: Optional BGP configurations
                 type: object
                 properties:
                   local_router_ip:
-                    description: IP of the DO router
                     type: string
                   peer_router_ip:
-                    description: IP of the Naas Provider router
                     type: string
                   peer_router_asn:
-                    description: ASN of the peer router
                     type: integer
                   auth_key:
-                    description: BGP Auth Key
                     type: string
                 required:
                 - auth_key
@@ -95,7 +85,6 @@ spec:
                 - peer_router_asn
                 - peer_router_ip
               redundancy_zone:
-                description: Optional redundancy zone for the partner attachment.
                 type: string
                 enum:
                 - MEGAPORT_BLUE

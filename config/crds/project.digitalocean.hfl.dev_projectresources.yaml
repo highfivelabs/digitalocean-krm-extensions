@@ -50,9 +50,7 @@ spec:
             properties:
               project_id:
                 type: string
-                description: A unique identifier for a project.
               urn:
-                description: The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
                 type: string
               connectionRef:
                 type: object

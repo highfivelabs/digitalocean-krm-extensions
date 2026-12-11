@@ -8,11 +8,9 @@ shape: assoc
 params:
   project_id:
     type: string
-    description: A unique identifier for a project.
 fields:
   urn:
     type: string
-    description: The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
 required: [urn]
 create:
   method: POST

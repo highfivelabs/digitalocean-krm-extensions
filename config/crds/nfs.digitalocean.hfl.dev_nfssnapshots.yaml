@@ -50,7 +50,6 @@ spec:
             properties:
               share_id:
                 type: string
-                description: The NFS share's ID.
               name:
                 type: string
               region:

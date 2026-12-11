@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.
                 type: string
               vpc_ids:
-                description: An array of the two peered VPCs IDs.
                 type: array
                 items:
                   type: string

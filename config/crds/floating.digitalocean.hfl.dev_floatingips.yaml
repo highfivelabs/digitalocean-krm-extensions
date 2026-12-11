@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               droplet_id:
-                description: The ID of the Droplet that the floating IP will be assigned to.
                 type: integer
               region:
-                description: The slug identifier for the region the floating IP will be reserved to.
                 type: string
               project_id:
-                description: The UUID of the project to which the floating IP will be assigned.
                 type: string
               connectionRef:
                 type: object

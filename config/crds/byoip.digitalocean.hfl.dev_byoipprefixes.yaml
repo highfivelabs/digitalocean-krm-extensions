@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               prefix:
-                description: The IP prefix in CIDR notation to bring
                 type: string
               region:
-                description: The region where the prefix will be created
                 type: string
               signature:
-                description: The signature hash for the prefix creation request
                 type: string
               connectionRef:
                 type: object

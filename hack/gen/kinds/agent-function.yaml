@@ -9,7 +9,6 @@ shape: crud
 params:
   agent_uuid:
     type: string
-    description: The agent's ID.
 fields:
   function_name:
     type: string

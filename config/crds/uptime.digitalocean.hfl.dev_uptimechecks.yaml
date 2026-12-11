@@ -49,20 +49,16 @@ spec:
             type: object
             properties:
               name:
-                description: A human-friendly display name.
                 type: string
               type:
-                description: The type of health check to perform.
                 type: string
                 enum:
                 - ping
                 - http
                 - https
               target:
-                description: The endpoint to perform healthchecks on.
                 type: string
               regions:
-                description: An array containing the selected regions to perform healthchecks from.
                 type: array
                 items:
                   type: string
@@ -72,7 +68,6 @@ spec:
                   - eu_west
                   - se_asia
               enabled:
-                description: A boolean value indicating whether the check is enabled/disabled.
                 type: boolean
                 default: true
               connectionRef:

@@ -50,7 +50,6 @@ spec:
             properties:
               droplet_id:
                 type: string
-                description: The Droplet's ID.
               name:
                 type: string
               connectionRef:

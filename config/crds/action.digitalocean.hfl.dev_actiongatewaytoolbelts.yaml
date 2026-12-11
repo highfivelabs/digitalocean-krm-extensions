@@ -49,19 +49,14 @@ spec:
             type: object
             properties:
               name:
-                description: Toolbelt name, unique among your team's active toolbelts. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$`; `search` is reserved.
                 type: string
               version:
-                description: Optional initial version number, a positive integer such as `1`. Defaults to 1.
                 type: string
               display_name:
-                description: Optional human-readable label, separate from name. At most 128 bytes.
                 type: string
               description:
-                description: Optional description. At most 255 bytes.
                 type: string
               tools:
-                description: Optional initial members, as catalog tool slugs (`<provider>_<name>`). Each may be pinned as `<tool_slug>@<version>`; a pin must equal the tool's current released version, and an unpinned tool is pinned to that version. Every tool must be an active catalog tool. Duplicates are merged; at most 500 tools. Empty creates a toolbelt with no tools.
                 type: array
                 items:
                   type: string

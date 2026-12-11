@@ -8,14 +8,11 @@ shape: assoc
 params:
   nfs_id:
     type: string
-    description: The unique ID of the NFS share
 fields:
   vpc_id:
     type: string
-    description: The ID of the VPC to which the NFS share will be attached
   region:
     type: string
-    description: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
 required: [vpc_id, region]
 envelope: share
 link: {at: vpc_ids, field: vpc_id}

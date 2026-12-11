@@ -52,21 +52,17 @@ spec:
                 type: object
                 properties:
                   email:
-                    description: An email to notify on an alert trigger.
                     type: array
                     items:
                       type: string
                   slack:
-                    description: Slack integration details.
                     type: array
                     items:
                       type: object
                       properties:
                         channel:
-                          description: Slack channel to notify of an alert trigger.
                           type: string
                         url:
-                          description: Slack Webhook URL.
                           type: string
                       required:
                       - channel

@@ -9,14 +9,11 @@ shape: assoc
 params:
   volume_id:
     type: string
-    description: The ID of the block storage volume.
 fields:
   droplet_id:
     type: integer
-    description: The unique identifier for the Droplet the volume will be attached or detached from.
   region:
     type: string
-    description: The slug identifier for the region where the resource will initially be  available.
 required: [droplet_id, region]
 envelope: volume
 link: {at: droplet_ids, field: droplet_id}

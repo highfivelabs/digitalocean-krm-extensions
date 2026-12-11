@@ -50,9 +50,7 @@ spec:
             properties:
               reserved_ip:
                 type: string
-                description: A reserved IP address.
               droplet_id:
-                description: The ID of the Droplet that the reserved IP will be assigned to.
                 type: integer
               connectionRef:
                 type: object

@@ -50,9 +50,7 @@ spec:
             properties:
               floating_ip:
                 type: string
-                description: A floating IP address.
               droplet_id:
-                description: The ID of the Droplet that the floating IP will be assigned to.
                 type: integer
               connectionRef:
                 type: object

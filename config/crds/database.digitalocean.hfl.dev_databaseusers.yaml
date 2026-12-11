@@ -52,23 +52,11 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/users/{username}.
               name:
-                description: The name of a database user.
                 type: string
               mysql_settings:
                 type: object
                 properties:
                   auth_plugin:
-                    description: 'A string specifying the authentication method to be used for connections
-
-                      to the MySQL user account. The valid values are `mysql_native_password`
-
-                      or `caching_sha2_password`. If excluded when creating a new user, the
-
-                      default for the version of MySQL in use will be used. As of MySQL 8.0, the
-
-                      default is `caching_sha2_password`.
-
-                      '
                     type: string
                     enum:
                     - mysql_native_password
@@ -79,27 +67,15 @@ spec:
                 type: object
                 properties:
                   pg_allow_replication:
-                    description: 'For PostgreSQL clusters, set to `true` to grant the user replication
-
-                      privileges. When omitted on create or update, the value defaults to
-
-                      `false` and replication privileges are not granted. This option is not
-
-                      currently supported for other database engines.
-
-                      '
                     type: boolean
                   opensearch_acl:
-                    description: ACLs (Access Control Lists) specifying permissions on index within a OpenSearch cluster.
                     type: array
                     items:
                       type: object
                       properties:
                         index:
-                          description: A regex for matching the indexes that this ACL should apply to.
                           type: string
                         permission:
-                          description: Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
                           type: string
                           enum:
                           - deny
@@ -108,19 +84,15 @@ spec:
                           - readwrite
                           - write
                   acl:
-                    description: ACLs (Access Control Lists) specifying permissions on topics within a Kafka cluster.
                     type: array
                     items:
                       type: object
                       properties:
                         id:
-                          description: An identifier for the ACL. Will be computed after the ACL is created/updated.
                           type: string
                         topic:
-                          description: A regex for matching the topic(s) that this ACL should apply to.
                           type: string
                         permission:
-                          description: Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
                           type: string
                           enum:
                           - admin
@@ -131,23 +103,19 @@ spec:
                       - permission
                       - topic
                   mongo_user_settings:
-                    description: MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database access after creation is not supported; recreate the user to change them. This option is not currently supported for other database engines.
                     type: object
                     properties:
                       databases:
-                        description: A list of databases to which the user should have access. When the database is set to `admin`, the user will have access to all databases based on the user's role i.e. a user with the role `readOnly` assigned to the `admin` database will have read access to all databases.
                         type: array
                         items:
                           type: string
                       role:
-                        description: The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/re
                         type: string
                         enum:
                         - readOnly
                         - readWrite
                         - dbAdmin
               readonly:
-                description: "(To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases). \nFor MongoDB clusters, set to `true` to create a read-only user.\nThis option is not currently supported for other database engines.\n           \n"
                 type: boolean
               connectionRef:
                 type: object

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {microvm_id} in /v2/microvms/{microvm_id}/urls/{url_id}.
               port:
-                description: The guest port the URL routes to. Must be one of the MicroVM's `ports`. Defaults to the MicroVM's HTTP port when omitted.
                 type: integer
               connectionRef:
                 type: object
