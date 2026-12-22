@@ -3369,3 +3369,51 @@ kinds:
   - credentials.basic_auth_password
   - credentials.basic_auth_username
   readiness: fake
+- kind: SecuritySecret
+  group: security.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: securitysecrets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/security/secrets
+  read:
+    method: GET
+    path: /v2/security/secrets/{secret}
+    query:
+      region: "{region}"
+  update:
+    method: PUT
+    path: /v2/security/secrets/{secret}
+    carry:
+    - region
+    - version
+  delete:
+    method: DELETE
+    path: /v2/security/secrets/{secret}
+    query:
+      region: "{region}"
+  id:
+    param: secret
+    from: name
+  writeOnly:
+  - name
+  createOnly:
+  - name
+  - region
+  terraform: []
+  sample:
+    name: my-database-password
+    region: nyc3
+  serverFields:
+    created_at: '2025-12-04T00:00:00Z'
+    delete_requested_at: null
+    secret: null
+    updated_at: '2025-12-04T00:00:00Z'
+    values: {}
+    version: 1
+  secretOutputs:
+  - values
+  redact:
+  - values
+  readiness: fake

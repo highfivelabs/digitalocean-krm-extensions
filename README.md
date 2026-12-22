@@ -76,6 +76,23 @@ managed databases in the account. Use one object per account. Set
 to read existing credentials. Set `spec.writeSecretRef.name` to export them
 using the same dotted keys in a separate Kubernetes Secret.
 
+`SecuritySecret` manages one DigitalOcean Secrets Manager secret in a fixed
+region. Set `spec.secretRefs.values` to a Kubernetes Secret key containing a
+nonempty JSON object of string values. The map is authoritative. An update
+removes keys omitted from the input. To export the current map, set
+`spec.writeSecretRef.name` to a separate Secret. Its `values` key contains
+JSON, and the controller omits values from status. Deleting the Kubernetes
+object requests DigitalOcean's recoverable deletion. Use
+`krm.hfl.dev/deletion-policy: abandon` to keep the DigitalOcean secret.
+
+```mermaid
+flowchart LR
+    source["Input Kubernetes Secret"] --> controller["KRM controller"]
+    controller -->|"Versioned update"| service["DigitalOcean Secrets Manager"]
+    service -->|"Current version and values"| controller
+    controller --> output["Optional output Kubernetes Secret"]
+```
+
 ## Install
 
 ```sh

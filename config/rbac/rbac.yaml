@@ -43,6 +43,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
   - tag.digitalocean.hfl.dev
@@ -124,6 +125,7 @@ rules:
   - reservedips
   - reservedipv6assignments
   - reservedipv6s
+  - securitysecrets
   - spaceskeys
   - sshkeys
   - tags
@@ -171,6 +173,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
   - tag.digitalocean.hfl.dev
@@ -252,6 +255,7 @@ rules:
   - reservedips/status
   - reservedipv6assignments/status
   - reservedipv6s/status
+  - securitysecrets/status
   - spaceskeys/status
   - sshkeys/status
   - tags/status
@@ -297,6 +301,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
   - tag.digitalocean.hfl.dev
@@ -378,6 +383,7 @@ rules:
   - reservedips/finalizers
   - reservedipv6assignments/finalizers
   - reservedipv6s/finalizers
+  - securitysecrets/finalizers
   - spaceskeys/finalizers
   - sshkeys/finalizers
   - tags/finalizers

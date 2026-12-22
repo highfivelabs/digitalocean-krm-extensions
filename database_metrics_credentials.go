@@ -26,17 +26,17 @@ func protectDatabaseMetricsCredentials(_ context.Context, api *rest.Client, _ *d
 	// Preserve redirects, timeouts, and the guarded transport on the
 	// per-reconcile client. Only the error response body is discarded.
 	client := *api.HTTP
-	client.Transport = metricsCredentialTransport{next: client.Transport, allowWrite: len(body) != 0}
+	client.Transport = redactedErrorTransport{next: client.Transport, allowWrite: len(body) != 0}
 	api.HTTP = &client
 	return nil
 }
 
-type metricsCredentialTransport struct {
+type redactedErrorTransport struct {
 	next       http.RoundTripper
 	allowWrite bool
 }
 
-func (t metricsCredentialTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+func (t redactedErrorTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	if req.Method == http.MethodPut && !t.allowWrite {
 		return nil, errors.New("set database metrics credentials through secretRefs to initialize them")
 	}
