@@ -94,12 +94,19 @@ overrides:
     digitalocean_database_opensearch_config: /v2/databases/{database_cluster_uuid}/config
     digitalocean_volume_snapshot: /v2/volumes/snapshots/{snapshot_id}
     digitalocean_nfs_access_point: /v2/nfs/access_points/{access_point_id}
-  # A droplet and a volume have no update: these fields change by an
-  # action (POST .../actions with a type), which answers an action read at
-  # /v2/actions/{id} until it is completed. A resize powers an active
-  # droplet off and on again around it, and leaves the disk as it is (disk:
-  # true cannot be undone).
+  # These fields change through dedicated endpoints. Droplet and volume
+  # actions return operation IDs. A droplet resize powers an active droplet
+  # off and on again, leaving its disk as it is.
   actions:
+    /v2/databases/{database_cluster_uuid}:
+    - fields: [size, num_nodes, storage_size_mib]
+      calls:
+      - method: PUT
+        path: /v2/databases/{database_cluster_uuid}/resize
+        # The 202 has no body. While the cluster is resizing, let the
+        # settle check poll its status without sending another resize.
+        when: {status: online}
+        request: {size: "{size}", num_nodes: "{num_nodes}", storage_size_mib: "{storage_size_mib}"}
     /v2/droplets/{droplet_id}:
     - fields: [name]
       calls:
