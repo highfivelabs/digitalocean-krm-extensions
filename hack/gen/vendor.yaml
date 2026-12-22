@@ -69,12 +69,21 @@ overrides:
     /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}: DatabaseKafkaSchemaRegistrySubjectConfig
     /v2/projects/default: ProjectDefault
     /v2/databases/{database_cluster_uuid}/do_settings: DatabaseHostnameConfig
+    /v2/functions/namespaces/{namespace_id}: FunctionNamespace
+    /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: FunctionTrigger
+  fakeServerFields:
+    /v2/functions/namespaces/{namespace_id}:
+      api_host: https://functions.example.com
+      key: example-namespace-key
+  anyValue:
+    /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
     /v2/projects/default:
       # This kind edits the current default project's metadata.
       is_default: {type: boolean, readOnly: true}
   createOnly:
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
+    /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
   map:
     digitalocean_agent_platform_agent: /v2/gen-ai/agents/{uuid}
     digitalocean_agent_platform_custom_model: /v2/gen-ai/custom_models/{uuid}
@@ -225,6 +234,8 @@ overrides:
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   idFrom:
+    /v2/functions/namespaces/{namespace_id}: namespace
+    /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: name
     /v2/gen-ai/knowledge_bases/{uuid}: uuid
     /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: uuid
     /v2/gen-ai/openai/keys/{api_key_uuid}: uuid
@@ -244,7 +255,10 @@ overrides:
     /v2/tags/{tag_id}: name
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
+  redact:
+    /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/functions/namespaces/{namespace_id}: [key]
     # An agent's reads carry its API keys, and its functions' and routes'
     # own: none of them is kept in a status.
     /v2/gen-ai/agents/{uuid}:
