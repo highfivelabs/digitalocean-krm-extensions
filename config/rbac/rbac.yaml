@@ -63,6 +63,7 @@ rules:
   - actiongatewayprovidercredentials
   - actiongatewaytoolbelts
   - addonsaasresources
+  - agentanthropicapikeys
   - agentfunctions
   - agentknowledgebaseattachments
   - agentmodelevaluationruns
@@ -210,6 +211,7 @@ rules:
   - actiongatewayprovidercredentials/status
   - actiongatewaytoolbelts/status
   - addonsaasresources/status
+  - agentanthropicapikeys/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
   - agentmodelevaluationruns/status
@@ -355,6 +357,7 @@ rules:
   - actiongatewayprovidercredentials/finalizers
   - actiongatewaytoolbelts/finalizers
   - addonsaasresources/finalizers
+  - agentanthropicapikeys/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
   - agentmodelevaluationruns/finalizers

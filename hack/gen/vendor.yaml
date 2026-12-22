@@ -83,7 +83,11 @@ overrides:
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: HarnessCheckpoint
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: AgentModelEvaluationRun
     /v2/gen-ai/simulation_runs/{run_uuid}: AgentSimulationRun
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}: AgentAnthropicApiKey
   fakeServerFields:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}:
+      created_by: null
+      deleted_at: null
     /v2/gen-ai/simulation_runs/{run_uuid}:
       status: SIMULATION_RUN_STATUS_SUCCEEDED
       created_by_user_email: null
@@ -127,6 +131,9 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}:
+      api_key: {type: string, readOnly: true}
+      name: {type: string, required: true, example: example-provider-key}
     /v2/gen-ai/simulation_runs/{run_uuid}:
       name: {type: string, required: true, example: example-simulation}
       scenario_set_uuid: {type: string, required: true, example: 00000000-0000-4000-8000-000000000002}
@@ -242,6 +249,9 @@ overrides:
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
   specValidations:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}:
+    - rule: "!has(self.fieldRefs) || !('api_key' in self.fieldRefs)"
+      message: Set the provider key through secretRefs.api_key.
     /v2/gen-ai/simulation_runs/{run_uuid}:
     - rule: has(self.agent_config) && (has(self.agent_config.agent_uuid) || has(self.agent_config.agent_deployment_uuid))
       message: Supply a candidate agent or its deployment UUID.
@@ -520,6 +530,7 @@ overrides:
   # Reads that answer the object beside other fields, not alone in an
   # envelope named for it.
   envelope:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}: {response: api_key_info, request: ""}
     /v2/gen-ai/simulation_runs/{run_uuid}: {response: simulation_run, request: ""}
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: {response: run, request: ""}
     /v2/action-gateway/mcp-servers/{server_ref}/tools: {response: "", request: ""}
@@ -564,6 +575,7 @@ overrides:
     /v2/harness-runtime/workspaces/{workspace_id}:
       create: {Idempotency-Key: "{idempotency_key}"}
   idFrom:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}: uuid
     /v2/gen-ai/simulation_runs/{run_uuid}: run_uuid
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: eval_run_uuid
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: checkpoint_id
@@ -601,11 +613,13 @@ overrides:
     /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
     /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
   writeOnly:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key]
     /v2/add-ons/saas/{resource_uuid}: [metadata]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
     /v2/gen-ai/simulation_runs/{run_uuid}: [created_by_user_email, created_by_user_id, failure_reason, user_simulator_config]
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_inference_config, error_description]
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
@@ -619,6 +633,7 @@ overrides:
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
     /v2/gen-ai/simulation_runs/{run_uuid}: [created_by_user_email, created_by_user_id, failure_reason, user_simulator_config]
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_inference_config, error_description]
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]

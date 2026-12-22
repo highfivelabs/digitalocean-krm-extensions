@@ -1,0 +1,43 @@
+{
+  "summary": "Manage Anthropic provider keys for DigitalOcean Agent Platform using Kubernetes Secret references.",
+  "primer": {
+    "question": "How can an operator rotate an Anthropic provider key assigned to DigitalOcean agents?",
+    "use_cases": [
+      {
+        "name": "Rotate a shared model provider key",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "AgentAnthropicApiKey",
+          "Secret"
+        ],
+        "decided": [
+          "A named provider key uses a Kubernetes Secret for its credential value."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use a Secret reference for the provider key value",
+      "rationale": "DigitalOcean returns key metadata. The Kubernetes manifest names a Secret input, and the controller treats the value as write-only and strips managed API error bodies.",
+      "example": "An operator replaces the Secret's Anthropic key. The controller updates the provider key identified by its existing DigitalOcean ID.",
+      "eli5": "The provider key keeps its name and ID when the credential inside changes.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Configure an Anthropic provider key",
+          "code": "apiVersion: agent.digitalocean.hfl.dev/v1alpha1\nkind: AgentAnthropicApiKey\nmetadata:\n  name: provider-key\nspec:\n  name: provider-key\n  secretRefs:\n    api_key:\n      name: model-provider-credentials\n      key: anthropic"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Agents referring to the provider key can lose access when it is deleted.",
+    "The manager gains RBAC for the new kind and uses its existing permission to read same-namespace Secret references."
+  ],
+  "questions": []
+}
