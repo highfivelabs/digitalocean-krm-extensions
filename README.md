@@ -93,6 +93,13 @@ flowchart LR
     controller --> output["Optional output Kubernetes Secret"]
 ```
 
+`InsightsLogExportDestination` takes an HTTPS OTLP/HTTP base endpoint.
+Set `spec.headers: []` explicitly for a collector that needs no headers,
+or set `spec.secretRefs.headers` to a Secret key containing a JSON array
+of `{name, value, secret}` objects. Each update sends the complete list.
+Use `secret: true` without a value to retain an existing secret header.
+A log export policy can reference the destination's `status.id`.
+
 ## Install
 
 ```sh
