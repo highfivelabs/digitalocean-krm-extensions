@@ -132,6 +132,15 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/databases/{database_cluster_uuid}/autoscale:
+      storage:
+        $ref: "#/components/schemas/databases.models.database_storage_autoscale_params"
+        required: true
+    /v2/droplets/{droplet_id}:
+      resize_disk: {type: boolean}
+    /v2/vector-databases/{id}:
+      config:
+        $ref: "#/components/schemas/vector_databases.definitions.vectordbVectorDBConfig"
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
       api_key: {type: string, readOnly: true}
       name: {type: string, required: true, example: example-provider-key}
@@ -224,6 +233,7 @@ overrides:
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
+    /v2/vector-databases/{id}: [name, region, size]
     /v2/gen-ai/simulation_runs/{run_uuid}: [agent_config, evaluation_config, exploration_budget, judge_model_uuid, max_turns, scenario_set_uuid, user_simulator_model_uuid]
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_model_name, candidate_model_source, candidate_model_uuid, dataset_uuid, epochs, eval_preset_uuid, judge_model_uuid, metric_uuids, source, star_metric]
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: [scenarios, file_upload_scenario_set]
@@ -377,16 +387,6 @@ overrides:
   # These fields change through dedicated endpoints. Droplet and volume
   # actions return operation IDs. A droplet resize powers an active droplet
   # off and on again. Resizing the disk requires an explicit preference.
-  createOnly:
-    /v2/vector-databases/{id}: [name, region, size]
-  extraFields:
-    /v2/vector-databases/{id}:
-      config:
-        $ref: "#/components/schemas/vector_databases.definitions.vectordbVectorDBConfig"
-    /v2/droplets/{droplet_id}:
-      resize_disk: {type: boolean}
-  writeOnly:
-    /v2/droplets/{droplet_id}: [resize_disk]
   omitOnCreate:
     /v2/vector-databases/{id}: [config]
     /v2/droplets/{droplet_id}: [resize_disk]
@@ -519,13 +519,6 @@ overrides:
     /v2/databases/{database_cluster_uuid}/autoscale: DatabaseStorageAutoscale
     /v2/databases/{database_cluster_uuid}/eviction_policy: DatabaseEvictionPolicy
     /v2/databases/{database_cluster_uuid}/sql_mode: DatabaseSqlMode
-  # The dedicated autoscale kind manages a storage setting. Reuse its
-  # OpenAPI schema and require it so the object always specifies a setting.
-  extraFields:
-    /v2/databases/{database_cluster_uuid}/autoscale:
-      storage:
-        $ref: "#/components/schemas/databases.models.database_storage_autoscale_params"
-        required: true
   creates:
     /v2/volumes/snapshots/{snapshot_id}: /v2/volumes/{volume_id}/snapshots
     /v2/nfs/access_points/{access_point_id}: /v2/nfs/shares/{share_id}/access_points
@@ -622,6 +615,7 @@ overrides:
     /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
     /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
   writeOnly:
+    /v2/droplets/{droplet_id}: [resize_disk]
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key]
     /v2/add-ons/saas/{resource_uuid}: [metadata]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
