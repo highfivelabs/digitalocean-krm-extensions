@@ -37,6 +37,7 @@ rules:
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
@@ -111,6 +112,7 @@ rules:
   - microvmingresses
   - microvms
   - monitoralerts
+  - monitoringsinkdestinations
   - nfsaccesspoints
   - nfsattachments
   - nfses
@@ -167,6 +169,7 @@ rules:
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
@@ -241,6 +244,7 @@ rules:
   - microvmingresses/status
   - microvms/status
   - monitoralerts/status
+  - monitoringsinkdestinations/status
   - nfsaccesspoints/status
   - nfsattachments/status
   - nfses/status
@@ -295,6 +299,7 @@ rules:
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
@@ -369,6 +374,7 @@ rules:
   - microvmingresses/finalizers
   - microvms/finalizers
   - monitoralerts/finalizers
+  - monitoringsinkdestinations/finalizers
   - nfsaccesspoints/finalizers
   - nfsattachments/finalizers
   - nfses/finalizers

@@ -69,6 +69,7 @@ overrides:
     /v2/insights/dashboards/{uuid}: InsightsDashboard
     /v2/databases/metrics/credentials: DatabaseMetricsCredentials
     /v2/security/secrets/{secret}: SecuritySecret
+    /v2/monitoring/sinks/destinations/{destination_uuid}: MonitoringSinkDestination
   fakeServerFields:
     /v2/security/secrets/{secret}:
       delete_requested_at: null
@@ -87,6 +88,18 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/monitoring/sinks/destinations/{destination_uuid}:
+      config:
+        type: object
+        required: [endpoint]
+        example: {endpoint: logs.example.com, cluster_uuid: 00000000-0000-4000-8000-000000000001}
+        properties:
+          endpoint: {type: string, example: logs.example.com}
+          cluster_uuid: {type: string}
+          cluster_name: {type: string}
+          index_name: {type: string}
+          retention_days: {type: integer}
+          credentials: {type: object, readOnly: true}
     /v2/security/secrets/{secret}:
       values: {type: object, readOnly: true}
       version: {type: integer, readOnly: true}
@@ -101,6 +114,8 @@ overrides:
     /v2/projects/default:
       # This kind edits the current default project's metadata.
       is_default: {type: boolean, readOnly: true}
+  postUpdates:
+  - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
     /v2/security/secrets/{secret}: [name, region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
@@ -110,6 +125,11 @@ overrides:
   deleteQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
   specValidations:
+    /v2/monitoring/sinks/destinations/{destination_uuid}:
+    - rule: "!has(self.secretRefs) || (('config.credentials.username' in self.secretRefs) == ('config.credentials.password' in self.secretRefs))"
+      message: Set both OpenSearch credential references or omit both.
+    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, key != 'config' && !key.startsWith('config.credentials'))"
+      message: Use Secret references for OpenSearch credentials.
     /v2/security/secrets/{secret}:
     - rule: has(self.name) && has(self.region)
       message: Set both name and region directly.
@@ -367,10 +387,14 @@ overrides:
     /v2/tags/{tag_id}: name
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
+  writeOnly:
+    /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials.username, config.credentials.password]
     /v2/security/secrets/{secret}: [values]
     /v2/databases/metrics/credentials: [credentials.basic_auth_username, credentials.basic_auth_password]
     /v2/functions/namespaces/{namespace_id}: [key]

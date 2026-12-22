@@ -20,7 +20,7 @@ insights,5,0,2,40.0
 kubernetes,2,0,2,100.0
 load_balancers,1,0,1,100.0
 microvms,4,0,3,75.0
-monitoring,3,0,1,33.3
+monitoring,3,0,2,66.7
 nfs,2,0,2,100.0
 partner_network_connect,1,0,1,100.0
 projects,2,0,2,100.0

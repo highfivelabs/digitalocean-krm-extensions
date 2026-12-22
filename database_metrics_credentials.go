@@ -31,6 +31,15 @@ func protectDatabaseMetricsCredentials(_ context.Context, api *rest.Client, _ *d
 	return nil
 }
 
+// redactManagedAPIErrors keeps a provider validation error from reflecting
+// credentials into the resource's conditions.
+func redactManagedAPIErrors(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, _ map[string]any) error {
+	client := *api.HTTP
+	client.Transport = redactedErrorTransport{next: client.Transport, allowWrite: true}
+	api.HTTP = &client
+	return nil
+}
+
 type redactedErrorTransport struct {
 	next       http.RoundTripper
 	allowWrite bool

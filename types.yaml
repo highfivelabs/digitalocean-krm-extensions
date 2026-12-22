@@ -3417,3 +3417,36 @@ kinds:
   redact:
   - values
   readiness: fake
+- kind: MonitoringSinkDestination
+  group: monitoring.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: monitoringsinkdestinations
+  shape: crud
+  create:
+    method: POST
+    path: /v2/monitoring/sinks/destinations
+  read:
+    method: GET
+    path: /v2/monitoring/sinks/destinations/{destination_uuid}
+  update:
+    method: POST
+    path: /v2/monitoring/sinks/destinations/{destination_uuid}
+  delete:
+    method: DELETE
+    path: /v2/monitoring/sinks/destinations/{destination_uuid}
+  id:
+    param: destination_uuid
+    from: id
+  writeOnly:
+  - config.credentials
+  envelope: destination
+  terraform: []
+  sample:
+    config: {}
+    type: opensearch_dbaas
+  secretOutputs:
+  - config.credentials.password
+  - config.credentials.username
+  redact:
+  - config.credentials
+  readiness: fake
