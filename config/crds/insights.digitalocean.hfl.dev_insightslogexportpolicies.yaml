@@ -48,16 +48,20 @@ spec:
             type: object
             properties:
               name:
+                description: The policy's display name, unique within the team.
                 type: string
               destination_uuid:
+                description: The unique identifier of a destination in your team.
                 type: string
               resource_urns:
                 type: array
                 items:
                   type: string
               region:
+                description: The region whose logs are exported. It cannot be changed later.
                 type: string
               enabled:
+                description: Whether logs are exported by this policy.
                 type: boolean
               connectionRef:
                 type: object

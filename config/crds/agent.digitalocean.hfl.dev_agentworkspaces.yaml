@@ -48,6 +48,7 @@ spec:
             type: object
             properties:
               description:
+                description: Description of the workspace
                 type: string
               name:
                 type: string

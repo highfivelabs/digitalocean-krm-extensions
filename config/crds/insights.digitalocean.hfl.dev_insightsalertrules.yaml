@@ -48,23 +48,66 @@ spec:
             type: object
             properties:
               spec:
+                description: 'Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`,
+
+                  and at least one `notification_channels` binding are required. On update,
+
+                  omit `notification_channels` to keep existing bindings; an explicit empty
+
+                  list is rejected.
+
+                  '
                 type: object
                 properties:
                   name:
+                    description: A human-readable name for the alert rule.
                     type: string
                   query:
+                    description: 'Metrics query that the alert rule evaluates. `metric` must be a dotted
+
+                      OpenTelemetry name (for example `do.droplets.cpu_utilization`). Underscored
+
+                      Prometheus-style names are rejected. When `resource_urns` is omitted or empty,
+
+                      the rule is not scoped to specific resources.
+
+                      '
                     type: object
                     properties:
                       metric:
+                        description: 'Dotted OpenTelemetry metric name to evaluate
+
+                          (for example `do.droplets.cpu_utilization`).
+
+                          '
                         type: string
                       filters:
+                        description: Optional label filters applied to the metric series.
                         type: array
                         items:
+                          description: A filter applied to the metrics query.
                           type: object
                           properties:
                             field:
+                              description: The metric label or field to filter on.
                               type: string
                             operator:
+                              description: 'Comparison operator for the filter. Allowed values:
+
+
+                                - `FILTER_OPERATOR_EQUAL` = equal
+
+                                - `FILTER_OPERATOR_NOT_EQUAL` = `not_equal`
+
+                                - `FILTER_OPERATOR_LESS_THAN` = `less_than`
+
+                                - `FILTER_OPERATOR_LESS_THAN_OR_EQUAL` = `less_than_or_equal`
+
+                                - `FILTER_OPERATOR_GREATER_THAN` = `greater_than`
+
+                                - `FILTER_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal`
+
+                                '
                               type: string
                               enum:
                               - FILTER_OPERATOR_EQUAL
@@ -74,25 +117,49 @@ spec:
                               - FILTER_OPERATOR_GREATER_THAN
                               - FILTER_OPERATOR_GREATER_THAN_OR_EQUAL
                             value:
+                              description: Value compared against the field.
                               type: string
                           required:
                           - field
                           - operator
                           - value
                       resource_urns:
+                        description: 'Optional list of DigitalOcean resource URNs the rule applies to. Empty or
+
+                          omitted means the rule is not scoped to specific resources.
+
+                          '
                         type: array
                         items:
                           type: string
                       tags:
+                        description: Optional resource tags used to select matching resources.
                         type: array
                         items:
                           type: string
                     required:
                     - metric
                   condition:
+                    description: Evaluation condition for the alert rule.
                     type: object
                     properties:
                       window:
+                        description: 'Time window over which the metric is evaluated. Allowed values:
+
+
+                          - `EVALUATION_WINDOW_1M` = `1m`
+
+                          - `EVALUATION_WINDOW_5M` = `5m`
+
+                          - `EVALUATION_WINDOW_10M` = `10m`
+
+                          - `EVALUATION_WINDOW_15M` = `15m`
+
+                          - `EVALUATION_WINDOW_30M` = `30m`
+
+                          - `EVALUATION_WINDOW_1H` = `1h`
+
+                          '
                         type: string
                         enum:
                         - EVALUATION_WINDOW_1M
@@ -103,14 +170,34 @@ spec:
                         - EVALUATION_WINDOW_1H
                   thresholds:
                     x-kubernetes-preserve-unknown-fields: true
+                    description: 'Threshold configuration for the alert rule. At least one of `warning` or
+
+                      `critical` must be set.
+
+                      '
                   notification_channels:
+                    description: Notification channels to notify when the rule fires.
                     type: array
                     items:
+                      description: 'Binding from an alert rule to a notification channel. When `notify_on` is
+
+                        omitted or empty, the channel is notified for all severities.
+
+                        '
                       type: object
                       properties:
                         notification_channel_id:
+                          description: ID of an existing notification channel owned by the account.
                           type: string
                         notify_on:
+                          description: 'Severities that trigger this channel. Allowed values:
+
+
+                            - `SEVERITY_WARNING` = warning
+
+                            - `SEVERITY_CRITICAL` = critical
+
+                            '
                           type: array
                           items:
                             type: string
@@ -120,6 +207,20 @@ spec:
                       required:
                       - notification_channel_id
                   re_alert_duration:
+                    description: 'Minimum wait before re-notifying a still-firing alert. Defaults to
+
+                      `RE_ALERT_DURATION_4H` on create when omitted. Allowed values:
+
+
+                      - `RE_ALERT_DURATION_30M` = `30m`
+
+                      - `RE_ALERT_DURATION_1H` = `1h`
+
+                      - `RE_ALERT_DURATION_4H` = `4h`
+
+                      - `RE_ALERT_DURATION_NEVER` = never
+
+                      '
                     type: string
                     enum:
                     - RE_ALERT_DURATION_30M
@@ -132,6 +233,14 @@ spec:
                 - query
                 - thresholds
               status:
+                description: 'Desired alert rule status. Allowed values:
+
+
+                  - `ALERT_RULE_STATUS_ACTIVE` = active
+
+                  - `ALERT_RULE_STATUS_PAUSED` = paused
+
+                  '
                 type: string
                 enum:
                 - ALERT_RULE_STATUS_ACTIVE

@@ -6,7 +6,7 @@ apps,1,0,1,100.0
 byoip_prefixes,1,0,1,100.0
 cdn,1,0,1,100.0
 certificates,1,0,1,100.0
-databases,18,0,15,83.3
+databases,18,0,18,100.0
 dedicated-inferences,1,0,1,100.0
 domains,2,0,2,100.0
 droplets,2,0,2,100.0
@@ -16,7 +16,7 @@ functions,2,0,2,100.0
 gen-ai,13,0,11,84.6
 harness-runtime,7,0,3,42.9
 images,1,0,1,100.0
-insights,5,0,4,80.0
+insights,5,0,5,100.0
 kubernetes,2,0,2,100.0
 load_balancers,1,0,1,100.0
 microvms,4,0,3,75.0

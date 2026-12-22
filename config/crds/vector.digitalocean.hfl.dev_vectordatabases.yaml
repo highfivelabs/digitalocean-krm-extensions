@@ -66,13 +66,16 @@ spec:
                 items:
                   type: string
               config:
+                description: VectorDBConfig holds optional, advanced cluster settings.
                 type: object
                 properties:
                   default_quantization:
+                    description: "Default vector compression for new collections: rq, pq, bq, or sq. Empty means platform default (rq)."
                     type: string
                   enable_auto_schema:
                     type: boolean
                   weaviate_version:
+                    description: The Vector Database version running on the cluster.
                     type: string
               connectionRef:
                 type: object

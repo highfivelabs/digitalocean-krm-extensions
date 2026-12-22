@@ -12,12 +12,12 @@ apps,/v2/apps/{id},crud,digitalocean_app,,App
 byoip_prefixes,/v2/byoip_prefixes/{byoip_prefix_uuid},crud,digitalocean_byoip_prefix,,ByoipPrefix
 cdn,/v2/cdn/endpoints/{cdn_id},crud,digitalocean_cdn,,Cdn
 certificates,/v2/certificates/{certificate_id},crud,digitalocean_certificate,,Certificate
-databases,/v2/databases/metrics/credentials,settings,,,
+databases,/v2/databases/metrics/credentials,settings,,,DatabaseMetricsCredentials
 databases,/v2/databases/{database_cluster_uuid},crud,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
 databases,/v2/databases/{database_cluster_uuid}/autoscale,settings,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
-databases,/v2/databases/{database_cluster_uuid}/config,settings,digitalocean_database_kafka_config;digitalocean_database_mongodb_config;digitalocean_database_mysql_config;digitalocean_database_opensearch_config;digitalocean_database_postgresql_config;digitalocean_database_redis_config;digitalocean_database_valkey_config,,DatabaseConfig
+databases,/v2/databases/{database_cluster_uuid}/config,settings,digitalocean_database_kafka_config;digitalocean_database_mongodb_config;digitalocean_database_mysql_config;digitalocean_database_opensearch_config;digitalocean_database_postgresql_config;digitalocean_database_redis_config;digitalocean_database_valkey_config,,DatabaseAdvancedMysqlConfig;DatabaseAdvancedPostgresqlConfig;DatabaseConfig
 databases,/v2/databases/{database_cluster_uuid}/dbs/{database_name},crud,digitalocean_database_db,,DatabaseDb
-databases,/v2/databases/{database_cluster_uuid}/do_settings,settings,,,
+databases,/v2/databases/{database_cluster_uuid}/do_settings,settings,,,DatabaseHostnameConfig
 databases,/v2/databases/{database_cluster_uuid}/eviction_policy,settings,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
 databases,/v2/databases/{database_cluster_uuid}/firewall,settings,digitalocean_database_firewall,,DatabaseFirewall
 databases,/v2/databases/{database_cluster_uuid}/logsink/{logsink_id},crud,,,DatabaseLogsinkOpensearch;DatabaseLogsinkRsyslog
@@ -63,7 +63,7 @@ images,/v2/images/{image_id},crud,digitalocean_custom_image,,CustomImage
 insights,/v2/insights/alert-rules/{id},crud,,,InsightsAlertRule
 insights,/v2/insights/dashboards/{uuid},crud,,,InsightsDashboard
 insights,/v2/insights/log-export/destinations/{uuid},crud,,,InsightsLogExportDestination
-insights,/v2/insights/log-export/policies/{uuid},crud,,,
+insights,/v2/insights/log-export/policies/{uuid},crud,,,InsightsLogExportPolicy
 insights,/v2/insights/notification-channels/{id},crud,,,InsightsNotificationChannel
 kubernetes,/v2/kubernetes/clusters/{cluster_id},crud,digitalocean_kubernetes_cluster,,KubernetesCluster
 kubernetes,/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id},crud,digitalocean_kubernetes_node_pool,,KubernetesNodePool

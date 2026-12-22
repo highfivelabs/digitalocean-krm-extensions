@@ -48,8 +48,16 @@ spec:
             type: object
             properties:
               candidate_model_name:
+                description: 'Model slug used to call the candidate model API.
+
+                  For dedicated inference, this is the model slug from the deployment.
+
+                  For serverless, this should match the model''s internal name.'
                 type: string
               candidate_model_source:
+                description: 'Whether the candidate is a served model (serverless platform, a dedicated
+
+                  deployment, or a model router) or an OHS-hosted agent config.'
                 type: string
                 enum:
                 - CANDIDATE_MODEL_SOURCE_SERVERLESS
@@ -57,22 +65,34 @@ spec:
                 - CANDIDATE_MODEL_SOURCE_ROUTER
                 - CANDIDATE_MODEL_SOURCE_AGENT
               candidate_model_uuid:
+                description: UUID of the candidate model to evaluate.
                 type: string
               dataset_uuid:
+                description: UUID of the dataset to use for evaluation.
                 type: string
               epochs:
+                description: 'How many times each dataset row is evaluated. Defaults to 1, maximum 10.
+
+                  When more than 1, the results show how consistent the model is across
+
+                  attempts (avg@k, pass@k, cons@k). Each extra attempt makes the run take
+
+                  longer. Not saved in presets.'
                 type: integer
               eval_preset_uuid:
                 type: string
               judge_model_uuid:
+                description: UUID of the judge model used to score responses.
                 type: string
               metric_uuids:
+                description: UUIDs of metrics to evaluate (selected from ListModelEvaluationMetrics).
                 type: array
                 items:
                   type: string
               name:
                 type: string
               source:
+                description: Source of the run creation (api, sdk, cli).
                 type: string
               star_metric:
                 type: object
@@ -82,8 +102,14 @@ spec:
                   name:
                     type: string
                   success_threshold:
+                    description: 'The success threshold for the star metric.
+
+                      This is a value that the metric must reach to be considered successful.'
                     type: number
                   success_threshold_pct:
+                    description: 'The success threshold for the star metric.
+
+                      This is a percentage value between 0 and 100.'
                     type: integer
               connectionRef:
                 type: object

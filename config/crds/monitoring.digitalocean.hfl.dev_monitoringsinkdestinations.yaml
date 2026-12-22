@@ -48,8 +48,14 @@ spec:
             type: object
             properties:
               name:
+                description: destination name
                 type: string
               type:
+                description: 'The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+
+                  cluster or `opensearch_ext` for an externally managed one.
+
+                  '
                 type: string
                 enum:
                 - opensearch_dbaas

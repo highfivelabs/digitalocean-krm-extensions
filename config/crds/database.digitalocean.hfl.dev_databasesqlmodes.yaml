@@ -52,6 +52,7 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/sql_mode.
               sql_mode:
+                description: A string specifying the configured SQL modes for the MySQL cluster.
                 type: string
               connectionRef:
                 type: object

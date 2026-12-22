@@ -51,10 +51,12 @@ spec:
                 type: string
                 description: Fills {server_ref} in /v2/action-gateway/mcp-servers/{server_ref}/tools.
               enabledToolSlugs:
+                description: The complete set of tool slugs (`<server_ref>_<name>`) to enable; every other tool of the server is disabled. Empty disables every tool.
                 type: array
                 items:
                   type: string
               user_id:
+                description: Required for a server registered with `credentialRefSource` connection when a tool needs verification against the live server, which can only be reached as a user who has authorized it. Ignored otherwise.
                 type: string
               connectionRef:
                 type: object

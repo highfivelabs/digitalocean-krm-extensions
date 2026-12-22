@@ -52,6 +52,18 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/eviction_policy.
               eviction_policy:
+                description: 'A string specifying the desired eviction policy for a Caching or Valkey cluster.
+
+
+                  - `noeviction`: Don''t evict any data, returns error when memory limit is reached.
+
+                  - `allkeys_lru:` Evict any key, least recently used (LRU) first.
+
+                  - `allkeys_random`: Evict keys in a random order.
+
+                  - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
+
+                  - `volatile_random`: Evict keys with '
                 type: string
                 enum:
                 - noeviction

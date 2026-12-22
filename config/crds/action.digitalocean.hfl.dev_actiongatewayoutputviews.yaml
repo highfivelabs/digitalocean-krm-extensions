@@ -48,14 +48,19 @@ spec:
             type: object
             properties:
               tool:
+                description: "Exactly one of tool or `tool_id` selects the tool version. tool is a provider-qualified slug, optionally pinned as `<tool>@<version>`. You can bind only the released version your catalog exposes: an unpinned slug resolves it and the response echoes it as version; a pin must equal it, and a `tool_id` (the opaque identity from tool search) must be that version. Any other version returns 404."
                 type: string
               tool_id:
+                description: Opaque ID of the tool version; see tool.
                 type: string
               name:
+                description: View name. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$` and be unique per tool version within your team.
                 type: string
               description:
+                description: Optional description. At most 512 bytes.
                 type: string
               fields:
+                description: Output paths to keep, 1 to 64 of them. Each is a dotted path of up to 8 segments made of `[A-Za-z0-9_-]`, and must be declared by the tool's output schema; arrays are traversed element-wise. Paths may not repeat or be a prefix of one another. The tool version must declare an object output schema.
                 type: array
                 items:
                   type: string
