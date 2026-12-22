@@ -41,7 +41,7 @@ functions,/v2/functions/namespaces/{namespace_id},crud,,,FunctionNamespace
 functions,/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name},crud,,,FunctionTrigger
 gen-ai,/v2/gen-ai/agents/{uuid},crud,digitalocean_agent_platform_agent,,Agent;AgentFunction;AgentKnowledgeBaseAttachment
 gen-ai,/v2/gen-ai/agents/{uuid}/versions,settings,,,
-gen-ai,/v2/gen-ai/anthropic/keys/{api_key_uuid},crud,,,
+gen-ai,/v2/gen-ai/anthropic/keys/{api_key_uuid},crud,,,AgentAnthropicApiKey
 gen-ai,/v2/gen-ai/custom_models/{uuid},crud,digitalocean_agent_platform_custom_model,,CustomModel
 gen-ai,/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid},crud,digitalocean_agent_platform_knowledge_base_data_source,,KnowledgeBaseDataSource
 gen-ai,/v2/gen-ai/knowledge_bases/{uuid},crud,digitalocean_agent_platform_knowledge_base,,KnowledgeBase
