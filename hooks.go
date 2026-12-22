@@ -43,7 +43,7 @@ func resolveKubernetesVersionAlias(ctx context.Context, api *rest.Client, kind *
 	}
 	current, _ := descriptor.Dig(response, kind.Envelope+"/version").(string)
 	if current == "" {
-		return errors.New("Kubernetes cluster read returned no version")
+		return errors.New("read returned no Kubernetes version")
 	}
 	body["version"] = current
 	return nil
