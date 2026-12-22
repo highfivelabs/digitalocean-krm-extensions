@@ -52,6 +52,7 @@ spec:
               destination_uuid:
                 type: string
               resource_urns:
+                description: Select resource URNs explicitly. An empty list selects all logs in the region.
                 type: array
                 items:
                   type: string
@@ -105,6 +106,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.region) || (has(self.fieldRefs) && 'region' in self.fieldRefs) || (has(self.secretRefs) && 'region' in self.secretRefs)
               message: spec.region is required (or set it from spec.fieldRefs.region or spec.secretRefs.region)
+            - rule: has(self.resource_urns) || (has(self.fieldRefs) && 'resource_urns' in self.fieldRefs) || (has(self.secretRefs) && 'resource_urns' in self.secretRefs)
+              message: spec.resource_urns is required (or set it from spec.fieldRefs.resource_urns or spec.secretRefs.resource_urns)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

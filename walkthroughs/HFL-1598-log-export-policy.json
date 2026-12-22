@@ -21,7 +21,7 @@
   "decisions": [
     {
       "title": "Keep log export policies independent of destination configuration",
-      "rationale": "The Insights API gives policies a separate lifecycle. A policy owns its filters and enabled flag. It references a pre-existing destination by ID and sets a region when it is created.",
+      "rationale": "The Insights API gives policies a separate lifecycle. A policy owns its filters and enabled flag. It references a pre-existing destination by ID and sets a region when it is created. Require an explicit resource list because an omitted list can expand forwarding to the whole region. An explicit empty list selects the whole region.",
       "example": "A platform operator creates a policy for one Droplet in nyc1. Changing its enabled flag updates the policy while retaining the destination.",
       "eli5": "The policy tells DigitalOcean which logs to send to an address that is already set up.",
       "artifacts": [
