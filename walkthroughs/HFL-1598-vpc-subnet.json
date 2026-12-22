@@ -1,0 +1,43 @@
+{
+  "summary": "Manage DigitalOcean VPC subnets from Kubernetes and grant the controller access to reconcile the new kind.",
+  "primer": {
+    "question": "How does a team manage a named subnet inside its existing DigitalOcean VPC?",
+    "use_cases": [
+      {
+        "name": "Create a subnet for Kubernetes workers",
+        "teams": ["Platform operators"],
+        "resources": ["Vpc", "VpcSubnet", "KubernetesCluster"],
+        "decided": ["A VpcSubnet names its parent VPC and supplies a subnet name. It can also specify a CIDR range."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Generate VpcSubnet from the OpenAPI resource",
+      "rationale": "The API provides create, read, rename, and delete operations on subnets. The generator explicitly selects the subnet path without assigning a Terraform type. The IP range is retained as a create-only field because the update endpoint accepts only a name.",
+      "example": "A platform operator applies a VpcSubnet linked to an existing Vpc. The manager stores the DigitalOcean subnet ID in status so a KubernetesCluster can reference it.",
+      "eli5": "A VPC is a private network. A subnet gives part of that network a name and an address range.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Declare a subnet within a VPC",
+          "code": "apiVersion: vpc.digitalocean.hfl.dev/v1alpha1\nkind: VpcSubnet\nmetadata:\n  name: workers\nspec:\n  name: workers\n  ip_range: 10.20.0.0/24\n  fieldRefs:\n    vpcUuid:\n      kind: Vpc\n      name: example-vpc"
+        }
+      ]
+    },
+    {
+      "title": "Grant reconciliation access for VpcSubnet",
+      "rationale": "The generated manager role adds the new resource, status, and finalizers under the existing VPC API group.",
+      "example": "After DigitalOcean returns a subnet ID, the manager publishes it in VpcSubnet/status.",
+      "eli5": "The controller needs permission to see the subnet request and report the subnet it created."
+    }
+  ],
+  "risks": [
+    "The manager uses the existing DigitalOcean Connection. The token requires the appropriate DigitalOcean VPC permissions.",
+    "Deleting the object requests deletion of its subnet. DigitalOcean decides whether the subnet is in use and can be deleted.",
+    "The VpcSubnet object has no credential fields or Secret outputs."
+  ],
+  "questions": []
+}

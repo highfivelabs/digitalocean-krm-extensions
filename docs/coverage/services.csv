@@ -36,4 +36,4 @@ vector-databases,1,0,1,100.0
 volumes,2,0,2,100.0
 vpc_nat_gateways,1,0,1,100.0
 vpc_peerings,1,0,1,100.0
-vpcs,2,0,1,50.0
+vpcs,2,0,2,100.0
