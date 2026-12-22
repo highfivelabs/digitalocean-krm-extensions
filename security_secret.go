@@ -26,7 +26,7 @@ func prepareSecuritySecret(_ context.Context, api *rest.Client, _ *descriptor.Ki
 	}
 	client := *api.HTTP
 	client.Transport = securitySecretTransport{
-		next: redactedErrorTransport{next: client.Transport, allowWrite: true},
+		next: redactedErrorTransport{next: client.Transport, allowWrite: body["values"] != nil},
 		max:  api.Policy.MaxResponse(),
 	}
 	api.HTTP = &client

@@ -78,6 +78,8 @@ overrides:
   fakeServerFields:
     /v2/security/secrets/{secret}:
       delete_requested_at: null
+      # The fake create already returns name. The focused test covers the GET secret field.
+      secret: null
     /v2/databases/metrics/credentials:
       credentials:
         basic_auth_username: rehearsal-user
@@ -121,8 +123,8 @@ overrides:
       message: The name and region identify the existing secret and are immutable.
     - rule: "!has(self.fieldRefs) || size(self.fieldRefs) == 0"
       message: Use a Secret reference for values.
-    - rule: "has(self.secretRefs) && size(self.secretRefs) == 1 && 'values' in self.secretRefs"
-      message: Set secretRefs.values to a Secret key containing a JSON object of string values.
+    - rule: "!has(self.secretRefs) || self.secretRefs.all(key, key == 'values')"
+      message: The only supported secretRefs key is values.
   carry:
     /v2/security/secrets/{secret}: [region, version]
   map:
