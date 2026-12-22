@@ -50,6 +50,8 @@ resources:
 - floating.digitalocean.hfl.dev_floatingips.yaml
 - function.digitalocean.hfl.dev_functionnamespaces.yaml
 - function.digitalocean.hfl.dev_functiontriggers.yaml
+- insights.digitalocean.hfl.dev_insightsalertrules.yaml
+- insights.digitalocean.hfl.dev_insightsdashboards.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebasedatasources.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebases.yaml
 - kubernetes.digitalocean.hfl.dev_kubernetesclusters.yaml

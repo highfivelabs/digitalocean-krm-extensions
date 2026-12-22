@@ -16,7 +16,7 @@ functions,2,0,2,100.0
 gen-ai,13,0,5,38.5
 harness-runtime,7,0,0,0.0
 images,1,0,1,100.0
-insights,5,0,0,0.0
+insights,5,0,2,40.0
 kubernetes,2,0,2,100.0
 load_balancers,1,0,1,100.0
 microvms,4,0,3,75.0

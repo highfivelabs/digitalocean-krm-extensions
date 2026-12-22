@@ -22,35 +22,9 @@ var kubernetesMinorVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+$`)
 var Hooks = map[string][]reconciler.Hook{
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
-	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
-}
-
-// DigitalOcean resolves version aliases when it creates a cluster. A GET
-// reports the concrete version slug, and the upgrade endpoint needs a
-// concrete target slug as well.
-func resolveKubernetesVersionAlias(ctx context.Context, api *rest.Client, kind *descriptor.Kind, params map[string]string, body map[string]any) error {
-	version, _ := body["version"].(string)
-	if params[kind.ID.Param] == "" || (version != "latest" && !kubernetesMinorVersion.MatchString(version)) {
-		return nil
-	}
-	path, err := rest.Expand(kind.Read.Path, params)
-	if err != nil {
-		return err
-	}
-	response, err := api.DoWith(ctx, http.MethodGet, path, nil, nil)
-	if errors.Is(err, rest.ErrNotFound) {
-		return nil // A replacement cluster still needs its version selector.
-	}
-	if err != nil {
-		return fmt.Errorf("read Kubernetes version: %w", err)
-	}
-	current, _ := descriptor.Dig(response, kind.Envelope+"/version").(string)
-	if current == "" {
-		return errors.New("read returned no Kubernetes version")
-	}
-	body["version"] = current
-	return nil
+	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
+	"InsightsDashboard":                {normalizeInsightsDashboard},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a
@@ -82,5 +56,32 @@ func normalizeDatabaseServiceNames(ctx context.Context, api *rest.Client, kind *
 	if descriptor.Dig(response, kind.Envelope+"/service_cnames") == nil {
 		delete(body, "service_cnames")
 	}
+	return nil
+}
+
+// DigitalOcean resolves version aliases when it creates a cluster. A GET
+// reports the concrete version slug, and the upgrade endpoint needs a
+// concrete target slug as well.
+func resolveKubernetesVersionAlias(ctx context.Context, api *rest.Client, kind *descriptor.Kind, params map[string]string, body map[string]any) error {
+	version, _ := body["version"].(string)
+	if params[kind.ID.Param] == "" || (version != "latest" && !kubernetesMinorVersion.MatchString(version)) {
+		return nil
+	}
+	path, err := rest.Expand(kind.Read.Path, params)
+	if err != nil {
+		return err
+	}
+	response, err := api.DoWith(ctx, http.MethodGet, path, nil, nil)
+	if errors.Is(err, rest.ErrNotFound) {
+		return nil // A replacement cluster still needs its version selector.
+	}
+	if err != nil {
+		return fmt.Errorf("read Kubernetes version: %w", err)
+	}
+	current, _ := descriptor.Dig(response, kind.Envelope+"/version").(string)
+	if current == "" {
+		return errors.New("read returned no Kubernetes version")
+	}
+	body["version"] = current
 	return nil
 }

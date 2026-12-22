@@ -60,8 +60,8 @@ harness-runtime,/v2/harness-runtime/templates/{template_id},crud,,,
 harness-runtime,/v2/harness-runtime/triggers/{trigger_id},crud,,,
 harness-runtime,/v2/harness-runtime/workspaces/{workspace_id},crud,,,
 images,/v2/images/{image_id},crud,digitalocean_custom_image,,CustomImage
-insights,/v2/insights/alert-rules/{id},crud,,,
-insights,/v2/insights/dashboards/{uuid},crud,,,
+insights,/v2/insights/alert-rules/{id},crud,,,InsightsAlertRule
+insights,/v2/insights/dashboards/{uuid},crud,,,InsightsDashboard
 insights,/v2/insights/log-export/destinations/{uuid},crud,,,
 insights,/v2/insights/log-export/policies/{uuid},crud,,,
 insights,/v2/insights/notification-channels/{id},crud,,,

@@ -31,6 +31,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
@@ -97,6 +98,8 @@ rules:
   - floatingips
   - functionnamespaces
   - functiontriggers
+  - insightsalertrules
+  - insightsdashboards
   - knowledgebasedatasources
   - knowledgebases
   - kubernetesclusters
@@ -155,6 +158,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
@@ -221,6 +225,8 @@ rules:
   - floatingips/status
   - functionnamespaces/status
   - functiontriggers/status
+  - insightsalertrules/status
+  - insightsdashboards/status
   - knowledgebasedatasources/status
   - knowledgebases/status
   - kubernetesclusters/status
@@ -277,6 +283,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
@@ -343,6 +350,8 @@ rules:
   - floatingips/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
+  - insightsalertrules/finalizers
+  - insightsdashboards/finalizers
   - knowledgebasedatasources/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers

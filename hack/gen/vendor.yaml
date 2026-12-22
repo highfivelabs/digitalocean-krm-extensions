@@ -65,13 +65,23 @@ overrides:
     /v2/databases/{database_cluster_uuid}/do_settings: DatabaseHostnameConfig
     /v2/functions/namespaces/{namespace_id}: FunctionNamespace
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: FunctionTrigger
+    /v2/insights/alert-rules/{id}: InsightsAlertRule
+    /v2/insights/dashboards/{uuid}: InsightsDashboard
   fakeServerFields:
     /v2/functions/namespaces/{namespace_id}:
       api_host: https://functions.example.com
       key: example-namespace-key
+    /v2/insights/dashboards/{uuid}:
+      name: Example dashboard
+      description: System health example
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/insights/dashboards/{uuid}:
+      spec:
+        type: string
+        required: true
+        example: '{"kind":"Dashboard","apiVersion":"perses.dev/v1alpha1","spec":{"display":{"name":"Example dashboard"},"duration":"1h","variables":[],"layouts":[],"panels":{}}}'
     /v2/projects/default:
       # This kind edits the current default project's metadata.
       is_default: {type: boolean, readOnly: true}
@@ -227,6 +237,7 @@ overrides:
     /v2/droplets/{droplet_id}: name
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
+    /v2/insights/alert-rules/{id}: {spec.notification_channels: unordered}
     /v2/databases/{database_cluster_uuid}/do_settings: {service_cnames: unordered}
     /v2/vector-databases/{id}: {tags: unordered}
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
@@ -299,6 +310,7 @@ overrides:
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   idFrom:
+    /v2/insights/dashboards/{uuid}: uuid
     /v2/functions/namespaces/{namespace_id}: namespace
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: name
     /v2/gen-ai/knowledge_bases/{uuid}: uuid
