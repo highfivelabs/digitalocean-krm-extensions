@@ -52,7 +52,6 @@ spec:
               destination_uuid:
                 type: string
               resource_urns:
-                description: Select resource URNs explicitly. An empty list selects all logs in the region.
                 type: array
                 items:
                   type: string

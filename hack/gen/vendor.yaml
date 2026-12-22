@@ -85,11 +85,11 @@ overrides:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
     /v2/insights/log-export/policies/{uuid}:
+      # Explicit empty means all resource URNs in the region.
       resource_urns:
         type: array
         items: {type: string}
         required: true
-        description: Select resource URNs explicitly. An empty list selects all logs in the region.
         example: [do:droplet:123456]
     /v2/insights/dashboards/{uuid}:
       spec:
