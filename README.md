@@ -64,6 +64,13 @@ replaces the deprecated single-registry `/v2/registry`. `DatabaseConfig`
 is a database cluster's configuration (`/v2/databases/{id}/config`), one
 kind for every engine's `digitalocean_database_*_config` type.
 
+`DatabaseMetricsCredentials` manages one username and password shared by all
+managed databases in the account. Use one object per account. Set
+`spec.secretRefs` for both `credentials.basic_auth_username` and
+`credentials.basic_auth_password` to rotate the pair. Omit both references
+to read existing credentials. Set `spec.writeSecretRef.name` to export them
+using the same dotted keys in a separate Kubernetes Secret.
+
 ## Install
 
 ```sh
@@ -128,6 +135,7 @@ spec:
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistryConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/schema-registry/config` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistrySubjectConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaTopic` | `digitalocean_database_kafka_topic` | crud | `GET /v2/databases/{database_cluster_uuid}/topics/{topic_name}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseMetricsCredentials` | | settings | `GET /v2/databases/metrics/credentials` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseOnlineMigration` | `digitalocean_database_online_migration` | settings | `GET /v2/databases/{database_cluster_uuid}/online-migration` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseReplica` | `digitalocean_database_replica` | crud | `GET /v2/databases/{database_cluster_uuid}/replicas/{replica_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseHostnameConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/do_settings` |

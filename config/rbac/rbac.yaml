@@ -79,6 +79,7 @@ rules:
   - databasekafkatopics
   - databaselogsinkopensearches
   - databaselogsinkrsyslogs
+  - databasemetricscredentialses
   - databaseonlinemigrations
   - databasereplicas
   - databaseusers
@@ -201,6 +202,7 @@ rules:
   - databasekafkatopics/status
   - databaselogsinkopensearches/status
   - databaselogsinkrsyslogs/status
+  - databasemetricscredentialses/status
   - databaseonlinemigrations/status
   - databasereplicas/status
   - databaseusers/status
@@ -321,6 +323,7 @@ rules:
   - databasekafkatopics/finalizers
   - databaselogsinkopensearches/finalizers
   - databaselogsinkrsyslogs/finalizers
+  - databasemetricscredentialses/finalizers
   - databaseonlinemigrations/finalizers
   - databasereplicas/finalizers
   - databaseusers/finalizers

@@ -15,8 +15,9 @@ import (
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
-	"DatabaseHostnameConfig": {normalizeDatabaseServiceNames},
-	"InsightsDashboard":      {normalizeInsightsDashboard},
+	"DatabaseHostnameConfig":     {normalizeDatabaseServiceNames},
+	"InsightsDashboard":          {normalizeInsightsDashboard},
+	"DatabaseMetricsCredentials": {protectDatabaseMetricsCredentials},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a
