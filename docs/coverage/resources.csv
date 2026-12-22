@@ -73,7 +73,7 @@ microvms,/v2/microvms/{microvm_id},crud,digitalocean_microvm,,Microvm;MicrovmIng
 microvms,/v2/microvms/{microvm_id}/files,settings,,,
 microvms,/v2/microvms/{microvm_id}/urls/{url_id},crud,digitalocean_microvm_ingress,,MicrovmIngress
 monitoring,/v2/monitoring/alerts/{alert_uuid},crud,digitalocean_monitor_alert,,MonitorAlert
-monitoring,/v2/monitoring/sinks/destinations/{destination_uuid},crud,,,
+monitoring,/v2/monitoring/sinks/destinations/{destination_uuid},crud,,,MonitoringSinkDestination
 monitoring,/v2/monitoring/sinks/{sink_uuid},crud,,,
 nfs,/v2/nfs/access_points/{access_point_id},crud,digitalocean_nfs_access_point,,NfsAccessPoint
 nfs,/v2/nfs/{nfs_id},crud,digitalocean_nfs,,Nfs;NfsAttachment

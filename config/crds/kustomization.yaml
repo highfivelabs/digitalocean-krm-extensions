@@ -57,6 +57,7 @@ resources:
 - microvm.digitalocean.hfl.dev_microvmingresses.yaml
 - microvm.digitalocean.hfl.dev_microvms.yaml
 - monitor.digitalocean.hfl.dev_monitoralerts.yaml
+- monitoring.digitalocean.hfl.dev_monitoringsinkdestinations.yaml
 - nfs.digitalocean.hfl.dev_nfsaccesspoints.yaml
 - nfs.digitalocean.hfl.dev_nfsattachments.yaml
 - nfs.digitalocean.hfl.dev_nfses.yaml
