@@ -23,7 +23,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 )
 
-func TestDatabaseClusterResizeSettles(t *testing.T) {
+func TestDatabaseClusterResizeAndMaintenanceSettle(t *testing.T) {
 	kinds, err := descriptor.Parse(Types)
 	if err != nil {
 		t.Fatal(err)
@@ -37,12 +37,15 @@ func TestDatabaseClusterResizeSettles(t *testing.T) {
 	const oldSize, newSize = "db-s-1vcpu-1gb", "db-s-2vcpu-4gb"
 	const itemPath = "/v2/databases/database-id"
 	type database struct {
-		ID     string `json:"id"`
-		Size   string `json:"size"`
-		Nodes  int    `json:"num_nodes"`
-		Status string `json:"status"`
+		ID     string            `json:"id"`
+		Size   string            `json:"size"`
+		Nodes  int               `json:"num_nodes"`
+		Status string            `json:"status"`
+		Window map[string]string `json:"maintenance_window"`
 	}
-	current := database{ID: "database-id", Size: oldSize, Nodes: 1, Status: "online"}
+	current := database{ID: "database-id", Size: oldSize, Nodes: 1, Status: "creating",
+		Window: map[string]string{"day": "monday", "hour": "10:00"}}
+	maintenanceWrites := 0
 	var mu sync.Mutex
 	resizes, pendingReads := 0, 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
@@ -50,7 +53,19 @@ func TestDatabaseClusterResizeSettles(t *testing.T) {
 		defer mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
 		switch req.Method + " " + req.URL.Path {
-		case "POST /v2/databases", "GET " + itemPath:
+		case "POST /v2/databases":
+			var fields map[string]any
+			if err := json.NewDecoder(req.Body).Decode(&fields); err != nil ||
+				fields["maintenance_window"] != nil || fields["size"] != oldSize {
+				t.Errorf("create request = %v, %v", fields, err)
+				w.WriteHeader(http.StatusBadRequest)
+				return
+			}
+			_ = json.NewEncoder(w).Encode(map[string]database{"database": current})
+		case "GET " + itemPath:
+			if current.Status == "creating" {
+				current.Status = "online"
+			}
 			if current.Status == "resizing" {
 				pendingReads++
 				if pendingReads == 3 {
@@ -58,7 +73,22 @@ func TestDatabaseClusterResizeSettles(t *testing.T) {
 				}
 			}
 			_ = json.NewEncoder(w).Encode(map[string]database{"database": current})
+		case "PUT " + itemPath + "/maintenance":
+			var fields map[string]string
+			if err := json.NewDecoder(req.Body).Decode(&fields); err != nil ||
+				len(fields) != 2 || (fields["day"] != "tuesday" && fields["day"] != "wednesday") ||
+				fields["hour"] != "14:00" || current.Status != "online" {
+				t.Errorf("maintenance request = %v, %v, API state = %s", fields, err, current.Status)
+				w.WriteHeader(http.StatusBadRequest)
+				return
+			}
+			maintenanceWrites++
+			current.Window = fields
+			w.WriteHeader(http.StatusNoContent)
 		case "PUT " + itemPath + "/resize":
+			if current.Window["day"] != "wednesday" || maintenanceWrites != 2 {
+				t.Error("resize began before the updated maintenance window was applied")
+			}
 			var fields map[string]any
 			if err := json.NewDecoder(req.Body).Decode(&fields); err != nil ||
 				len(fields) != 2 || fields["size"] != newSize || fields["num_nodes"] != float64(1) {
@@ -86,7 +116,10 @@ func TestDatabaseClusterResizeSettles(t *testing.T) {
 	mapper := meta.NewDefaultRESTMapper(nil)
 	mapper.Add(kind.GVK(), meta.RESTScopeNamespace)
 	mapper.Add(kinds.ConnectionGVK(), meta.RESTScopeNamespace)
-	db := &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{"size": oldSize, "num_nodes": int64(1)}}}
+	db := &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
+		"size": oldSize, "num_nodes": int64(1),
+		"maintenance_window": map[string]any{"day": "tuesday", "hour": "14:00"},
+	}}}
 	db.SetGroupVersionKind(kind.GVK())
 	db.SetNamespace("default")
 	db.SetName("database")
@@ -114,7 +147,11 @@ func TestDatabaseClusterResizeSettles(t *testing.T) {
 			t.Fatalf("want Ready=%s, got %v (%v)", want, conditions, err)
 		}
 	}
+	checkReady("False")
 	checkReady("True")
+	if err := unstructured.SetNestedField(db.Object, "wednesday", "spec", "maintenance_window", "day"); err != nil {
+		t.Fatal(err)
+	}
 	if err := unstructured.SetNestedField(db.Object, newSize, "spec", "size"); err != nil {
 		t.Fatal(err)
 	}

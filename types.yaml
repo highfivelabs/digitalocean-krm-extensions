@@ -675,6 +675,27 @@ kinds:
   create:
     method: POST
     path: /v2/databases
+    request:
+      name: "{name}"
+      engine: "{engine}"
+      version: "{version}"
+      num_nodes: "{num_nodes}"
+      size: "{size}"
+      region: "{region}"
+      private_network_uuid: "{private_network_uuid}"
+      tags: "{tags}"
+      ui_connection: "{ui_connection}"
+      schema_registry_connection: "{schema_registry_connection}"
+      connection: "{connection}"
+      private_connection: "{private_connection}"
+      standby_connection: "{standby_connection}"
+      standby_private_connection: "{standby_private_connection}"
+      project_id: "{project_id}"
+      rules: "{rules}"
+      storage_size_mib: "{storage_size_mib}"
+      autoscale: "{autoscale}"
+      do_settings: "{do_settings}"
+      backup_restore: "{backup_restore}"
   read:
     method: GET
     path: /v2/databases/{database_cluster_uuid}
@@ -682,6 +703,16 @@ kinds:
     method: DELETE
     path: /v2/databases/{database_cluster_uuid}
   actions:
+  - fields:
+    - maintenance_window
+    calls:
+    - method: PUT
+      path: /v2/databases/{database_cluster_uuid}/maintenance
+      when:
+        status: online
+      request:
+        day: "{maintenance_window.day}"
+        hour: "{maintenance_window.hour}"
   - fields:
     - size
     - num_nodes

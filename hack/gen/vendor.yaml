@@ -97,8 +97,17 @@ overrides:
   # These fields change through dedicated endpoints. Droplet and volume
   # actions return operation IDs. A droplet resize powers an active droplet
   # off and on again, leaving its disk as it is.
+  omitOnCreate:
+    /v2/databases/{database_cluster_uuid}: [maintenance_window]
   actions:
     /v2/databases/{database_cluster_uuid}:
+    # The maintenance window's write completes before a resize starts.
+    - fields: [maintenance_window]
+      calls:
+      - method: PUT
+        path: /v2/databases/{database_cluster_uuid}/maintenance
+        when: {status: online}
+        request: {day: "{maintenance_window.day}", hour: "{maintenance_window.hour}"}
     - fields: [size, num_nodes, storage_size_mib]
       calls:
       - method: PUT
