@@ -1,7 +1,7 @@
 service,resources_total,resources_official,resources_ours_beyond,pct_covered
 account,1,0,1,100.0
 action-gateway,7,0,7,100.0
-add-ons,1,0,0,0.0
+add-ons,1,0,1,100.0
 apps,1,0,1,100.0
 byoip_prefixes,1,0,1,100.0
 cdn,1,0,1,100.0

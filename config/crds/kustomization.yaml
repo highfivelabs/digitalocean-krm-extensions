@@ -9,6 +9,7 @@ resources:
 - action.digitalocean.hfl.dev_actiongatewayoutputviews.yaml
 - action.digitalocean.hfl.dev_actiongatewayprovidercredentials.yaml
 - action.digitalocean.hfl.dev_actiongatewaytoolbelts.yaml
+- addon.digitalocean.hfl.dev_addonsaasresources.yaml
 - agent.digitalocean.hfl.dev_agentfunctions.yaml
 - agent.digitalocean.hfl.dev_agentknowledgebaseattachments.yaml
 - agent.digitalocean.hfl.dev_agentmodelrouters.yaml

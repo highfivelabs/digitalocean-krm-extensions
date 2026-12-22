@@ -7,7 +7,7 @@ action-gateway,/v2/action-gateway/mcp-servers/{server_ref}/tools,settings,,,Acti
 action-gateway,/v2/action-gateway/output-views/{view_id},crud,,,ActionGatewayOutputView
 action-gateway,/v2/action-gateway/provider-credentials/{id},crud,digitalocean_action_gateway_provider_credential,,ActionGatewayProviderCredential
 action-gateway,/v2/action-gateway/toolbelts/{name},crud,digitalocean_action_gateway_toolbelt,,ActionGatewayToolbelt
-add-ons,/v2/add-ons/saas/{resource_uuid},crud,,,
+add-ons,/v2/add-ons/saas/{resource_uuid},crud,,,AddonSaasResource
 apps,/v2/apps/{id},crud,digitalocean_app,,App
 byoip_prefixes,/v2/byoip_prefixes/{byoip_prefix_uuid},crud,digitalocean_byoip_prefix,,ByoipPrefix
 cdn,/v2/cdn/endpoints/{cdn_id},crud,digitalocean_cdn,,Cdn

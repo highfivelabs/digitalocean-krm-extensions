@@ -17,6 +17,7 @@ metadata:
 rules:
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -61,6 +62,7 @@ rules:
   - actiongatewayoutputviews
   - actiongatewayprovidercredentials
   - actiongatewaytoolbelts
+  - addonsaasresources
   - agentfunctions
   - agentknowledgebaseattachments
   - agentmodelrouters
@@ -158,6 +160,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -202,6 +205,7 @@ rules:
   - actiongatewayoutputviews/status
   - actiongatewayprovidercredentials/status
   - actiongatewaytoolbelts/status
+  - addonsaasresources/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
   - agentmodelrouters/status
@@ -297,6 +301,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -341,6 +346,7 @@ rules:
   - actiongatewayoutputviews/finalizers
   - actiongatewayprovidercredentials/finalizers
   - actiongatewaytoolbelts/finalizers
+  - addonsaasresources/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
   - agentmodelrouters/finalizers
