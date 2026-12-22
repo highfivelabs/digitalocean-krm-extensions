@@ -1,0 +1,43 @@
+{
+  "summary": "Manage Advanced Edition database parameters for MySQL and PostgreSQL clusters. The controller reads current values and patches the declared parameters that differ.",
+  "primer": {
+    "question": "How can a database operator migrate a map of engine parameters from Terraform into Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Migrate PostgreSQL Advanced Edition engine configuration",
+        "teams": ["Database operators"],
+        "resources": ["DatabaseAdvancedPostgresqlConfig", "DatabaseCluster"],
+        "decided": ["The settings object declares parameter names and string values. It applies changes to its referenced cluster."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Patch only parameter values that differ",
+      "rationale": "The DigitalOcean SDK documents arrays of parameter records on reads and maps on writes. The controller compares each declared value with the response before applying a partial change.",
+      "example": "An operator sets work_mem in DatabaseAdvancedPostgresqlConfig. The controller changes that parameter and leaves parameters absent from the manifest in place.",
+      "eli5": "The controller looks up the database's current settings and changes only the values listed in the manifest.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Configure a PostgreSQL Advanced Edition cluster",
+          "code": "apiVersion: database.digitalocean.hfl.dev/v1alpha1\nkind: DatabaseAdvancedPostgresqlConfig\nmetadata:\n  name: example-parameters\nspec:\n  fieldRefs:\n    databaseClusterUuid:\n      kind: DatabaseCluster\n      name: example-database\n  pg_parameters:\n    work_mem: '4096'"
+        }
+      ]
+    },
+    {
+      "title": "Grant the manager access to the new kinds",
+      "rationale": "The generated manager role names the two resources, their status and their finalizers so the controller can reconcile them.",
+      "example": "A database operator sees the result of reconciliation in DatabaseAdvancedMysqlConfig/status.",
+      "eli5": "The controller can read requests for these settings and report whether they were applied."
+    }
+  ],
+  "risks": [
+    "Engine parameters can affect performance or require a database restart. DigitalOcean validates inputs and determines when a change takes effect.",
+    "The manager uses the existing DigitalOcean Connection with database read and update permissions. The manifest fields are configuration values and contain no credential references by default.",
+    "Deleting a settings object leaves the database's values in place."
+  ],
+  "questions": []
+}

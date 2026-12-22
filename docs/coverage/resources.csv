@@ -15,7 +15,7 @@ certificates,/v2/certificates/{certificate_id},crud,digitalocean_certificate,,Ce
 databases,/v2/databases/metrics/credentials,settings,,,
 databases,/v2/databases/{database_cluster_uuid},crud,digitalocean_database_cluster,,DatabaseCluster
 databases,/v2/databases/{database_cluster_uuid}/autoscale,settings,,,
-databases,/v2/databases/{database_cluster_uuid}/config,settings,digitalocean_database_kafka_config;digitalocean_database_mongodb_config;digitalocean_database_mysql_config;digitalocean_database_opensearch_config;digitalocean_database_postgresql_config;digitalocean_database_redis_config;digitalocean_database_valkey_config,,DatabaseConfig
+databases,/v2/databases/{database_cluster_uuid}/config,settings,digitalocean_database_kafka_config;digitalocean_database_mongodb_config;digitalocean_database_mysql_config;digitalocean_database_opensearch_config;digitalocean_database_postgresql_config;digitalocean_database_redis_config;digitalocean_database_valkey_config,,DatabaseAdvancedMysqlConfig;DatabaseAdvancedPostgresqlConfig;DatabaseConfig
 databases,/v2/databases/{database_cluster_uuid}/dbs/{database_name},crud,digitalocean_database_db,,DatabaseDb
 databases,/v2/databases/{database_cluster_uuid}/do_settings,settings,,,
 databases,/v2/databases/{database_cluster_uuid}/eviction_policy,settings,,,

@@ -19,6 +19,8 @@ resources:
 - core.digitalocean.hfl.dev_connections.yaml
 - custom.digitalocean.hfl.dev_customimages.yaml
 - custom.digitalocean.hfl.dev_custommodels.yaml
+- database.digitalocean.hfl.dev_databaseadvancedmysqlconfigs.yaml
+- database.digitalocean.hfl.dev_databaseadvancedpostgresqlconfigs.yaml
 - database.digitalocean.hfl.dev_databaseclusters.yaml
 - database.digitalocean.hfl.dev_databaseconfigs.yaml
 - database.digitalocean.hfl.dev_databaseconnectionpools.yaml

@@ -119,6 +119,8 @@ spec:
 | `certificate.digitalocean.hfl.dev/v1alpha1` `Certificate` | `digitalocean_certificate` | crud | `GET /v2/certificates/{certificate_id}` |
 | `container.digitalocean.hfl.dev/v1alpha1` `ContainerRegistry` | `digitalocean_container_registries`, `digitalocean_container_registry` | crud | `GET /v2/registries/{registry_name}` |
 | `custom.digitalocean.hfl.dev/v1alpha1` `CustomImage` | `digitalocean_custom_image` | crud | `GET /v2/images/{image_id}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseAdvancedMysqlConfig` | `digitalocean_database_advanced_mysql_config` | settings | `GET /v2/databases/{database_cluster_uuid}/config` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseAdvancedPostgresqlConfig` | `digitalocean_database_advanced_postgresql_config` | settings | `GET /v2/databases/{database_cluster_uuid}/config` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseCluster` | `digitalocean_database_cluster` | crud | `GET /v2/databases/{database_cluster_uuid}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseConfig` | `digitalocean_database_kafka_config`, `digitalocean_database_mongodb_config`, `digitalocean_database_mysql_config`, `digitalocean_database_opensearch_config`, `digitalocean_database_postgresql_config`, `digitalocean_database_redis_config`, `digitalocean_database_valkey_config` | settings | `GET /v2/databases/{database_cluster_uuid}/config` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseConnectionPool` | `digitalocean_database_connection_pool` | crud | `GET /v2/databases/{database_cluster_uuid}/pools/{pool_name}` |
@@ -161,14 +163,12 @@ spec:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-9 of the 87 Terraform gap types have no kind: 9 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+7 of the 87 Terraform gap types have no kind: 7 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
 | `digitalocean_agent_platform_indexing_job_cancel` | not built | Not a resource: PUT /v2/gen-ai/indexing_jobs/{uuid}/cancel is a one-time operation on a job. It leaves nothing to read back, repair or delete. |
 | `digitalocean_container_registry_docker_credentials` | not built | Not a resource: each GET of docker-credentials answers a new credential. Nothing is created that could be read back, updated or deleted. |
-| `digitalocean_database_advanced_mysql_config` | not built | The API's spec has no mysql_parameters field and no configuration schema for the advanced_mysql engine (PATCH /v2/databases/{uuid}/config). |
-| `digitalocean_database_advanced_postgresql_config` | not built | The API's spec has no pg_parameters field and no configuration schema for the advanced_pg engine (PATCH /v2/databases/{uuid}/config). |
 | `digitalocean_spaces_bucket` | not built | Spaces buckets are managed through Spaces' S3-compatible API (per-region hosts, AWS SigV4 signing with a Spaces access key), which DigitalOcean's OpenAPI spec does not describe. |
 | `digitalocean_spaces_bucket_cors_configuration` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |
 | `digitalocean_spaces_bucket_logging` | not built | Spaces' S3-compatible API, as digitalocean_spaces_bucket. |

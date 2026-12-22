@@ -2311,6 +2311,52 @@ kinds:
   - mcp_servers
   - parent_agents
   readiness: fake
+- kind: DatabaseAdvancedMysqlConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaseadvancedmysqlconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/config
+  update:
+    method: PATCH
+    path: /v2/databases/{database_cluster_uuid}/config
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  envelope: config
+  bodyEnvelope: config
+  terraform:
+  - digitalocean_database_advanced_mysql_config
+  sample:
+    databaseClusterUuid: example-advanced-mysql-cluster
+    mysql_parameters:
+      max_connections: '150'
+  readiness: fake
+- kind: DatabaseAdvancedPostgresqlConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaseadvancedpostgresqlconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/config
+  update:
+    method: PATCH
+    path: /v2/databases/{database_cluster_uuid}/config
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  envelope: config
+  bodyEnvelope: config
+  terraform:
+  - digitalocean_database_advanced_postgresql_config
+  sample:
+    databaseClusterUuid: example-advanced-postgresql-cluster
+    pg_parameters:
+      work_mem: '4096'
+  readiness: fake
 - kind: DatabaseLogsinkOpensearch
   group: database.digitalocean.hfl.dev
   version: v1alpha1

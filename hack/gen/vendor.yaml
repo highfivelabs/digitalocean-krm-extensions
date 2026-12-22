@@ -45,12 +45,6 @@ hardBlocks:
   digitalocean_container_registry_docker_credentials: >-
     Not a resource: each GET of docker-credentials answers a new credential.
     Nothing is created that could be read back, updated or deleted.
-  digitalocean_database_advanced_mysql_config: >-
-    The API's spec has no mysql_parameters field and no configuration schema
-    for the advanced_mysql engine (PATCH /v2/databases/{uuid}/config).
-  digitalocean_database_advanced_postgresql_config: >-
-    The API's spec has no pg_parameters field and no configuration schema for
-    the advanced_pg engine (PATCH /v2/databases/{uuid}/config).
 overrides:
   # Not the /v2 control-plane API: the agent and inference APIs the spec
   # also describes (/v1/..., /tools, /approvals, /code, /api), which answer
