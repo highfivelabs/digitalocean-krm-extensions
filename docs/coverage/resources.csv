@@ -64,7 +64,7 @@ insights,/v2/insights/alert-rules/{id},crud,,,InsightsAlertRule
 insights,/v2/insights/dashboards/{uuid},crud,,,InsightsDashboard
 insights,/v2/insights/log-export/destinations/{uuid},crud,,,InsightsLogExportDestination
 insights,/v2/insights/log-export/policies/{uuid},crud,,,
-insights,/v2/insights/notification-channels/{id},crud,,,
+insights,/v2/insights/notification-channels/{id},crud,,,InsightsNotificationChannel
 kubernetes,/v2/kubernetes/clusters/{cluster_id},crud,digitalocean_kubernetes_cluster,,KubernetesCluster
 kubernetes,/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id},crud,digitalocean_kubernetes_node_pool,,KubernetesNodePool
 load_balancers,/v2/load_balancers/{lb_id},crud,digitalocean_loadbalancer,,Loadbalancer

@@ -99,6 +99,7 @@ rules:
   - insightsalertrules
   - insightsdashboards
   - insightslogexportdestinations
+  - insightsnotificationchannels
   - knowledgebasedatasources
   - knowledgebases
   - kubernetesclusters
@@ -227,6 +228,7 @@ rules:
   - insightsalertrules/status
   - insightsdashboards/status
   - insightslogexportdestinations/status
+  - insightsnotificationchannels/status
   - knowledgebasedatasources/status
   - knowledgebases/status
   - kubernetesclusters/status
@@ -353,6 +355,7 @@ rules:
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
   - insightslogexportdestinations/finalizers
+  - insightsnotificationchannels/finalizers
   - knowledgebasedatasources/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers
