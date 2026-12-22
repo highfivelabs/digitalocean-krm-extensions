@@ -46,7 +46,7 @@ func templateBuildSource(fields map[string]json.RawMessage, desired string) erro
 			ref := spec.Image.Registry + "/" + spec.Image.Repository
 			if spec.Image.Digest != "" && strings.Contains(desired, "@") {
 				ref += "@" + spec.Image.Digest
-			} else if spec.Image.Tag != "" && !(spec.Image.Tag == "latest" && desired == ref) {
+			} else if spec.Image.Tag != "" && (spec.Image.Tag != "latest" || desired != ref) {
 				ref += ":" + spec.Image.Tag
 			}
 			template["source_oci_ref"], _ = json.Marshal(ref)
