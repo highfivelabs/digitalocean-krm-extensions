@@ -62,6 +62,7 @@ overrides:
     /v2/databases/{database_cluster_uuid}/schema-registry/config: DatabaseKafkaSchemaRegistryConfig
     /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}: DatabaseKafkaSchemaRegistrySubjectConfig
     /v2/projects/default: ProjectDefault
+    /v2/databases/{database_cluster_uuid}/do_settings: DatabaseHostnameConfig
   extraFields:
     /v2/projects/default:
       # This kind edits the current default project's metadata.
@@ -217,6 +218,7 @@ overrides:
     /v2/droplets/{droplet_id}: name
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
+    /v2/databases/{database_cluster_uuid}/do_settings: {service_cnames: unordered}
     /v2/vector-databases/{id}: {tags: unordered}
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
     /v2/volumes/{volume_id}: {region: slugObject}

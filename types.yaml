@@ -3184,3 +3184,25 @@ kinds:
     owner_uuid: 99525febec065ca37b2ffe4f852fd2b2581895e7
     updated_at: '2018-09-27T20:10:35Z'
   readiness: fake
+- kind: DatabaseHostnameConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasehostnameconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/do_settings
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/do_settings
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  compare:
+    service_cnames: unordered
+  envelope: do_settings
+  bodyEnvelope: do_settings
+  terraform: []
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+  readiness: fake

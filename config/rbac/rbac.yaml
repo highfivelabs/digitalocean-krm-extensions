@@ -73,6 +73,7 @@ rules:
   - databasedbs
   - databaseevictionpolicies
   - databasefirewalls
+  - databasehostnameconfigs
   - databasekafkaschemaregistries
   - databasekafkaschemaregistryconfigs
   - databasekafkaschemaregistrysubjectconfigs
@@ -193,6 +194,7 @@ rules:
   - databasedbs/status
   - databaseevictionpolicies/status
   - databasefirewalls/status
+  - databasehostnameconfigs/status
   - databasekafkaschemaregistries/status
   - databasekafkaschemaregistryconfigs/status
   - databasekafkaschemaregistrysubjectconfigs/status
@@ -311,6 +313,7 @@ rules:
   - databasedbs/finalizers
   - databaseevictionpolicies/finalizers
   - databasefirewalls/finalizers
+  - databasehostnameconfigs/finalizers
   - databasekafkaschemaregistries/finalizers
   - databasekafkaschemaregistryconfigs/finalizers
   - databasekafkaschemaregistrysubjectconfigs/finalizers
