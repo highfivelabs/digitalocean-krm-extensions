@@ -10,9 +10,9 @@ endpoints, container registries, certificates, SSH keys, tags, projects,
 uptime checks and alerts, and monitoring alerts. DigitalOcean publishes no
 Kubernetes operator for these.
 
-By the numbers: `digitalocean/digitalocean` 2.109.0 (19,057,130 downloads)
-has 87 resources. This repository adds **49 kinds** standing in for **56 of
-87 (64%)** of them. The other 31 are in "Not covered" below.
+See the [generated kind report](zz_generated.report.md) for the current
+Terraform coverage and blocked types, and the [API coverage report](docs/coverage/README.md)
+for inventory and prioritization.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
@@ -193,6 +193,19 @@ where there is one), `validate_manifest` (the CRD schema, as the API server
 checks it) and `plan_on_fake` (the controller run against the fake API, with
 every REST call it makes). Nothing it does reaches the real API.
 krm-rest-runtime's README ("For agents") has the details.
+
+## Coverage priorities
+
+The API coverage report is in [docs/coverage](docs/coverage/README.md).
+Edit [priority.csv](docs/coverage/priority.csv) to rank services. Tier 1
+covers platform foundations, tier 2 covers application and security services,
+and unlisted services default to tier 3. Within each tier, the priority file's
+row order breaks ties. The Registry sources record where Terraform modules
+exist. They do not measure use of individual API operations.
+
+Run `python3 hack/coverage-gaps.py` for the uncovered API resources in priority
+order. The list uses the pinned OpenAPI inventory. Field parity on existing
+kinds and APIs outside the spec, such as Spaces buckets, are tracked separately.
 
 ## Regenerate
 

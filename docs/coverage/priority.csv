@@ -1,0 +1,19 @@
+service,tier,category,rationale,source
+kubernetes,1,platform-foundation,Provision and maintain clusters and worker pools.,https://registry.terraform.io/modules/terraform-do-modules/kubernetes/digitalocean
+databases,1,platform-foundation,Run and maintain application databases and their dependent settings.,https://registry.terraform.io/modules/terraform-do-modules/database/digitalocean
+vpcs,1,platform-foundation,Place workloads and managed services on private networks.,https://registry.terraform.io/namespaces/terraform-do-modules
+projects,1,platform-foundation,Group infrastructure and control its project placement.,https://registry.terraform.io/namespaces/terraform-do-modules
+firewalls,1,platform-foundation,Control traffic to compute workloads.,https://registry.terraform.io/namespaces/terraform-do-modules
+domains,1,platform-foundation,Publish DNS records for workloads.,https://registry.terraform.io/namespaces/terraform-do-modules
+droplets,1,platform-foundation,Run virtual machines and manage capacity.,https://registry.terraform.io/namespaces/terraform-do-modules
+volumes,1,platform-foundation,Give compute workloads persistent block storage.,https://registry.terraform.io/namespaces/terraform-do-modules
+load_balancers,1,platform-foundation,Route incoming traffic to compute and clusters.,https://registry.terraform.io/namespaces/terraform-do-modules
+reserved_ips,1,platform-foundation,Keep public IP addresses stable across compute replacements.,https://registry.terraform.io/namespaces/terraform-do-modules
+spaces,2,application,Store application data in object storage.,https://registry.terraform.io/modules/terraform-do-modules/spaces/digitalocean
+cdn,2,application,Serve cached application content.,https://registry.terraform.io/namespaces/terraform-do-modules
+registries,2,application,Store images for Kubernetes and app deployments.,https://registry.terraform.io/namespaces/terraform-do-modules
+apps,2,application,Deploy applications on the managed platform.,https://registry.terraform.io/modules/terraform-do-modules/app/digitalocean
+security,2,security-adjacent,Manage application secrets once handling and lifecycle are verified.,https://github.com/digitalocean/openapi
+monitoring,2,application,Route infrastructure alerts and metrics.,https://github.com/digitalocean/openapi
+insights,2,application,Configure diagnostics for running services.,https://github.com/digitalocean/openapi
+functions,2,application,Manage serverless function namespaces and triggers.,https://github.com/digitalocean/openapi
