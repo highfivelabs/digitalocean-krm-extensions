@@ -74,6 +74,8 @@ overrides:
     /v2/insights/notification-channels/{id}: InsightsNotificationChannel
     /v2/gen-ai/workspaces/{workspace_uuid}: AgentWorkspace
     /v2/gen-ai/models/routers/{uuid}: AgentModelRouter
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: ActionGatewayMcpServerToolPolicy
+    /v2/action-gateway/output-views/{view_id}: ActionGatewayOutputView
   fakeServerFields:
     /v2/gen-ai/workspaces/{workspace_uuid}:
       created_by: null
@@ -169,10 +171,20 @@ overrides:
   specVariants:
   - /v2/insights/notification-channels/{id}
   fakeSample:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: [example-server-ref_read]}
+    /v2/action-gateway/output-views/{view_id}: {tool: example_read, fields: [name]}
     /v2/gen-ai/models/routers/{uuid}: {fallback_models: [example-model]}
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
   specValidations:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools:
+    - rule: has(self.enabledToolSlugs)
+      message: Supply the entire enabled tool list. An explicit empty list disables all tools.
+    - rule: self.serverRef == oldSelf.serverRef
+      message: The server reference is immutable.
+    /v2/action-gateway/output-views/{view_id}:
+    - rule: has(self.tool) != has(self.tool_id)
+      message: Supply either the tool name or the tool ID.
     /v2/gen-ai/models/routers/{uuid}:
     - rule: has(self.fallback_models) && size(self.fallback_models) > 0
       message: Supply at least one fallback model. The list order sets failover priority.
@@ -359,6 +371,7 @@ overrides:
     /v2/droplets/{droplet_id}: name
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: unordered}
     /v2/insights/alert-rules/{id}: {spec.notification_channels: unordered}
     /v2/databases/{database_cluster_uuid}/do_settings: {service_cnames: unordered}
     /v2/vector-databases/{id}: {tags: unordered}
@@ -405,6 +418,8 @@ overrides:
   # Reads that answer the object beside other fields, not alone in an
   # envelope named for it.
   envelope:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: {response: "", request: ""}
+    /v2/action-gateway/output-views/{view_id}: {response: view, request: ""}
     /v2/databases/{database_cluster_uuid}/autoscale:
       response: autoscale
       request: ""
@@ -436,6 +451,7 @@ overrides:
     /v2/gen-ai/workspaces/{workspace_uuid}: workspace_uuid
     /v2/gen-ai/models/routers/{uuid}: uuid
   idFrom:
+    /v2/action-gateway/output-views/{view_id}: view_id
     /v2/gen-ai/workspaces/{workspace_uuid}: uuid
     /v2/security/secrets/{secret}: name
     /v2/insights/dashboards/{uuid}: uuid
@@ -461,12 +477,14 @@ overrides:
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
   readable:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
     /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
   writeOnly:
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/action-gateway/output-views/{view_id}: [audit, team_id]
     /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
@@ -474,6 +492,7 @@ overrides:
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/action-gateway/output-views/{view_id}: [audit, team_id]
     /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials.username, config.credentials.password]

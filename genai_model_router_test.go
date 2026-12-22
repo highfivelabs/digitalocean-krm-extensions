@@ -33,7 +33,7 @@ func TestAgentModelRouterComparesFallbackOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	transport := routerReadTransport{next: http.DefaultTransport, max: 4096}
+	transport := jsonProjectionTransport{next: http.DefaultTransport, max: 4096, project: projectModelRouterConfig}
 	res, err := transport.RoundTrip(req)
 	if err != nil {
 		t.Fatal(err)

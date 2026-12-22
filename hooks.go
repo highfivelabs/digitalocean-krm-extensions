@@ -20,14 +20,15 @@ var kubernetesMinorVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+$`)
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
-	"AgentModelRouter":             {normalizeGenAIModelRouterRead},
-	"InsightsNotificationChannel":  {prepareInsightsNotificationChannel, redactManagedAPIErrors},
-	"InsightsLogExportDestination": {prepareLogExportDestination, redactManagedAPIErrors},
-	"MonitoringSinkDestination":    {redactManagedAPIErrors},
-	"SecuritySecret":               {prepareSecuritySecret},
-	"DatabaseHostnameConfig":       {normalizeDatabaseServiceNames},
-	"InsightsDashboard":            {normalizeInsightsDashboard},
-	"DatabaseMetricsCredentials":   {protectDatabaseMetricsCredentials},
+	"ActionGatewayMcpServerToolPolicy": {projectEnabledServerTools},
+	"AgentModelRouter":                 {normalizeGenAIModelRouterRead},
+	"InsightsNotificationChannel":      {prepareInsightsNotificationChannel, redactManagedAPIErrors},
+	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},
+	"MonitoringSinkDestination":        {redactManagedAPIErrors},
+	"SecuritySecret":                   {prepareSecuritySecret},
+	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
+	"InsightsDashboard":                {normalizeInsightsDashboard},
+	"DatabaseMetricsCredentials":       {protectDatabaseMetricsCredentials},
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
