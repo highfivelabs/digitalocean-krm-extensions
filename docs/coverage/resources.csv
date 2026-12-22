@@ -48,7 +48,7 @@ gen-ai,/v2/gen-ai/knowledge_bases/{uuid},crud,digitalocean_agent_platform_knowle
 gen-ai,/v2/gen-ai/model_evaluation_runs/{eval_run_uuid},crud,,,
 gen-ai,/v2/gen-ai/models/routers/{uuid},crud,,,AgentModelRouter
 gen-ai,/v2/gen-ai/openai/keys/{api_key_uuid},crud,digitalocean_agent_platform_openai_api_key,,OpenAIAPIKey
-gen-ai,/v2/gen-ai/scenario_sets/{scenario_set_uuid},crud,,,
+gen-ai,/v2/gen-ai/scenario_sets/{scenario_set_uuid},crud,,,AgentScenarioSet
 gen-ai,/v2/gen-ai/simulation_runs/{run_uuid},crud,,,
 gen-ai,/v2/gen-ai/workspaces/{workspace_uuid},crud,,,AgentWorkspace
 gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,

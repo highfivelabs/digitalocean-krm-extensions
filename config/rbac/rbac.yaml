@@ -68,6 +68,7 @@ rules:
   - agentmodelrouters
   - agentroutes
   - agents
+  - agentscenariosets
   - agentworkspaces
   - apps
   - byoipprefixes
@@ -211,6 +212,7 @@ rules:
   - agentmodelrouters/status
   - agentroutes/status
   - agents/status
+  - agentscenariosets/status
   - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
@@ -352,6 +354,7 @@ rules:
   - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
+  - agentscenariosets/finalizers
   - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
