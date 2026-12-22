@@ -70,6 +70,7 @@ rules:
   - databaseconnectionpools
   - databasedbs
   - databasefirewalls
+  - databasehostnameconfigs
   - databasekafkaschemaregistries
   - databasekafkaschemaregistryconfigs
   - databasekafkaschemaregistrysubjectconfigs
@@ -185,6 +186,7 @@ rules:
   - databaseconnectionpools/status
   - databasedbs/status
   - databasefirewalls/status
+  - databasehostnameconfigs/status
   - databasekafkaschemaregistries/status
   - databasekafkaschemaregistryconfigs/status
   - databasekafkaschemaregistrysubjectconfigs/status
@@ -298,6 +300,7 @@ rules:
   - databaseconnectionpools/finalizers
   - databasedbs/finalizers
   - databasefirewalls/finalizers
+  - databasehostnameconfigs/finalizers
   - databasekafkaschemaregistries/finalizers
   - databasekafkaschemaregistryconfigs/finalizers
   - databasekafkaschemaregistrysubjectconfigs/finalizers

@@ -1,0 +1,43 @@
+{
+  "summary": "Manage custom hostnames on a DigitalOcean database cluster through its dedicated settings endpoint.",
+  "primer": {
+    "question": "How can a database operator declare the DNS names that clients use to verify a managed database's certificate?",
+    "use_cases": [
+      {
+        "name": "Use a stable custom DNS name for database clients",
+        "teams": ["Database operators"],
+        "resources": ["DatabaseHostnameConfig", "DatabaseCluster"],
+        "decided": ["The settings object identifies the database cluster and owns the declared set of custom names."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Reconcile the hostname set through the database settings API",
+      "rationale": "The API has a dedicated GET and PUT for these settings and rolls the cluster nodes when the set changes. The controller normalizes DNS case, ignores order, and treats an omitted remote list as empty.",
+      "example": "An operator specifies db.example.com for a managed database cluster. DigitalOcean updates its certificates during a rolling replacement.",
+      "eli5": "The database certificate can include the custom name clients use. The controller changes the names only when the set differs.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Declare a custom hostname",
+          "code": "apiVersion: database.digitalocean.hfl.dev/v1alpha1\nkind: DatabaseHostnameConfig\nmetadata:\n  name: app-database\nspec:\n  databaseClusterUuid: example-database-id\n  service_cnames:\n  - db.example.com"
+        }
+      ]
+    },
+    {
+      "title": "Grant manager access to the hostname settings kind",
+      "rationale": "Generated RBAC grants the manager access to the resource and its status and finalizers.",
+      "example": "The manager reports the observed names in DatabaseHostnameConfig/status.",
+      "eli5": "The controller can read the hostname request and report its result."
+    }
+  ],
+  "risks": [
+    "A hostname change causes DigitalOcean to roll the database nodes. Manifests should name the hostnames the operator controls and clients actually use.",
+    "The controller continues to use the existing Connection for authentication. The manifest has no credential fields.",
+    "Use one writer for the hostname set. An explicit empty list clears the custom names, while deleting the settings object leaves them in place."
+  ],
+  "questions": []
+}

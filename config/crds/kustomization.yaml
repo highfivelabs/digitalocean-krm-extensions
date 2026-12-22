@@ -24,6 +24,7 @@ resources:
 - database.digitalocean.hfl.dev_databaseconnectionpools.yaml
 - database.digitalocean.hfl.dev_databasedbs.yaml
 - database.digitalocean.hfl.dev_databasefirewalls.yaml
+- database.digitalocean.hfl.dev_databasehostnameconfigs.yaml
 - database.digitalocean.hfl.dev_databasekafkaschemaregistries.yaml
 - database.digitalocean.hfl.dev_databasekafkaschemaregistryconfigs.yaml
 - database.digitalocean.hfl.dev_databasekafkaschemaregistrysubjectconfigs.yaml

@@ -6,7 +6,7 @@ apps,1,0,1,100.0
 byoip_prefixes,1,0,1,100.0
 cdn,1,0,1,100.0
 certificates,1,0,1,100.0
-databases,18,0,13,72.2
+databases,18,0,14,77.8
 dedicated-inferences,1,0,1,100.0
 domains,2,0,2,100.0
 droplets,2,0,2,100.0

@@ -130,6 +130,7 @@ spec:
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaTopic` | `digitalocean_database_kafka_topic` | crud | `GET /v2/databases/{database_cluster_uuid}/topics/{topic_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseOnlineMigration` | `digitalocean_database_online_migration` | settings | `GET /v2/databases/{database_cluster_uuid}/online-migration` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseReplica` | `digitalocean_database_replica` | crud | `GET /v2/databases/{database_cluster_uuid}/replicas/{replica_name}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseHostnameConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/do_settings` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseUser` | `digitalocean_database_user` | crud | `GET /v2/databases/{database_cluster_uuid}/users/{username}` |
 | `dedicated.digitalocean.hfl.dev/v1alpha1` `DedicatedInference` | `digitalocean_dedicated_inference` | crud | `GET /v2/dedicated-inferences/{dedicated_inference_id}` |
 | `domain.digitalocean.hfl.dev/v1alpha1` `Domain` | `digitalocean_domain` | crud | `GET /v2/domains/{domain_name}` |
