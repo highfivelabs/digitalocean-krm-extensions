@@ -60,6 +60,15 @@ spec:
                 type: array
                 items:
                   type: string
+              config:
+                type: object
+                properties:
+                  default_quantization:
+                    type: string
+                  enable_auto_schema:
+                    type: boolean
+                  weaviate_version:
+                    type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
