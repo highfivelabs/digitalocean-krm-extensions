@@ -3391,3 +3391,66 @@ kinds:
     regions: []
     updated_at: '2023-01-01T00:00:00Z'
   readiness: fake
+- kind: ActionGatewayMcpServerToolPolicy
+  group: action.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: actiongatewaymcpservertoolpolicies
+  shape: settings
+  read:
+    method: GET
+    path: /v2/action-gateway/mcp-servers/{server_ref}/tools
+  update:
+    method: PUT
+    path: /v2/action-gateway/mcp-servers/{server_ref}/tools
+  params:
+  - name: server_ref
+    field: serverRef
+  writeOnly:
+  - user_id
+  compare:
+    enabledToolSlugs: unordered
+  terraform: []
+  sample:
+    serverRef: example-server-ref
+    enabledToolSlugs:
+    - example-server-ref_read
+  serverFields:
+    tools: []
+  readiness: fake
+- kind: ActionGatewayOutputView
+  group: action.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: actiongatewayoutputviews
+  shape: crud
+  create:
+    method: POST
+    path: /v2/action-gateway/output-views
+  read:
+    method: GET
+    path: /v2/action-gateway/output-views/{view_id}
+  delete:
+    method: DELETE
+    path: /v2/action-gateway/output-views/{view_id}
+  id:
+    param: view_id
+    from: view_id
+  envelope: view
+  terraform: []
+  sample:
+    name: titles-and-urls
+    fields:
+    - name
+    tool: example_read
+  serverFields:
+    audit: {}
+    kind: OUTPUT_VIEW_KIND_PROJECTION
+    output_schema: {}
+    team_id: '123456'
+    version: v1
+  secretOutputs:
+  - audit
+  - team_id
+  redact:
+  - audit
+  - team_id
+  readiness: fake

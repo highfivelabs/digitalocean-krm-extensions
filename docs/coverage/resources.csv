@@ -3,8 +3,8 @@ account,/v2/account/keys/{ssh_key_identifier},crud,digitalocean_ssh_key,,SshKey
 action-gateway,/v2/action-gateway/connections/{id},crud,digitalocean_action_gateway_connection,,ActionGatewayConnection
 action-gateway,/v2/action-gateway/endpoints/{endpoint_id},crud,digitalocean_action_gateway_endpoint,,ActionGatewayEndpoint
 action-gateway,/v2/action-gateway/mcp-servers/{server_ref},crud,digitalocean_action_gateway_mcp_server,,ActionGatewayMcpServer
-action-gateway,/v2/action-gateway/mcp-servers/{server_ref}/tools,settings,,,
-action-gateway,/v2/action-gateway/output-views/{view_id},crud,,,
+action-gateway,/v2/action-gateway/mcp-servers/{server_ref}/tools,settings,,,ActionGatewayMcpServerToolPolicy
+action-gateway,/v2/action-gateway/output-views/{view_id},crud,,,ActionGatewayOutputView
 action-gateway,/v2/action-gateway/provider-credentials/{id},crud,digitalocean_action_gateway_provider_credential,,ActionGatewayProviderCredential
 action-gateway,/v2/action-gateway/toolbelts/{name},crud,digitalocean_action_gateway_toolbelt,,ActionGatewayToolbelt
 add-ons,/v2/add-ons/saas/{resource_uuid},crud,,,

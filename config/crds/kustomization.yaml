@@ -5,6 +5,8 @@ resources:
 - action.digitalocean.hfl.dev_actiongatewayconnections.yaml
 - action.digitalocean.hfl.dev_actiongatewayendpoints.yaml
 - action.digitalocean.hfl.dev_actiongatewaymcpservers.yaml
+- action.digitalocean.hfl.dev_actiongatewaymcpservertoolpolicies.yaml
+- action.digitalocean.hfl.dev_actiongatewayoutputviews.yaml
 - action.digitalocean.hfl.dev_actiongatewayprovidercredentials.yaml
 - action.digitalocean.hfl.dev_actiongatewaytoolbelts.yaml
 - agent.digitalocean.hfl.dev_agentfunctions.yaml
