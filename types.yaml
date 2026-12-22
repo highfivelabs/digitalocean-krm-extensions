@@ -3664,3 +3664,47 @@ kinds:
     updated_at: '2023-01-01T00:00:00Z'
     workflow_uuid: 123e4567-e89b-12d3-a456-426614174000
   readiness: fake
+- kind: HarnessCheckpoint
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnesscheckpoints
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints
+  read:
+    method: GET
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}
+  params:
+  - name: session_id
+    field: sessionID
+  id:
+    param: checkpoint_id
+    from: checkpoint_id
+  settle:
+    field: status
+    ready:
+    - READY
+    failed:
+    - FAILED
+  envelope: checkpoint
+  terraform: []
+  sample:
+    sessionID: example-session-id
+    label: example-label
+  serverFields:
+    created_at: '2026-08-01T12:00:00Z'
+    error_message: null
+    event_id: 01JABCDEFGHJKLMNPQRSTVWXYZ
+    kind: explicit
+    session_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    size_bytes: 1048576
+    status: READY
+  secretOutputs:
+  - error_message
+  redact:
+  - error_message
+  readiness: fake
