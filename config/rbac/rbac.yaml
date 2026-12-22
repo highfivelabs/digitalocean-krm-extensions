@@ -108,6 +108,7 @@ rules:
   - nfssnapshots
   - openaiapikeys
   - partnerattachments
+  - projectdefaults
   - projectresources
   - projects
   - records
@@ -227,6 +228,7 @@ rules:
   - nfssnapshots/status
   - openaiapikeys/status
   - partnerattachments/status
+  - projectdefaults/status
   - projectresources/status
   - projects/status
   - records/status
@@ -344,6 +346,7 @@ rules:
   - nfssnapshots/finalizers
   - openaiapikeys/finalizers
   - partnerattachments/finalizers
+  - projectdefaults/finalizers
   - projectresources/finalizers
   - projects/finalizers
   - records/finalizers

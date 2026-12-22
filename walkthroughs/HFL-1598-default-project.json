@@ -1,0 +1,43 @@
+{
+  "summary": "Let Kubernetes manage the name, description, purpose, and environment of the current DigitalOcean default project.",
+  "primer": {
+    "question": "How does a platform operator manage the default project's metadata when its ID is assigned externally?",
+    "use_cases": [
+      {
+        "name": "Set the default project's operational environment",
+        "teams": ["Platform operators"],
+        "resources": ["ProjectDefault"],
+        "decided": ["The object follows DigitalOcean's default project for its Connection. The API decides which project is the default."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Patch the current default project by its dedicated endpoint",
+      "rationale": "The DigitalOcean default project GET and PATCH endpoints locate the project on each reconcile. The kind exposes metadata fields and leaves selection and deletion of the default project outside its lifecycle.",
+      "example": "An operator sets the environment to Production. The controller updates only the declared default project metadata.",
+      "eli5": "DigitalOcean chooses which project is the default. Kubernetes can edit that project's label and description.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Set metadata on the default project",
+          "code": "apiVersion: project.digitalocean.hfl.dev/v1alpha1\nkind: ProjectDefault\nmetadata:\n  name: default-project\nspec:\n  name: Default\n  environment: Production"
+        }
+      ]
+    },
+    {
+      "title": "Grant reconciliation access for ProjectDefault",
+      "rationale": "The manager needs access to the generated resource, its status, and finalizers.",
+      "example": "The manager writes readiness on ProjectDefault/status once the metadata matches.",
+      "eli5": "The controller can read the request and report whether the edit worked."
+    }
+  ],
+  "risks": [
+    "The project metadata is shared across the DigitalOcean account. Use one settings object per account to avoid conflicting writes.",
+    "The manager uses the existing Connection and requires project read and update privileges on its DigitalOcean token.",
+    "Deleting the Kubernetes object leaves the default project and its metadata in DigitalOcean."
+  ],
+  "questions": []
+}

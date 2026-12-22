@@ -61,6 +61,11 @@ overrides:
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: VpcSubnet
     /v2/databases/{database_cluster_uuid}/schema-registry/config: DatabaseKafkaSchemaRegistryConfig
     /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}: DatabaseKafkaSchemaRegistrySubjectConfig
+    /v2/projects/default: ProjectDefault
+  extraFields:
+    /v2/projects/default:
+      # This kind edits the current default project's metadata.
+      is_default: {type: boolean, readOnly: true}
   createOnly:
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
   map:
@@ -221,6 +226,7 @@ overrides:
     /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: {path: "/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources", list: knowledge_base_data_sources, field: uuid}
     /v2/microvms/{microvm_id}/urls/{url_id}: {path: "/v2/microvms/{microvm_id}", list: microvm/urls, field: id}
   updates:
+    /v2/projects/default: {path: /v2/projects/default, method: patch}
     /v2/gen-ai/custom_models/{uuid}: {path: "/v2/gen-ai/custom_models/{uuid}/metadata", method: patch}
   kindNames:
     /v2/gen-ai/agents/{uuid}: Agent

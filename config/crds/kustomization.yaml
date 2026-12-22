@@ -62,6 +62,7 @@ resources:
 - nfs.digitalocean.hfl.dev_nfssnapshots.yaml
 - open.digitalocean.hfl.dev_openaiapikeys.yaml
 - partner.digitalocean.hfl.dev_partnerattachments.yaml
+- project.digitalocean.hfl.dev_projectdefaults.yaml
 - project.digitalocean.hfl.dev_projectresources.yaml
 - project.digitalocean.hfl.dev_projects.yaml
 - record.digitalocean.hfl.dev_records.yaml
