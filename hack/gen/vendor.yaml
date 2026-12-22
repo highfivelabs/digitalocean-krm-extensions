@@ -134,7 +134,7 @@ overrides:
     /v2/monitoring/sinks/destinations/{destination_uuid}:
     - rule: "!has(self.secretRefs) || (('config.credentials.username' in self.secretRefs) == ('config.credentials.password' in self.secretRefs))"
       message: Set both OpenSearch credential references or omit both.
-    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, !key.startsWith('config.credentials'))"
+    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, key != 'config' && !key.startsWith('config.credentials'))"
       message: Use Secret references for OpenSearch credentials.
     /v2/security/secrets/{secret}:
     - rule: has(self.name) && has(self.region)
