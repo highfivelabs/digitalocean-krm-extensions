@@ -76,6 +76,7 @@ overrides:
     /v2/databases/metrics/credentials: DatabaseMetricsCredentials
     /v2/security/secrets/{secret}: SecuritySecret
     /v2/monitoring/sinks/destinations/{destination_uuid}: MonitoringSinkDestination
+    /v2/insights/log-export/destinations/{uuid}: InsightsLogExportDestination
   fakeServerFields:
     /v2/security/secrets/{secret}:
       delete_requested_at: null
@@ -94,6 +95,8 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/insights/log-export/destinations/{uuid}:
+      headers: {type: array, items: {type: string}, required: true, example: []}
     /v2/monitoring/sinks/destinations/{destination_uuid}:
       config:
         type: object
@@ -131,6 +134,13 @@ overrides:
   deleteQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
   specValidations:
+    /v2/insights/log-export/destinations/{uuid}:
+    - rule: "has(self.headers) ? size(self.headers) == 0 && (!has(self.secretRefs) || !('headers' in self.secretRefs)) : has(self.secretRefs) && 'headers' in self.secretRefs"
+      message: Set headers to [] or set secretRefs.headers to the complete JSON header list.
+    - rule: "has(self.endpoint) && self.endpoint.matches('^https://[^/?#@ ]+(/[^?#]*)?$')"
+      message: Set an HTTPS endpoint directly with no username, password, query, or fragment.
+    - rule: "!has(self.fieldRefs) || !('headers' in self.fieldRefs)"
+      message: Use a Secret reference for the header list.
     /v2/monitoring/sinks/destinations/{destination_uuid}:
     - rule: "!has(self.secretRefs) || (('config.credentials.username' in self.secretRefs) == ('config.credentials.password' in self.secretRefs))"
       message: Set both OpenSearch credential references or omit both.
@@ -323,8 +333,10 @@ overrides:
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
   writeOnly:
+    /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
