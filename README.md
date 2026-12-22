@@ -194,6 +194,19 @@ checks it) and `plan_on_fake` (the controller run against the fake API, with
 every REST call it makes). Nothing it does reaches the real API.
 krm-rest-runtime's README ("For agents") has the details.
 
+## Coverage priorities
+
+The API coverage report is in [docs/coverage](docs/coverage/README.md).
+Edit [priority.csv](docs/coverage/priority.csv) to rank services. Tier 1
+covers platform foundations, tier 2 covers application and security services,
+and unlisted services default to tier 3. Within each tier, the priority file's
+row order breaks ties. The Registry sources record where Terraform modules
+exist. They do not measure use of individual API operations.
+
+Run `python3 hack/coverage-gaps.py` for the uncovered API resources in priority
+order. The list uses the pinned OpenAPI inventory. Field parity on existing
+kinds and APIs outside the spec, such as Spaces buckets, are tracked separately.
+
 ## Regenerate
 
 ```sh
