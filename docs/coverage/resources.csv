@@ -56,9 +56,9 @@ harness-runtime,/v2/harness-runtime/auth/{provider}/connections/{connection_id},
 harness-runtime,/v2/harness-runtime/configs/{config_id},crud,,,
 harness-runtime,/v2/harness-runtime/sessions/{session_id},crud,,,
 harness-runtime,/v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id},crud,,,
-harness-runtime,/v2/harness-runtime/templates/{template_id},crud,,,
+harness-runtime,/v2/harness-runtime/templates/{template_id},crud,,,HarnessTemplate
 harness-runtime,/v2/harness-runtime/triggers/{trigger_id},crud,,,
-harness-runtime,/v2/harness-runtime/workspaces/{workspace_id},crud,,,
+harness-runtime,/v2/harness-runtime/workspaces/{workspace_id},crud,,,HarnessWorkspace
 images,/v2/images/{image_id},crud,digitalocean_custom_image,,CustomImage
 insights,/v2/insights/alert-rules/{id},crud,,,InsightsAlertRule
 insights,/v2/insights/dashboards/{uuid},crud,,,InsightsDashboard

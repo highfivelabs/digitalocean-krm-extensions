@@ -31,6 +31,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
@@ -100,6 +101,8 @@ rules:
   - floatingips
   - functionnamespaces
   - functiontriggers
+  - harnesstemplates
+  - harnessworkspaces
   - insightsalertrules
   - insightsdashboards
   - insightslogexportdestinations
@@ -164,6 +167,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
@@ -233,6 +237,8 @@ rules:
   - floatingips/status
   - functionnamespaces/status
   - functiontriggers/status
+  - harnesstemplates/status
+  - harnessworkspaces/status
   - insightsalertrules/status
   - insightsdashboards/status
   - insightslogexportdestinations/status
@@ -295,6 +301,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
@@ -364,6 +371,8 @@ rules:
   - floatingips/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
+  - harnesstemplates/finalizers
+  - harnessworkspaces/finalizers
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
   - insightslogexportdestinations/finalizers
