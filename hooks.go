@@ -15,6 +15,7 @@ import (
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
+	"InsightsNotificationChannel":  {prepareInsightsNotificationChannel, redactManagedAPIErrors},
 	"InsightsLogExportDestination": {prepareLogExportDestination, redactManagedAPIErrors},
 	"MonitoringSinkDestination":    {redactManagedAPIErrors},
 	"SecuritySecret":               {prepareSecuritySecret},

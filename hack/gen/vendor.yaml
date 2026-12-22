@@ -77,6 +77,7 @@ overrides:
     /v2/security/secrets/{secret}: SecuritySecret
     /v2/monitoring/sinks/destinations/{destination_uuid}: MonitoringSinkDestination
     /v2/insights/log-export/destinations/{uuid}: InsightsLogExportDestination
+    /v2/insights/notification-channels/{id}: InsightsNotificationChannel
   fakeServerFields:
     /v2/security/secrets/{secret}:
       delete_requested_at: null
@@ -95,6 +96,27 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/insights/notification-channels/{id}:
+      slack:
+        allOf:
+        - type: object
+          required: [channel]
+          properties:
+            channel: {type: string}
+            webhook_url: {type: string, readOnly: true}
+      webhook:
+        type: object
+        properties:
+          url: {type: string, readOnly: true}
+          headers: {type: object, readOnly: true}
+          basic_auth:
+            type: object
+            required: [username]
+            properties:
+              username: {type: string}
+              password: {type: string, readOnly: true}
+          bearer_token: {type: object, readOnly: true}
+          signature: {type: object, readOnly: true}
     /v2/insights/log-export/destinations/{uuid}:
       headers: {type: array, items: {type: string}, required: true, example: []}
     /v2/monitoring/sinks/destinations/{destination_uuid}:
@@ -133,7 +155,23 @@ overrides:
     /v2/security/secrets/{secret}: {region: "{region}"}
   deleteQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
+  specVariants:
+  - /v2/insights/notification-channels/{id}
+  fakeSample:
+    /v2/insights/notification-channels/{id}:
+      email: {to: alerts@example.com}
   specValidations:
+    /v2/insights/notification-channels/{id}:
+    - rule: "(has(self.email) ? 1 : 0) + (has(self.slack) ? 1 : 0) + (has(self.webhook) ? 1 : 0) == 1"
+      message: Configure exactly one of email, slack or webhook.
+    - rule: "has(self.email) == has(oldSelf.email) && has(self.slack) == has(oldSelf.slack) && has(self.webhook) == has(oldSelf.webhook)"
+      message: The channel type cannot change.
+    - rule: "!has(self.webhook) || (has(self.secretRefs) && 'webhook.url' in self.secretRefs)"
+      message: Set secretRefs.webhook.url for a webhook channel.
+    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, key in ['name', 'email.to', 'slack.channel'])"
+      message: Use Secret references for webhook delivery settings.
+    - rule: "!has(self.secretRefs) || self.secretRefs.all(key, (has(self.slack) && key == 'slack.webhook_url') || (has(self.webhook) && key in ['webhook.url', 'webhook.headers', 'webhook.basic_auth.password', 'webhook.bearer_token.token', 'webhook.signature.secret']))"
+      message: Use only the supported Secret reference keys for the configured channel type.
     /v2/insights/log-export/destinations/{uuid}:
     - rule: "has(self.headers) ? size(self.headers) == 0 && (!has(self.secretRefs) || !('headers' in self.secretRefs)) : has(self.secretRefs) && 'headers' in self.secretRefs"
       message: Set headers to [] or set secretRefs.headers to the complete JSON header list.
@@ -333,14 +371,17 @@ overrides:
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
   writeOnly:
+    /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials.username, config.credentials.password]
     /v2/security/secrets/{secret}: [values]
     /v2/databases/metrics/credentials: [credentials.basic_auth_username, credentials.basic_auth_password]
