@@ -79,7 +79,6 @@ Terraform gap types: 78 of 87 covered by these kinds; 9 not built (vendor.yaml h
 | ReservedIpv6Assignment | `reserved.digitalocean.hfl.dev` | assoc | `/v2/reserved_ipv6/{reserved_ipv6}` | `digitalocean_reserved_ipv6_assignment` | fake |
 | SpacesKey | `spaces.digitalocean.hfl.dev` | crud | `/v2/spaces/keys/{id}` | `digitalocean_spaces_key` | fake |
 | VolumeAttachment | `volume.digitalocean.hfl.dev` | assoc | `/v2/volumes/{volume_id}` | `digitalocean_volume_attachment` | fake |
-| SecuritySecret | `security.digitalocean.hfl.dev` | crud | `/v2/security/secrets/{secret}` |  | fake |
 | VpcSubnet | `vpc.digitalocean.hfl.dev` | crud | `/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}` |  | fake |
 | DatabaseKafkaSchemaRegistryConfig | `database.digitalocean.hfl.dev` | settings | `/v2/databases/{database_cluster_uuid}/schema-registry/config` |  | fake |
 | DatabaseKafkaSchemaRegistrySubjectConfig | `database.digitalocean.hfl.dev` | settings | `/v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}` |  | fake |
@@ -90,6 +89,7 @@ Terraform gap types: 78 of 87 covered by these kinds; 9 not built (vendor.yaml h
 | InsightsAlertRule | `insights.digitalocean.hfl.dev` | crud | `/v2/insights/alert-rules/{id}` |  | fake |
 | InsightsDashboard | `insights.digitalocean.hfl.dev` | crud | `/v2/insights/dashboards/{uuid}` |  | fake |
 | DatabaseMetricsCredentials | `database.digitalocean.hfl.dev` | settings | `/v2/databases/metrics/credentials` |  | fake |
+| SecuritySecret | `security.digitalocean.hfl.dev` | crud | `/v2/security/secrets/{secret}` |  | fake |
 
 ## Not built (9)
 

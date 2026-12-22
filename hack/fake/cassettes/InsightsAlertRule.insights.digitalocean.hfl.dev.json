@@ -11,23 +11,23 @@
       "body": "{\"spec\":{\"name\":\"High CPU\",\"notification_channels\":[],\"query\":{\"metric\":\"do.droplets.cpu_utilization\"},\"thresholds\":{\"operator\":\"THRESHOLD_OPERATOR_GREATER_THAN\"}}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"alert_rule\":{\"created_at\":\"2026-09-03T10:00:00Z\",\"id\":270000053,\"spec\":{\"name\":\"High CPU\",\"notification_channels\":[],\"query\":{\"metric\":\"do.droplets.cpu_utilization\"},\"thresholds\":{\"operator\":\"THRESHOLD_OPERATOR_GREATER_THAN\"}},\"updated_at\":\"2026-09-03T10:00:00Z\"}}\n"
+      "response": "{\"alert_rule\":{\"created_at\":\"2026-09-03T10:00:00Z\",\"id\":270000052,\"spec\":{\"name\":\"High CPU\",\"notification_channels\":[],\"query\":{\"metric\":\"do.droplets.cpu_utilization\"},\"thresholds\":{\"operator\":\"THRESHOLD_OPERATOR_GREATER_THAN\"}},\"updated_at\":\"2026-09-03T10:00:00Z\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/alert-rules/270000053",
+      "path": "/v2/insights/alert-rules/270000052",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"alert_rule\":{\"created_at\":\"2026-09-03T10:00:00Z\",\"id\":270000053,\"spec\":{\"name\":\"High CPU\",\"notification_channels\":[],\"query\":{\"metric\":\"do.droplets.cpu_utilization\"},\"thresholds\":{\"operator\":\"THRESHOLD_OPERATOR_GREATER_THAN\"}},\"updated_at\":\"2026-09-03T10:00:00Z\"}}\n"
+      "response": "{\"alert_rule\":{\"created_at\":\"2026-09-03T10:00:00Z\",\"id\":270000052,\"spec\":{\"name\":\"High CPU\",\"notification_channels\":[],\"query\":{\"metric\":\"do.droplets.cpu_utilization\"},\"thresholds\":{\"operator\":\"THRESHOLD_OPERATOR_GREATER_THAN\"}},\"updated_at\":\"2026-09-03T10:00:00Z\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/insights/alert-rules/270000053",
+      "path": "/v2/insights/alert-rules/270000052",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/insights/alert-rules/270000053",
+      "path": "/v2/insights/alert-rules/270000052",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

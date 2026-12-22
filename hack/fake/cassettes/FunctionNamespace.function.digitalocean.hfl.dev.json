@@ -11,23 +11,23 @@
       "body": "{\"label\":\"my namespace\",\"region\":\"nyc1\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"namespace\":{\"api_host\":\"https://functions.example.com\",\"created_at\":\"2022-09-14T04:16:45Z\",\"key\":\"{{redacted}}\",\"label\":\"my namespace\",\"namespace\":270000052,\"region\":\"nyc1\",\"updated_at\":\"2022-09-14T04:16:45Z\",\"uuid\":\"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"}}"
+      "response": "{\"namespace\":{\"api_host\":\"https://functions.example.com\",\"created_at\":\"2022-09-14T04:16:45Z\",\"key\":\"{{redacted}}\",\"label\":\"my namespace\",\"namespace\":270000051,\"region\":\"nyc1\",\"updated_at\":\"2022-09-14T04:16:45Z\",\"uuid\":\"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"}}"
     },
     {
       "method": "GET",
-      "path": "/v2/functions/namespaces/270000052",
+      "path": "/v2/functions/namespaces/270000051",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"namespace\":{\"api_host\":\"https://functions.example.com\",\"created_at\":\"2022-09-14T04:16:45Z\",\"key\":\"{{redacted}}\",\"label\":\"my namespace\",\"namespace\":270000052,\"region\":\"nyc1\",\"updated_at\":\"2022-09-14T04:16:45Z\",\"uuid\":\"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"}}"
+      "response": "{\"namespace\":{\"api_host\":\"https://functions.example.com\",\"created_at\":\"2022-09-14T04:16:45Z\",\"key\":\"{{redacted}}\",\"label\":\"my namespace\",\"namespace\":270000051,\"region\":\"nyc1\",\"updated_at\":\"2022-09-14T04:16:45Z\",\"uuid\":\"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"}}"
     },
     {
       "method": "DELETE",
-      "path": "/v2/functions/namespaces/270000052",
+      "path": "/v2/functions/namespaces/270000051",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/functions/namespaces/270000052",
+      "path": "/v2/functions/namespaces/270000051",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
