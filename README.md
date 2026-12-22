@@ -79,6 +79,12 @@ certificate's `private_key`) go in a Kubernetes Secret, not the spec:
 To run only some API groups, install those groups' CRDs from `config/crds`
 and pass `--groups` to the manager.
 
+To include disk growth in a `Droplet` size change, set
+`spec.resize_disk: true`. The flag applies when `spec.size` changes.
+DigitalOcean cannot shrink a resized Droplet disk. A new Droplet can name its
+initial volumes in `spec.volumes`. Manage later attachments with
+`VolumeAttachment`.
+
 A VPC and a Droplet in it:
 
 ```yaml

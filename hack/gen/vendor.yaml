@@ -96,8 +96,14 @@ overrides:
     digitalocean_nfs_access_point: /v2/nfs/access_points/{access_point_id}
   # These fields change through dedicated endpoints. Droplet and volume
   # actions return operation IDs. A droplet resize powers an active droplet
-  # off and on again, leaving its disk as it is.
+  # off and on again. Resizing the disk requires an explicit preference.
+  extraFields:
+    /v2/droplets/{droplet_id}:
+      resize_disk: {type: boolean}
+  writeOnly:
+    /v2/droplets/{droplet_id}: [resize_disk]
   omitOnCreate:
+    /v2/droplets/{droplet_id}: [resize_disk]
     /v2/databases/{database_cluster_uuid}: [maintenance_window]
   actions:
     /v2/databases/{database_cluster_uuid}:
@@ -123,7 +129,7 @@ overrides:
         path: /v2/droplets/{droplet_id}/actions
         request: {type: rename, name: "{name}"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
-    - fields: [size]
+    - fields: [size, resize_disk]
       calls:
       - method: POST
         path: /v2/droplets/{droplet_id}/actions
@@ -132,7 +138,7 @@ overrides:
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
       - method: POST
         path: /v2/droplets/{droplet_id}/actions
-        request: {type: resize, size: "{size}"}
+        request: {type: resize, size: "{size}", disk: "{resize_disk}"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
       - method: POST
         path: /v2/droplets/{droplet_id}/actions
