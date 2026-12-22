@@ -1163,6 +1163,24 @@ kinds:
   create:
     method: POST
     path: /v2/droplets
+    request:
+      name: "{name}"
+      region: "{region}"
+      size: "{size}"
+      image: "{image}"
+      ssh_keys: "{ssh_keys}"
+      backups: "{backups}"
+      backup_policy: "{backup_policy}"
+      ipv6: "{ipv6}"
+      monitoring: "{monitoring}"
+      tags: "{tags}"
+      user_data: "{user_data}"
+      private_networking: "{private_networking}"
+      volumes: "{volumes}"
+      vpc_uuid: "{vpc_uuid}"
+      subnet_uuid: "{subnet_uuid}"
+      with_droplet_agent: "{with_droplet_agent}"
+      public_networking: "{public_networking}"
   read:
     method: GET
     path: /v2/droplets/{droplet_id}
@@ -1188,6 +1206,7 @@ kinds:
         - errored
   - fields:
     - size
+    - resize_disk
     calls:
     - method: POST
       path: /v2/droplets/{droplet_id}/actions
@@ -1208,6 +1227,7 @@ kinds:
       request:
         type: resize
         size: "{size}"
+        disk: "{resize_disk}"
       await:
         id: action/id
         path: /v2/actions/{id}
@@ -1240,6 +1260,7 @@ kinds:
   - monitoring
   - private_networking
   - public_networking
+  - resize_disk
   - ssh_keys
   - user_data
   - volumes

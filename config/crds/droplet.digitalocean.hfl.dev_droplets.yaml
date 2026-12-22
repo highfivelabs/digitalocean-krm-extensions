@@ -107,6 +107,8 @@ spec:
                 type: boolean
               public_networking:
                 type: boolean
+              resize_disk:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
