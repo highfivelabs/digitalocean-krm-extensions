@@ -164,6 +164,8 @@ spec:
 | `droplet.digitalocean.hfl.dev/v1alpha1` `DropletAutoscale` | `digitalocean_droplet_autoscale` | crud | `GET /v2/droplets/autoscale/{autoscale_pool_id}` |
 | `firewall.digitalocean.hfl.dev/v1alpha1` `Firewall` | `digitalocean_firewall` | crud | `GET /v2/firewalls/{firewall_id}` |
 | `floating.digitalocean.hfl.dev/v1alpha1` `FloatingIp` | `digitalocean_floating_ip` | crud | `GET /v2/floating_ips/{floating_ip}` |
+| `function.digitalocean.hfl.dev/v1alpha1` `FunctionNamespace` | | crud | `GET /v2/functions/namespaces/{namespace_id}` |
+| `function.digitalocean.hfl.dev/v1alpha1` `FunctionTrigger` | | crud | `GET /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}` |
 | `kubernetes.digitalocean.hfl.dev/v1alpha1` `KubernetesCluster` | `digitalocean_kubernetes_cluster` | crud | `GET /v2/kubernetes/clusters/{cluster_id}` |
 | `kubernetes.digitalocean.hfl.dev/v1alpha1` `KubernetesNodePool` | `digitalocean_kubernetes_node_pool` | crud | `GET /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}` |
 | `loadbalancer.digitalocean.hfl.dev/v1alpha1` `Loadbalancer` | `digitalocean_loadbalancer` | crud | `GET /v2/load_balancers/{lb_id}` |

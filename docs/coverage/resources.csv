@@ -37,8 +37,8 @@ droplets,/v2/droplets/autoscale/{autoscale_pool_id},crud,digitalocean_droplet_au
 droplets,/v2/droplets/{droplet_id},crud,digitalocean_droplet,,Droplet
 firewalls,/v2/firewalls/{firewall_id},crud,digitalocean_firewall,,Firewall
 floating_ips,/v2/floating_ips/{floating_ip},crud,digitalocean_floating_ip,,FloatingIp;FloatingIpAssignment
-functions,/v2/functions/namespaces/{namespace_id},crud,,,
-functions,/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name},crud,,,
+functions,/v2/functions/namespaces/{namespace_id},crud,,,FunctionNamespace
+functions,/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name},crud,,,FunctionTrigger
 gen-ai,/v2/gen-ai/agents/{uuid},crud,digitalocean_agent_platform_agent,,Agent;AgentFunction;AgentKnowledgeBaseAttachment
 gen-ai,/v2/gen-ai/agents/{uuid}/versions,settings,,,
 gen-ai,/v2/gen-ai/anthropic/keys/{api_key_uuid},crud,,,

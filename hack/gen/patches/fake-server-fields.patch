@@ -1,0 +1,35 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -1317,6 +1317,8 @@
+     keep_slashes_used = set()
+     envelope_used = set()
+     secret_outputs_used = set()
++    fake_server_fields = ov.get("fakeServerFields") or {}
++    fake_server_fields_used = set()
+     redact_used = set()
+     read_from_used = set()
+     forget_used = set()
+@@ -2065,6 +2067,13 @@
+                     server.pop(f)
+         if "state" in desc:
+             server.pop(desc["state"]["field"], None)  # set by its calls, as the spec asks
++        if item in fake_server_fields:
++            fixture = fake_server_fields[item]
++            missing = set(fixture) - set(server)
++            if missing:
++                sys.exit(f"overrides.fakeServerFields: {item} has no generated sample for {', '.join(sorted(missing))}")
++            server.update(fixture)
++            fake_server_fields_used.add(item)
+         if server:
+             desc["serverFields"] = server
+         # A secret the API makes and answers (an API key's privateKey, a
+@@ -2235,6 +2244,9 @@
+     unused = sorted(set(ov.get("redact") or {}) - redact_used)
+     if unused:
+         sys.exit(f"overrides.redact: no generated kind at {', '.join(unused)}")
++    unused = sorted(set(fake_server_fields) - fake_server_fields_used)
++    if unused:
++        sys.exit(f"overrides.fakeServerFields: no generated kind at {', '.join(unused)}")
+     unused = sorted(set(ov.get("secretOutputs") or {}) - secret_outputs_used)
+     if unused:
+         sys.exit(f"overrides.secretOutputs: no generated kind at {', '.join(unused)}")

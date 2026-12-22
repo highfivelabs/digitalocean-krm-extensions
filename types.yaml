@@ -3206,3 +3206,79 @@ kinds:
   sample:
     databaseClusterUuid: example-database-cluster-uuid
   readiness: fake
+- kind: FunctionNamespace
+  group: function.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: functionnamespaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/functions/namespaces
+  read:
+    method: GET
+    path: /v2/functions/namespaces/{namespace_id}
+  delete:
+    method: DELETE
+    path: /v2/functions/namespaces/{namespace_id}
+  id:
+    param: namespace_id
+    from: namespace
+  envelope: namespace
+  terraform: []
+  sample:
+    region: nyc1
+    label: my namespace
+  serverFields:
+    api_host: https://functions.example.com
+    created_at: '2022-09-14T04:16:45Z'
+    key: example-namespace-key
+    updated_at: '2022-09-14T04:16:45Z'
+    uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  secretOutputs:
+  - key
+  redact:
+  - key
+  readiness: fake
+- kind: FunctionTrigger
+  group: function.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: functiontriggers
+  shape: crud
+  create:
+    method: POST
+    path: /v2/functions/namespaces/{namespace_id}/triggers
+  read:
+    method: GET
+    path: /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}
+  update:
+    method: PUT
+    path: /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}
+  delete:
+    method: DELETE
+    path: /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}
+  params:
+  - name: namespace_id
+    field: namespaceID
+  id:
+    param: trigger_name
+    from: name
+  createOnly:
+  - function
+  - name
+  - type
+  envelope: trigger
+  terraform: []
+  sample:
+    namespaceID: example-namespace-id
+    name: my trigger
+    function: hello
+    type: SCHEDULED
+    is_enabled: true
+    scheduled_details:
+      cron: "* * * * *"
+  serverFields:
+    created_at: '2022-11-11T04:16:45Z'
+    namespace: fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+    scheduled_runs: {}
+    updated_at: '2022-11-11T04:16:45Z'
+  readiness: fake
