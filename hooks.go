@@ -25,6 +25,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
 	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
 	"InsightsDashboard":                {normalizeInsightsDashboard},
+	"DatabaseMetricsCredentials":       {protectDatabaseMetricsCredentials},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a

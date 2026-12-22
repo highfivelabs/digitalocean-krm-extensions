@@ -34,6 +34,7 @@ resources:
 - database.digitalocean.hfl.dev_databasekafkatopics.yaml
 - database.digitalocean.hfl.dev_databaselogsinkopensearches.yaml
 - database.digitalocean.hfl.dev_databaselogsinkrsyslogs.yaml
+- database.digitalocean.hfl.dev_databasemetricscredentialses.yaml
 - database.digitalocean.hfl.dev_databaseonlinemigrations.yaml
 - database.digitalocean.hfl.dev_databasereplicas.yaml
 - database.digitalocean.hfl.dev_databasesqlmodes.yaml

@@ -67,7 +67,12 @@ overrides:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: FunctionTrigger
     /v2/insights/alert-rules/{id}: InsightsAlertRule
     /v2/insights/dashboards/{uuid}: InsightsDashboard
+    /v2/databases/metrics/credentials: DatabaseMetricsCredentials
   fakeServerFields:
+    /v2/databases/metrics/credentials:
+      credentials:
+        basic_auth_username: rehearsal-user
+        basic_auth_password: rehearsal-value
     /v2/functions/namespaces/{namespace_id}:
       api_host: https://functions.example.com
       key: example-namespace-key
@@ -77,6 +82,9 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/databases/metrics/credentials:
+      # Resolved through dotted Secret references instead of inline spec fields.
+      credentials: {type: object, readOnly: true}
     /v2/insights/dashboards/{uuid}:
       spec:
         type: string
@@ -286,6 +294,7 @@ overrides:
     /v2/databases/{database_cluster_uuid}/autoscale:
       response: autoscale
       request: ""
+    /v2/databases/metrics/credentials: {response: "", request: ""}
     /v2/gen-ai/custom_models/{uuid}:
       response: model
       request: ""
@@ -335,6 +344,7 @@ overrides:
   redact:
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/databases/metrics/credentials: [credentials.basic_auth_username, credentials.basic_auth_password]
     /v2/functions/namespaces/{namespace_id}: [key]
     # An agent's reads carry its API keys, and its functions' and routes'
     # own: none of them is kept in a status.

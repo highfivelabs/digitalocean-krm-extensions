@@ -3348,3 +3348,24 @@ kinds:
     name: Example dashboard
     updated_at: '2026-10-29T10:21:44Z'
   readiness: fake
+- kind: DatabaseMetricsCredentials
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasemetricscredentialses
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/metrics/credentials
+  update:
+    method: PUT
+    path: /v2/databases/metrics/credentials
+  terraform: []
+  sample: {}
+  serverFields:
+    credentials:
+      basic_auth_username: rehearsal-user
+      basic_auth_password: rehearsal-value
+  secretOutputs:
+  - credentials.basic_auth_password
+  - credentials.basic_auth_username
+  readiness: fake

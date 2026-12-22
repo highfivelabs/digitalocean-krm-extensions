@@ -82,6 +82,7 @@ rules:
   - databasekafkatopics
   - databaselogsinkopensearches
   - databaselogsinkrsyslogs
+  - databasemetricscredentialses
   - databaseonlinemigrations
   - databasereplicas
   - databasesqlmodes
@@ -209,6 +210,7 @@ rules:
   - databasekafkatopics/status
   - databaselogsinkopensearches/status
   - databaselogsinkrsyslogs/status
+  - databasemetricscredentialses/status
   - databaseonlinemigrations/status
   - databasereplicas/status
   - databasesqlmodes/status
@@ -334,6 +336,7 @@ rules:
   - databasekafkatopics/finalizers
   - databaselogsinkopensearches/finalizers
   - databaselogsinkrsyslogs/finalizers
+  - databasemetricscredentialses/finalizers
   - databaseonlinemigrations/finalizers
   - databasereplicas/finalizers
   - databasesqlmodes/finalizers
