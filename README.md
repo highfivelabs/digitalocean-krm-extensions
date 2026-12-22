@@ -149,6 +149,8 @@ spec:
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseEvictionPolicy` | `digitalocean_database_cluster` | settings | `GET /v2/databases/{database_cluster_uuid}/eviction_policy` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseFirewall` | `digitalocean_database_firewall` | settings | `GET /v2/databases/{database_cluster_uuid}/firewall` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistry` | `digitalocean_database_kafka_schema_registry` | crud | `GET /v2/databases/{database_cluster_uuid}/schema-registry/{subject_name}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistryConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/schema-registry/config` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistrySubjectConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaTopic` | `digitalocean_database_kafka_topic` | crud | `GET /v2/databases/{database_cluster_uuid}/topics/{topic_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseOnlineMigration` | `digitalocean_database_online_migration` | settings | `GET /v2/databases/{database_cluster_uuid}/online-migration` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseReplica` | `digitalocean_database_replica` | crud | `GET /v2/databases/{database_cluster_uuid}/replicas/{replica_name}` |

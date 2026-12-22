@@ -28,6 +28,8 @@ resources:
 - database.digitalocean.hfl.dev_databaseevictionpolicies.yaml
 - database.digitalocean.hfl.dev_databasefirewalls.yaml
 - database.digitalocean.hfl.dev_databasekafkaschemaregistries.yaml
+- database.digitalocean.hfl.dev_databasekafkaschemaregistryconfigs.yaml
+- database.digitalocean.hfl.dev_databasekafkaschemaregistrysubjectconfigs.yaml
 - database.digitalocean.hfl.dev_databasekafkatopics.yaml
 - database.digitalocean.hfl.dev_databaselogsinkopensearches.yaml
 - database.digitalocean.hfl.dev_databaselogsinkrsyslogs.yaml

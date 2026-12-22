@@ -24,8 +24,8 @@ databases,/v2/databases/{database_cluster_uuid}/logsink/{logsink_id},crud,,,Data
 databases,/v2/databases/{database_cluster_uuid}/online-migration,settings,digitalocean_database_online_migration,,DatabaseOnlineMigration
 databases,/v2/databases/{database_cluster_uuid}/pools/{pool_name},crud,digitalocean_database_connection_pool,,DatabaseConnectionPool
 databases,/v2/databases/{database_cluster_uuid}/replicas/{replica_name},crud,digitalocean_database_replica,,DatabaseReplica
-databases,/v2/databases/{database_cluster_uuid}/schema-registry/config,settings,,,
-databases,/v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name},settings,,,
+databases,/v2/databases/{database_cluster_uuid}/schema-registry/config,settings,,,DatabaseKafkaSchemaRegistryConfig
+databases,/v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name},settings,,,DatabaseKafkaSchemaRegistrySubjectConfig
 databases,/v2/databases/{database_cluster_uuid}/schema-registry/{subject_name},crud,digitalocean_database_kafka_schema_registry,,DatabaseKafkaSchemaRegistry
 databases,/v2/databases/{database_cluster_uuid}/sql_mode,settings,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
 databases,/v2/databases/{database_cluster_uuid}/topics/{topic_name},crud,digitalocean_database_kafka_topic,,DatabaseKafkaTopic

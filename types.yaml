@@ -3119,3 +3119,46 @@ kinds:
     type: REGULAR
     urn: do:vpc_subnet:4de7ac8b-495b-4884-9a69-1050c6793cd6
   readiness: fake
+- kind: DatabaseKafkaSchemaRegistryConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasekafkaschemaregistryconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  terraform: []
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    compatibility_level: NONE
+  readiness: fake
+- kind: DatabaseKafkaSchemaRegistrySubjectConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasekafkaschemaregistrysubjectconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  - name: subject_name
+    field: subjectName
+  terraform: []
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    subjectName: example-subject-name
+    compatibility_level: NONE
+  serverFields:
+    subject_name: example-subject-name
+  readiness: fake
