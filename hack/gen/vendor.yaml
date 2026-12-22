@@ -65,6 +65,8 @@ overrides:
   # OpenAPI resources with no Terraform equivalent at the provider pin.
   apiOnly:
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: VpcSubnet
+    /v2/databases/{database_cluster_uuid}/schema-registry/config: DatabaseKafkaSchemaRegistryConfig
+    /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}: DatabaseKafkaSchemaRegistrySubjectConfig
   createOnly:
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
   map:

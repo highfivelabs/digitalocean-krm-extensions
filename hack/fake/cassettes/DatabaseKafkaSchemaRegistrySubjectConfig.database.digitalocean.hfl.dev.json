@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "body": "{\"compatibility_level\":\"NONE\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"NONE\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"NONE\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"NONE\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "body": "{\"compatibility_level\":\"changed-compatibility_level\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"changed-compatibility_level\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"changed-compatibility_level\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "body": "{\"compatibility_level\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"hfl-live-drift\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"hfl-live-drift\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "body": "{\"compatibility_level\":\"changed-compatibility_level\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"changed-compatibility_level\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"changed-compatibility_level\",\"subject_name\":\"example-subject-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/databases/example-database-cluster-uuid/schema-registry/config/example-subject-name",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"compatibility_level\":\"changed-compatibility_level\",\"subject_name\":\"example-subject-name\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "summary": "Manage compatibility policy for a Kafka schema registry and individual schema subjects.",
+  "primer": {
+    "question": "How does a Kafka operator set compatibility rules on schemas already stored in DigitalOcean?",
+    "use_cases": [
+      {
+        "name": "Set a stricter rule for one schema subject",
+        "teams": ["Kafka operators"],
+        "resources": ["DatabaseKafkaSchemaRegistryConfig", "DatabaseKafkaSchemaRegistrySubjectConfig"],
+        "decided": ["Each settings object identifies the cluster and, for a subject rule, the subject name."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use distinct kinds for registry and subject settings",
+      "rationale": "The registry and its subjects have distinct API paths and lifecycles. Each generated kind reads and writes one compatibility setting.",
+      "example": "An operator sets the registry's default to BACKWARD and sets one subject to FULL_TRANSITIVE.",
+      "eli5": "The registry has a default rule for schema changes. A subject can have its own rule.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Set subject compatibility",
+          "code": "apiVersion: database.digitalocean.hfl.dev/v1alpha1\nkind: DatabaseKafkaSchemaRegistrySubjectConfig\nmetadata:\n  name: orders-value\nspec:\n  databaseClusterUuid: example-kafka-id\n  subjectName: orders-value\n  compatibility_level: FULL_TRANSITIVE"
+        }
+      ]
+    },
+    {
+      "title": "Grant the manager access to the compatibility settings",
+      "rationale": "Generated RBAC names the two new resources and their status and finalizers.",
+      "example": "The manager reports the observed compatibility level on the subject settings object after applying it.",
+      "eli5": "The controller needs permission to read the request and report the result."
+    }
+  ],
+  "risks": [
+    "Changing a compatibility rule changes which later schemas the registry accepts for the associated scope.",
+    "The manager uses the existing DigitalOcean Connection and database read and update scopes. These kinds handle no credentials.",
+    "Deleting a settings object leaves its current compatibility level in place."
+  ],
+  "questions": []
+}

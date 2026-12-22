@@ -71,6 +71,8 @@ rules:
   - databasedbs
   - databasefirewalls
   - databasekafkaschemaregistries
+  - databasekafkaschemaregistryconfigs
+  - databasekafkaschemaregistrysubjectconfigs
   - databasekafkatopics
   - databaselogsinkopensearches
   - databaselogsinkrsyslogs
@@ -183,6 +185,8 @@ rules:
   - databasedbs/status
   - databasefirewalls/status
   - databasekafkaschemaregistries/status
+  - databasekafkaschemaregistryconfigs/status
+  - databasekafkaschemaregistrysubjectconfigs/status
   - databasekafkatopics/status
   - databaselogsinkopensearches/status
   - databaselogsinkrsyslogs/status
@@ -293,6 +297,8 @@ rules:
   - databasedbs/finalizers
   - databasefirewalls/finalizers
   - databasekafkaschemaregistries/finalizers
+  - databasekafkaschemaregistryconfigs/finalizers
+  - databasekafkaschemaregistrysubjectconfigs/finalizers
   - databasekafkatopics/finalizers
   - databaselogsinkopensearches/finalizers
   - databaselogsinkrsyslogs/finalizers
