@@ -97,15 +97,34 @@ overrides:
   # These fields change through dedicated endpoints. Droplet and volume
   # actions return operation IDs. A droplet resize powers an active droplet
   # off and on again. Resizing the disk requires an explicit preference.
+  createOnly:
+    /v2/vector-databases/{id}: [name, region, size]
   extraFields:
+    /v2/vector-databases/{id}:
+      config:
+        $ref: "#/components/schemas/vector_databases.definitions.vectordbVectorDBConfig"
     /v2/droplets/{droplet_id}:
       resize_disk: {type: boolean}
   writeOnly:
     /v2/droplets/{droplet_id}: [resize_disk]
   omitOnCreate:
+    /v2/vector-databases/{id}: [config]
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/databases/{database_cluster_uuid}: [maintenance_window]
   actions:
+    /v2/vector-databases/{id}:
+    - fields: [tags]
+      calls:
+      - method: PUT
+        path: /v2/vector-databases/{id}/tags
+        when: {status: active}
+        request: {id: "{id}", tags: "{tags}"}
+    - fields: [config, project_id]
+      calls:
+      - method: PUT
+        path: /v2/vector-databases/{id}
+        when: {status: active}
+        request: {id: "{id}", config: "{config}", project_id: "{project_id}"}
     /v2/databases/{database_cluster_uuid}:
     # The maintenance window's write completes before a resize starts.
     - fields: [maintenance_window]
@@ -156,6 +175,7 @@ overrides:
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
   settle:
+    /v2/vector-databases/{id}: {field: status, ready: [active], failed: [errored]}
     /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
     /v2/databases/{database_cluster_uuid}: {field: status, ready: [online]}
     /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: {field: status, ready: [online]}
@@ -176,6 +196,7 @@ overrides:
     /v2/droplets/{droplet_id}: name
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
+    /v2/vector-databases/{id}: {tags: unordered}
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
     /v2/volumes/{volume_id}: {region: slugObject}
   # Read only in a list: of a knowledge base's data sources, and of the

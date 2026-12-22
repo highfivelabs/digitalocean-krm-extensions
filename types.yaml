@@ -2039,6 +2039,12 @@ kinds:
   create:
     method: POST
     path: /v2/vector-databases
+    request:
+      name: "{name}"
+      project_id: "{project_id}"
+      region: "{region}"
+      size: "{size}"
+      tags: "{tags}"
   read:
     method: GET
     path: /v2/vector-databases/{id}
@@ -2048,16 +2054,50 @@ kinds:
   delete:
     method: DELETE
     path: /v2/vector-databases/{id}
+  actions:
+  - fields:
+    - tags
+    calls:
+    - method: PUT
+      path: /v2/vector-databases/{id}/tags
+      when:
+        status: active
+      request:
+        id: "{id}"
+        tags: "{tags}"
+  - fields:
+    - config
+    - project_id
+    calls:
+    - method: PUT
+      path: /v2/vector-databases/{id}
+      when:
+        status: active
+      request:
+        id: "{id}"
+        config: "{config}"
+        project_id: "{project_id}"
   id:
     param: id
     from: id
+  createOnly:
+  - name
+  - region
+  - size
+  settle:
+    field: status
+    ready:
+    - active
+    failed:
+    - errored
+  compare:
+    tags: unordered
   envelope: vector_db
   terraform:
   - digitalocean_vector_database
   sample:
     name: example-name
   serverFields:
-    config: {}
     created_at: '2023-01-01T00:00:00Z'
     endpoints: {}
     forked_from_id: 123e4567-e89b-12d3-a456-426614174000

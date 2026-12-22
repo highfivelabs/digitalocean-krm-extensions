@@ -85,6 +85,10 @@ DigitalOcean cannot shrink a resized Droplet disk. A new Droplet can name its
 initial volumes in `spec.volumes`. Manage later attachments with
 `VolumeAttachment`.
 
+A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
+manager applies them once the database is active. Changes to `spec.tags`
+use the separate tags endpoint.
+
 A VPC and a Droplet in it:
 
 ```yaml
