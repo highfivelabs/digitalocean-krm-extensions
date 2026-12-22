@@ -63,6 +63,11 @@ for both `digitalocean_container_registry` and
 replaces the deprecated single-registry `/v2/registry`. `DatabaseConfig`
 is a database cluster's configuration (`/v2/databases/{id}/config`), one
 kind for every engine's `digitalocean_database_*_config` type.
+`DatabaseEvictionPolicy`, `DatabaseSqlMode`, and `DatabaseStorageAutoscale`
+manage their settings on an existing cluster. Set `spec.databaseClusterUuid`
+to its ID or supply it through `spec.fieldRefs.databaseClusterUuid`. Deleting
+one of these objects leaves the setting in place. For MySQL, manage SQL mode
+through a single object, either `DatabaseSqlMode` or `DatabaseConfig`.
 
 ## Install
 
@@ -139,11 +144,14 @@ spec:
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseConfig` | `digitalocean_database_kafka_config`, `digitalocean_database_mongodb_config`, `digitalocean_database_mysql_config`, `digitalocean_database_opensearch_config`, `digitalocean_database_postgresql_config`, `digitalocean_database_redis_config`, `digitalocean_database_valkey_config` | settings | `GET /v2/databases/{database_cluster_uuid}/config` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseConnectionPool` | `digitalocean_database_connection_pool` | crud | `GET /v2/databases/{database_cluster_uuid}/pools/{pool_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseDb` | `digitalocean_database_db` | crud | `GET /v2/databases/{database_cluster_uuid}/dbs/{database_name}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseEvictionPolicy` | `digitalocean_database_cluster` | settings | `GET /v2/databases/{database_cluster_uuid}/eviction_policy` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseFirewall` | `digitalocean_database_firewall` | settings | `GET /v2/databases/{database_cluster_uuid}/firewall` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistry` | `digitalocean_database_kafka_schema_registry` | crud | `GET /v2/databases/{database_cluster_uuid}/schema-registry/{subject_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaTopic` | `digitalocean_database_kafka_topic` | crud | `GET /v2/databases/{database_cluster_uuid}/topics/{topic_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseOnlineMigration` | `digitalocean_database_online_migration` | settings | `GET /v2/databases/{database_cluster_uuid}/online-migration` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseReplica` | `digitalocean_database_replica` | crud | `GET /v2/databases/{database_cluster_uuid}/replicas/{replica_name}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseSqlMode` | `digitalocean_database_cluster` | settings | `GET /v2/databases/{database_cluster_uuid}/sql_mode` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseStorageAutoscale` | `digitalocean_database_cluster` | settings | `GET /v2/databases/{database_cluster_uuid}/autoscale` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseUser` | `digitalocean_database_user` | crud | `GET /v2/databases/{database_cluster_uuid}/users/{username}` |
 | `dedicated.digitalocean.hfl.dev/v1alpha1` `DedicatedInference` | `digitalocean_dedicated_inference` | crud | `GET /v2/dedicated-inferences/{dedicated_inference_id}` |
 | `domain.digitalocean.hfl.dev/v1alpha1` `Domain` | `digitalocean_domain` | crud | `GET /v2/domains/{domain_name}` |

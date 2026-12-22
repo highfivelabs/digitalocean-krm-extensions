@@ -23,6 +23,7 @@ resources:
 - database.digitalocean.hfl.dev_databaseconfigs.yaml
 - database.digitalocean.hfl.dev_databaseconnectionpools.yaml
 - database.digitalocean.hfl.dev_databasedbs.yaml
+- database.digitalocean.hfl.dev_databaseevictionpolicies.yaml
 - database.digitalocean.hfl.dev_databasefirewalls.yaml
 - database.digitalocean.hfl.dev_databasekafkaschemaregistries.yaml
 - database.digitalocean.hfl.dev_databasekafkatopics.yaml
@@ -30,6 +31,8 @@ resources:
 - database.digitalocean.hfl.dev_databaselogsinkrsyslogs.yaml
 - database.digitalocean.hfl.dev_databaseonlinemigrations.yaml
 - database.digitalocean.hfl.dev_databasereplicas.yaml
+- database.digitalocean.hfl.dev_databasesqlmodes.yaml
+- database.digitalocean.hfl.dev_databasestorageautoscales.yaml
 - database.digitalocean.hfl.dev_databaseusers.yaml
 - dedicated.digitalocean.hfl.dev_dedicatedinferences.yaml
 - dedicated.digitalocean.hfl.dev_dedicatedinferencetokens.yaml

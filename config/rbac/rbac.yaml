@@ -69,6 +69,7 @@ rules:
   - databaseconfigs
   - databaseconnectionpools
   - databasedbs
+  - databaseevictionpolicies
   - databasefirewalls
   - databasekafkaschemaregistries
   - databasekafkatopics
@@ -76,6 +77,8 @@ rules:
   - databaselogsinkrsyslogs
   - databaseonlinemigrations
   - databasereplicas
+  - databasesqlmodes
+  - databasestorageautoscales
   - databaseusers
   - dedicatedinferences
   - dedicatedinferencetokens
@@ -180,6 +183,7 @@ rules:
   - databaseconfigs/status
   - databaseconnectionpools/status
   - databasedbs/status
+  - databaseevictionpolicies/status
   - databasefirewalls/status
   - databasekafkaschemaregistries/status
   - databasekafkatopics/status
@@ -187,6 +191,8 @@ rules:
   - databaselogsinkrsyslogs/status
   - databaseonlinemigrations/status
   - databasereplicas/status
+  - databasesqlmodes/status
+  - databasestorageautoscales/status
   - databaseusers/status
   - dedicatedinferences/status
   - dedicatedinferencetokens/status
@@ -289,6 +295,7 @@ rules:
   - databaseconfigs/finalizers
   - databaseconnectionpools/finalizers
   - databasedbs/finalizers
+  - databaseevictionpolicies/finalizers
   - databasefirewalls/finalizers
   - databasekafkaschemaregistries/finalizers
   - databasekafkatopics/finalizers
@@ -296,6 +303,8 @@ rules:
   - databaselogsinkrsyslogs/finalizers
   - databaseonlinemigrations/finalizers
   - databasereplicas/finalizers
+  - databasesqlmodes/finalizers
+  - databasestorageautoscales/finalizers
   - databaseusers/finalizers
   - dedicatedinferences/finalizers
   - dedicatedinferencetokens/finalizers

@@ -13,12 +13,12 @@ byoip_prefixes,/v2/byoip_prefixes/{byoip_prefix_uuid},crud,digitalocean_byoip_pr
 cdn,/v2/cdn/endpoints/{cdn_id},crud,digitalocean_cdn,,Cdn
 certificates,/v2/certificates/{certificate_id},crud,digitalocean_certificate,,Certificate
 databases,/v2/databases/metrics/credentials,settings,,,
-databases,/v2/databases/{database_cluster_uuid},crud,digitalocean_database_cluster,,DatabaseCluster
-databases,/v2/databases/{database_cluster_uuid}/autoscale,settings,,,
+databases,/v2/databases/{database_cluster_uuid},crud,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
+databases,/v2/databases/{database_cluster_uuid}/autoscale,settings,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
 databases,/v2/databases/{database_cluster_uuid}/config,settings,digitalocean_database_kafka_config;digitalocean_database_mongodb_config;digitalocean_database_mysql_config;digitalocean_database_opensearch_config;digitalocean_database_postgresql_config;digitalocean_database_redis_config;digitalocean_database_valkey_config,,DatabaseConfig
 databases,/v2/databases/{database_cluster_uuid}/dbs/{database_name},crud,digitalocean_database_db,,DatabaseDb
 databases,/v2/databases/{database_cluster_uuid}/do_settings,settings,,,
-databases,/v2/databases/{database_cluster_uuid}/eviction_policy,settings,,,
+databases,/v2/databases/{database_cluster_uuid}/eviction_policy,settings,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
 databases,/v2/databases/{database_cluster_uuid}/firewall,settings,digitalocean_database_firewall,,DatabaseFirewall
 databases,/v2/databases/{database_cluster_uuid}/logsink/{logsink_id},crud,,,DatabaseLogsinkOpensearch;DatabaseLogsinkRsyslog
 databases,/v2/databases/{database_cluster_uuid}/online-migration,settings,digitalocean_database_online_migration,,DatabaseOnlineMigration
@@ -27,7 +27,7 @@ databases,/v2/databases/{database_cluster_uuid}/replicas/{replica_name},crud,dig
 databases,/v2/databases/{database_cluster_uuid}/schema-registry/config,settings,,,
 databases,/v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name},settings,,,
 databases,/v2/databases/{database_cluster_uuid}/schema-registry/{subject_name},crud,digitalocean_database_kafka_schema_registry,,DatabaseKafkaSchemaRegistry
-databases,/v2/databases/{database_cluster_uuid}/sql_mode,settings,,,
+databases,/v2/databases/{database_cluster_uuid}/sql_mode,settings,digitalocean_database_cluster,,DatabaseCluster;DatabaseEvictionPolicy;DatabaseSqlMode;DatabaseStorageAutoscale
 databases,/v2/databases/{database_cluster_uuid}/topics/{topic_name},crud,digitalocean_database_kafka_topic,,DatabaseKafkaTopic
 databases,/v2/databases/{database_cluster_uuid}/users/{username},crud,digitalocean_database_user,,DatabaseUser
 dedicated-inferences,/v2/dedicated-inferences/{dedicated_inference_id},crud,digitalocean_dedicated_inference,,DedicatedInference

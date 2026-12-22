@@ -73,7 +73,13 @@ overrides:
     digitalocean_reserved_ip: /v2/reserved_ips/{reserved_ip}
     digitalocean_floating_ip: /v2/floating_ips/{floating_ip}
     digitalocean_loadbalancer: /v2/load_balancers/{lb_id}
-    digitalocean_database_cluster: /v2/databases/{database_cluster_uuid}
+    # Terraform keeps these settings on the cluster. Each has its own API
+    # path and can be reconciled independently of the cluster's lifecycle.
+    digitalocean_database_cluster:
+    - /v2/databases/{database_cluster_uuid}
+    - /v2/databases/{database_cluster_uuid}/autoscale
+    - /v2/databases/{database_cluster_uuid}/eviction_policy
+    - /v2/databases/{database_cluster_uuid}/sql_mode
     digitalocean_database_db: /v2/databases/{database_cluster_uuid}/dbs/{database_name}
     digitalocean_database_connection_pool: /v2/databases/{database_cluster_uuid}/pools/{pool_name}
     digitalocean_database_kafka_topic: /v2/databases/{database_cluster_uuid}/topics/{topic_name}
@@ -225,6 +231,16 @@ overrides:
     /v2/microvms/{microvm_id}/urls/{url_id}: MicrovmIngress
     /v2/registries/{registry_name}: ContainerRegistry
     /v2/databases/{database_cluster_uuid}/config: DatabaseConfig
+    /v2/databases/{database_cluster_uuid}/autoscale: DatabaseStorageAutoscale
+    /v2/databases/{database_cluster_uuid}/eviction_policy: DatabaseEvictionPolicy
+    /v2/databases/{database_cluster_uuid}/sql_mode: DatabaseSqlMode
+  # The dedicated autoscale kind manages a storage setting. Reuse its
+  # OpenAPI schema and require it so the object always specifies a setting.
+  extraFields:
+    /v2/databases/{database_cluster_uuid}/autoscale:
+      storage:
+        $ref: "#/components/schemas/databases.models.database_storage_autoscale_params"
+        required: true
   creates:
     /v2/volumes/snapshots/{snapshot_id}: /v2/volumes/{volume_id}/snapshots
     /v2/nfs/access_points/{access_point_id}: /v2/nfs/shares/{share_id}/access_points
@@ -238,6 +254,9 @@ overrides:
   # Reads that answer the object beside other fields, not alone in an
   # envelope named for it.
   envelope:
+    /v2/databases/{database_cluster_uuid}/autoscale:
+      response: autoscale
+      request: ""
     /v2/gen-ai/custom_models/{uuid}:
       response: model
       request: ""
