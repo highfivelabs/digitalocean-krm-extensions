@@ -3226,3 +3226,38 @@ kinds:
   redact:
   - config.credentials
   readiness: fake
+- kind: InsightsLogExportDestination
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightslogexportdestinations
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/log-export/destinations
+  read:
+    method: GET
+    path: /v2/insights/log-export/destinations/{uuid}
+  update:
+    method: PUT
+    path: /v2/insights/log-export/destinations/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/insights/log-export/destinations/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  writeOnly:
+  - headers
+  envelope: destination
+  terraform: []
+  sample:
+    name: Production OTLP collector
+    endpoint: https://otlp.example.com/otlp
+    headers: []
+  serverFields:
+    created_at: '2026-11-20T09:30:00Z'
+    status: {}
+    updated_at: '2026-11-20T09:30:00Z'
+  redact:
+  - headers
+  readiness: fake
