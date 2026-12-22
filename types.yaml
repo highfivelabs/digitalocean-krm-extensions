@@ -3678,3 +3678,94 @@ kinds:
   - audit
   - team_id
   readiness: fake
+- kind: HarnessWorkspace
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnessworkspaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/workspaces
+    headers:
+      Idempotency-Key: "{idempotency_key}"
+  read:
+    method: GET
+    path: /v2/harness-runtime/workspaces/{workspace_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/workspaces/{workspace_id}
+  params:
+  - name: idempotency_key
+    field: idempotency_key
+  id:
+    param: workspace_id
+    from: workspace_id
+  settle:
+    field: state
+    ready:
+    - AVAILABLE
+    - ATTACHED
+    failed:
+    - FAILED
+  envelope: workspace
+  terraform: []
+  sample:
+    idempotency_key: example-idempotency-key
+    size_limit_gib: 10
+    name: example-name
+  serverFields:
+    attached_session_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    bytes_used: 1073741824
+    created_at: '2026-10-27T11:00:00Z'
+    created_by: null
+    last_saved_at: '2026-10-27T12:00:00Z'
+    state: AVAILABLE
+    updated_at: '2026-10-27T11:00:00Z'
+    updated_by: null
+  secretOutputs:
+  - created_by
+  - updated_by
+  redact:
+  - created_by
+  - updated_by
+  readiness: fake
+- kind: HarnessTemplate
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnesstemplates
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/templates
+  read:
+    method: GET
+    path: /v2/harness-runtime/templates/{template_id}
+  update:
+    method: PUT
+    path: /v2/harness-runtime/templates/{template_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/templates/{template_id}
+  id:
+    param: template_id
+    from: template_id
+  createOnly:
+  - name
+  settle:
+    field: status
+    ready:
+    - TEMPLATE_STATUS_READY
+    failed:
+    - TEMPLATE_STATUS_FAILED
+  envelope: template
+  terraform: []
+  sample:
+    name: example-template
+    base_template: sandbox
+    source_oci_ref: registry.example.com/team/runtime:1.0
+  serverFields:
+    created_at: '2026-08-01T12:00:00Z'
+    spec: {}
+    status: TEMPLATE_STATUS_READY
+    updated_at: '2026-08-01T12:05:00Z'
+  readiness: fake
