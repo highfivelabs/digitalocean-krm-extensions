@@ -3932,3 +3932,149 @@ kinds:
   redact:
   - error_message
   readiness: fake
+- kind: AgentModelEvaluationRun
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentmodelevaluationruns
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/model_evaluation_runs
+  read:
+    method: GET
+    path: /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}
+  update:
+    method: PATCH
+    path: /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}
+  id:
+    param: eval_run_uuid
+    from: eval_run_uuid
+  writeOnly:
+  - metric_uuids
+  - source
+  createOnly:
+  - candidate_model_name
+  - candidate_model_source
+  - candidate_model_uuid
+  - dataset_uuid
+  - epochs
+  - eval_preset_uuid
+  - judge_model_uuid
+  - metric_uuids
+  - source
+  - star_metric
+  settle:
+    field: status
+    ready:
+    - MODEL_EVALUATION_RUN_SUCCESSFUL
+    failed:
+    - MODEL_EVALUATION_RUN_FAILED
+    - MODEL_EVALUATION_RUN_CANCELLED
+    - MODEL_EVALUATION_RUN_PARTIALLY_SUCCESSFUL
+  updateID: eval_run_uuid
+  envelope: run
+  terraform: []
+  sample:
+    name: example-evaluation
+    candidate_model_source: CANDIDATE_MODEL_SOURCE_SERVERLESS
+    candidate_model_name: example-model
+    dataset_uuid: 00000000-0000-4000-8000-000000000001
+    metric_uuids:
+    - 00000000-0000-4000-8000-000000000002
+  serverFields:
+    candidate_inference_config: null
+    completed_at: '2023-01-01T00:00:00Z'
+    created_at: '2023-01-01T00:00:00Z'
+    dataset_name: example name
+    error_description: null
+    eval_preset_name: example name
+    judge_model_name: example name
+    metrics: []
+    progress: {}
+    result_summary: {}
+    started_at: '2023-01-01T00:00:00Z'
+    status: MODEL_EVALUATION_RUN_SUCCESSFUL
+  secretOutputs:
+  - candidate_inference_config
+  - error_description
+  redact:
+  - candidate_inference_config
+  - error_description
+  readiness: fake
+- kind: AgentSimulationRun
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentsimulationruns
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/simulation_runs
+  read:
+    method: GET
+    path: /v2/gen-ai/simulation_runs/{run_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/simulation_runs/{run_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/simulation_runs/{run_uuid}
+  id:
+    param: run_uuid
+    from: run_uuid
+  writeOnly:
+  - evaluation_config
+  createOnly:
+  - agent_config
+  - evaluation_config
+  - exploration_budget
+  - judge_model_uuid
+  - max_turns
+  - scenario_set_uuid
+  - user_simulator_model_uuid
+  settle:
+    field: status
+    ready:
+    - SIMULATION_RUN_STATUS_SUCCEEDED
+    failed:
+    - SIMULATION_RUN_STATUS_FAILED
+    - SIMULATION_RUN_STATUS_CANCELLED
+    - SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL
+  updateID: run_uuid
+  envelope: simulation_run
+  terraform: []
+  sample:
+    name: example-simulation
+    scenario_set_uuid: 00000000-0000-4000-8000-000000000002
+    agent_config:
+      agent_uuid: 00000000-0000-4000-8000-000000000001
+  serverFields:
+    created_at: '2023-01-01T00:00:00Z'
+    created_by_user_email: null
+    created_by_user_id: null
+    deleted_at: '2023-01-01T00:00:00Z'
+    episodes_finished: 123
+    evaluation_run_uuid: 123e4567-e89b-12d3-a456-426614174000
+    failure_reason: null
+    judge_model_name: example name
+    result_summary: {}
+    scenario_count: 123
+    status: SIMULATION_RUN_STATUS_SUCCEEDED
+    total_episodes: 123
+    updated_at: '2023-01-01T00:00:00Z'
+    user_simulator_config: {}
+    user_simulator_model_name: example name
+    workflow_uuid: 123e4567-e89b-12d3-a456-426614174000
+  secretOutputs:
+  - created_by_user_email
+  - created_by_user_id
+  - failure_reason
+  - user_simulator_config
+  redact:
+  - created_by_user_email
+  - created_by_user_id
+  - failure_reason
+  - user_simulator_config
+  readiness: fake

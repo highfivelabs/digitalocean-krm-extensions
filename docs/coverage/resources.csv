@@ -45,11 +45,11 @@ gen-ai,/v2/gen-ai/anthropic/keys/{api_key_uuid},crud,,,
 gen-ai,/v2/gen-ai/custom_models/{uuid},crud,digitalocean_agent_platform_custom_model,,CustomModel
 gen-ai,/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid},crud,digitalocean_agent_platform_knowledge_base_data_source,,KnowledgeBaseDataSource
 gen-ai,/v2/gen-ai/knowledge_bases/{uuid},crud,digitalocean_agent_platform_knowledge_base,,KnowledgeBase
-gen-ai,/v2/gen-ai/model_evaluation_runs/{eval_run_uuid},crud,,,
+gen-ai,/v2/gen-ai/model_evaluation_runs/{eval_run_uuid},crud,,,AgentModelEvaluationRun
 gen-ai,/v2/gen-ai/models/routers/{uuid},crud,,,AgentModelRouter
 gen-ai,/v2/gen-ai/openai/keys/{api_key_uuid},crud,digitalocean_agent_platform_openai_api_key,,OpenAIAPIKey
 gen-ai,/v2/gen-ai/scenario_sets/{scenario_set_uuid},crud,,,AgentScenarioSet
-gen-ai,/v2/gen-ai/simulation_runs/{run_uuid},crud,,,
+gen-ai,/v2/gen-ai/simulation_runs/{run_uuid},crud,,,AgentSimulationRun
 gen-ai,/v2/gen-ai/workspaces/{workspace_uuid},crud,,,AgentWorkspace
 gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,
 harness-runtime,/v2/harness-runtime/auth/{provider}/connections/{connection_id},crud,,,

@@ -65,10 +65,12 @@ rules:
   - addonsaasresources
   - agentfunctions
   - agentknowledgebaseattachments
+  - agentmodelevaluationruns
   - agentmodelrouters
   - agentroutes
   - agents
   - agentscenariosets
+  - agentsimulationruns
   - agentworkspaces
   - apps
   - byoipprefixes
@@ -210,10 +212,12 @@ rules:
   - addonsaasresources/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
+  - agentmodelevaluationruns/status
   - agentmodelrouters/status
   - agentroutes/status
   - agents/status
   - agentscenariosets/status
+  - agentsimulationruns/status
   - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
@@ -353,10 +357,12 @@ rules:
   - addonsaasresources/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
+  - agentmodelevaluationruns/finalizers
   - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
   - agentscenariosets/finalizers
+  - agentsimulationruns/finalizers
   - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers

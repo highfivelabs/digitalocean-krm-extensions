@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/model_evaluation_runs",
+      "body": "{\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"metric_uuids\":[\"00000000-0000-4000-8000-000000000002\"],\"name\":\"example-evaluation\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":270000066,\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"example-evaluation\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":270000066,\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"example-evaluation\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":270000066,\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"example-evaluation\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "body": "{\"eval_run_uuid\":\"270000066\",\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":\"270000066\",\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"changed-name\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":\"270000066\",\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"changed-name\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "body": "{\"eval_run_uuid\":\"270000066\",\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":\"270000066\",\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"hfl-live-drift\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":\"270000066\",\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"hfl-live-drift\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "body": "{\"eval_run_uuid\":\"270000066\",\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":\"270000066\",\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"changed-name\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"run\":{\"candidate_inference_config\":null,\"candidate_model_name\":\"example-model\",\"candidate_model_source\":\"CANDIDATE_MODEL_SOURCE_SERVERLESS\",\"completed_at\":\"2023-01-01T00:00:00Z\",\"created_at\":\"2023-01-01T00:00:00Z\",\"dataset_name\":\"example name\",\"dataset_uuid\":\"00000000-0000-4000-8000-000000000001\",\"error_description\":null,\"eval_preset_name\":\"example name\",\"eval_run_uuid\":\"270000066\",\"judge_model_name\":\"example name\",\"metrics\":[],\"name\":\"changed-name\",\"progress\":{},\"result_summary\":{},\"started_at\":\"2023-01-01T00:00:00Z\",\"status\":\"MODEL_EVALUATION_RUN_SUCCESSFUL\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/model_evaluation_runs/270000066",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -81,7 +81,18 @@ overrides:
     /v2/add-ons/saas/{resource_uuid}: AddonSaasResource
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: AgentScenarioSet
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: HarnessCheckpoint
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: AgentModelEvaluationRun
+    /v2/gen-ai/simulation_runs/{run_uuid}: AgentSimulationRun
   fakeServerFields:
+    /v2/gen-ai/simulation_runs/{run_uuid}:
+      status: SIMULATION_RUN_STATUS_SUCCEEDED
+      created_by_user_email: null
+      created_by_user_id: null
+      failure_reason: null
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}:
+      status: MODEL_EVALUATION_RUN_SUCCESSFUL
+      candidate_inference_config: null
+      error_description: null
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}:
       status: READY
       error_message: null
@@ -116,6 +127,17 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/gen-ai/simulation_runs/{run_uuid}:
+      name: {type: string, required: true, example: example-simulation}
+      scenario_set_uuid: {type: string, required: true, example: 00000000-0000-4000-8000-000000000002}
+      agent_config: {$ref: '#/components/schemas/gen-ai.definitions.apiCandidateAgentConfig', required: true}
+      user_simulator_config: {type: object, readOnly: true}
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}:
+      name: {type: string, required: true, example: example-evaluation}
+      candidate_inference_config: {type: object, readOnly: true}
+      save_as_preset: {type: boolean, readOnly: true}
+      preset_name: {type: string, readOnly: true}
+      preset_save_sections: {type: array, readOnly: true}
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
       name: {type: string, required: true, example: example-scenarios}
     /v2/add-ons/saas/{resource_uuid}:
@@ -187,6 +209,8 @@ overrides:
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
+    /v2/gen-ai/simulation_runs/{run_uuid}: [agent_config, evaluation_config, exploration_budget, judge_model_uuid, max_turns, scenario_set_uuid, user_simulator_model_uuid]
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_model_name, candidate_model_source, candidate_model_uuid, dataset_uuid, epochs, eval_preset_uuid, judge_model_uuid, metric_uuids, source, star_metric]
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: [scenarios, file_upload_scenario_set]
     /v2/add-ons/saas/{resource_uuid}: [app_slug, plan_slug, metadata, linked_droplet_id, fleet_uuid]
     /v2/harness-runtime/templates/{template_id}: [name]
@@ -201,6 +225,13 @@ overrides:
   specVariants:
   - /v2/insights/notification-channels/{id}
   fakeSample:
+    /v2/gen-ai/simulation_runs/{run_uuid}:
+      agent_config: {agent_uuid: 00000000-0000-4000-8000-000000000001}
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}:
+      candidate_model_source: CANDIDATE_MODEL_SOURCE_SERVERLESS
+      candidate_model_name: example-model
+      dataset_uuid: 00000000-0000-4000-8000-000000000001
+      metric_uuids: [00000000-0000-4000-8000-000000000002]
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
       scenarios:
       - name: Example task
@@ -211,6 +242,14 @@ overrides:
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
   specValidations:
+    /v2/gen-ai/simulation_runs/{run_uuid}:
+    - rule: has(self.agent_config) && (has(self.agent_config.agent_uuid) || has(self.agent_config.agent_deployment_uuid))
+      message: Supply a candidate agent or its deployment UUID.
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}:
+    - rule: has(self.dataset_uuid) || has(self.eval_preset_uuid)
+      message: Supply a dataset or an existing evaluation preset.
+    - rule: has(self.candidate_model_uuid) || has(self.candidate_model_name)
+      message: Supply a candidate model UUID or name.
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
     - rule: "(has(self.scenarios) && size(self.scenarios) > 0) != has(self.file_upload_scenario_set)"
       message: Supply either a nonempty scenario array or an uploaded scenario file.
@@ -406,6 +445,8 @@ overrides:
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
   settle:
+    /v2/gen-ai/simulation_runs/{run_uuid}: {field: status, ready: [SIMULATION_RUN_STATUS_SUCCEEDED], failed: [SIMULATION_RUN_STATUS_FAILED, SIMULATION_RUN_STATUS_CANCELLED, SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL]}
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: {field: status, ready: [MODEL_EVALUATION_RUN_SUCCESSFUL], failed: [MODEL_EVALUATION_RUN_FAILED, MODEL_EVALUATION_RUN_CANCELLED, MODEL_EVALUATION_RUN_PARTIALLY_SUCCESSFUL]}
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: {field: status, ready: [READY], failed: [FAILED]}
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: {field: status, ready: [SCENARIO_SET_STATUS_READY], failed: [SCENARIO_SET_STATUS_FAILED, SCENARIO_SET_STATUS_CANCELLED]}
     /v2/add-ons/saas/{resource_uuid}: {field: state, ready: [provisioned], failed: [provisioning-failed, deprovisioning-failed]}
@@ -479,6 +520,8 @@ overrides:
   # Reads that answer the object beside other fields, not alone in an
   # envelope named for it.
   envelope:
+    /v2/gen-ai/simulation_runs/{run_uuid}: {response: simulation_run, request: ""}
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: {response: run, request: ""}
     /v2/action-gateway/mcp-servers/{server_ref}/tools: {response: "", request: ""}
     /v2/action-gateway/output-views/{view_id}: {response: view, request: ""}
     /v2/databases/{database_cluster_uuid}/autoscale:
@@ -509,6 +552,8 @@ overrides:
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   updateID:
+    /v2/gen-ai/simulation_runs/{run_uuid}: run_uuid
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: eval_run_uuid
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
     /v2/gen-ai/workspaces/{workspace_uuid}: workspace_uuid
     /v2/gen-ai/models/routers/{uuid}: uuid
@@ -519,6 +564,8 @@ overrides:
     /v2/harness-runtime/workspaces/{workspace_id}:
       create: {Idempotency-Key: "{idempotency_key}"}
   idFrom:
+    /v2/gen-ai/simulation_runs/{run_uuid}: run_uuid
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: eval_run_uuid
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: checkpoint_id
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
     /v2/add-ons/saas/{resource_uuid}: uuid
@@ -559,6 +606,8 @@ overrides:
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/gen-ai/simulation_runs/{run_uuid}: [created_by_user_email, created_by_user_id, failure_reason, user_simulator_config]
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_inference_config, error_description]
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
     /v2/add-ons/saas/{resource_uuid}: [metadata, sso_url, message]
     /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
@@ -570,6 +619,8 @@ overrides:
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/gen-ai/simulation_runs/{run_uuid}: [created_by_user_email, created_by_user_id, failure_reason, user_simulator_config]
+    /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_inference_config, error_description]
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
     /v2/add-ons/saas/{resource_uuid}: [sso_url, message]
     /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
