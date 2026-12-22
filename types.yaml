@@ -3605,3 +3605,62 @@ kinds:
   - metadata
   - sso_url
   readiness: fake
+- kind: AgentScenarioSet
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentscenariosets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/scenario_sets
+  read:
+    method: GET
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  id:
+    param: scenario_set_uuid
+    from: scenario_set_uuid
+  writeOnly:
+  - file_upload_scenario_set
+  - scenarios
+  createOnly:
+  - file_upload_scenario_set
+  - scenarios
+  settle:
+    field: status
+    ready:
+    - SCENARIO_SET_STATUS_READY
+    failed:
+    - SCENARIO_SET_STATUS_FAILED
+    - SCENARIO_SET_STATUS_CANCELLED
+  updateID: scenario_set_uuid
+  envelope: scenario_set
+  terraform: []
+  sample:
+    name: example-scenarios
+    scenarios:
+    - name: Example task
+      description: Ask for the status of a test deployment.
+  serverFields:
+    bucket_name: example name
+    bucket_region: example string
+    created_at: '2023-01-01T00:00:00Z'
+    deleted_at: '2023-01-01T00:00:00Z'
+    description: example string
+    failure_reason: example string
+    generator_model_uuid: 123e4567-e89b-12d3-a456-426614174000
+    library_scenario_uuid: 123e4567-e89b-12d3-a456-426614174000
+    scenario_count: 123
+    source_export_id: 123e4567-e89b-12d3-a456-426614174000
+    source_goal_description: example string
+    source_kind: SCENARIO_SET_SOURCE_KIND_UNSPECIFIED
+    spaces_key: example string
+    status: SCENARIO_SET_STATUS_READY
+    updated_at: '2023-01-01T00:00:00Z'
+    workflow_uuid: 123e4567-e89b-12d3-a456-426614174000
+  readiness: fake
