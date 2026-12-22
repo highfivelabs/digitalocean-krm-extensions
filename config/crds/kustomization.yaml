@@ -57,6 +57,7 @@ resources:
 - floating.digitalocean.hfl.dev_floatingips.yaml
 - function.digitalocean.hfl.dev_functionnamespaces.yaml
 - function.digitalocean.hfl.dev_functiontriggers.yaml
+- harness.digitalocean.hfl.dev_harnesscheckpoints.yaml
 - harness.digitalocean.hfl.dev_harnesstemplates.yaml
 - harness.digitalocean.hfl.dev_harnessworkspaces.yaml
 - insights.digitalocean.hfl.dev_insightsalertrules.yaml

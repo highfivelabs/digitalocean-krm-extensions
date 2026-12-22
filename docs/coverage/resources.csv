@@ -55,7 +55,7 @@ gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,
 harness-runtime,/v2/harness-runtime/auth/{provider}/connections/{connection_id},crud,,,
 harness-runtime,/v2/harness-runtime/configs/{config_id},crud,,,
 harness-runtime,/v2/harness-runtime/sessions/{session_id},crud,,,
-harness-runtime,/v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id},crud,,,
+harness-runtime,/v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id},crud,,,HarnessCheckpoint
 harness-runtime,/v2/harness-runtime/templates/{template_id},crud,,,HarnessTemplate
 harness-runtime,/v2/harness-runtime/triggers/{trigger_id},crud,,,
 harness-runtime,/v2/harness-runtime/workspaces/{workspace_id},crud,,,HarnessWorkspace
