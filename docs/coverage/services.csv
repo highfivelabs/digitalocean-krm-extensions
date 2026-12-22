@@ -28,7 +28,7 @@ registries,1,0,1,100.0
 reserved_ips,1,0,1,100.0
 reserved_ipv6,1,0,1,100.0
 sandboxes,2,0,0,0.0
-security,1,0,0,0.0
+security,1,0,1,100.0
 spaces,1,0,1,100.0
 tags,1,0,1,100.0
 uptime,2,0,2,100.0

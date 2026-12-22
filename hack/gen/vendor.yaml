@@ -64,6 +64,7 @@ overrides:
   - /<upload_url>
   # OpenAPI resources with no Terraform equivalent at the provider pin.
   apiOnly:
+    /v2/security/secrets/{secret}: SecuritySecret
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: VpcSubnet
     /v2/databases/{database_cluster_uuid}/schema-registry/config: DatabaseKafkaSchemaRegistryConfig
     /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}: DatabaseKafkaSchemaRegistrySubjectConfig
@@ -75,6 +76,8 @@ overrides:
     /v2/insights/dashboards/{uuid}: InsightsDashboard
     /v2/databases/metrics/credentials: DatabaseMetricsCredentials
   fakeServerFields:
+    /v2/security/secrets/{secret}:
+      delete_requested_at: null
     /v2/databases/metrics/credentials:
       credentials:
         basic_auth_username: rehearsal-user
@@ -88,6 +91,9 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/security/secrets/{secret}:
+      values: {type: object, readOnly: true}
+      version: {type: integer, readOnly: true}
     /v2/databases/metrics/credentials:
       # Resolved through dotted Secret references instead of inline spec fields.
       credentials: {type: object, readOnly: true}
@@ -100,8 +106,25 @@ overrides:
       # This kind edits the current default project's metadata.
       is_default: {type: boolean, readOnly: true}
   createOnly:
+    /v2/security/secrets/{secret}: [name, region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
+  readQuery:
+    /v2/security/secrets/{secret}: {region: "{region}"}
+  deleteQuery:
+    /v2/security/secrets/{secret}: {region: "{region}"}
+  specValidations:
+    /v2/security/secrets/{secret}:
+    - rule: has(self.name) && has(self.region)
+      message: Set both name and region directly.
+    - rule: self.name == oldSelf.name && self.region == oldSelf.region
+      message: The name and region identify the existing secret and are immutable.
+    - rule: "!has(self.fieldRefs) || size(self.fieldRefs) == 0"
+      message: Use a Secret reference for values.
+    - rule: "has(self.secretRefs) && size(self.secretRefs) == 1 && 'values' in self.secretRefs"
+      message: Set secretRefs.values to a Secret key containing a JSON object of string values.
+  carry:
+    /v2/security/secrets/{secret}: [region, version]
   map:
     digitalocean_agent_platform_agent: /v2/gen-ai/agents/{uuid}
     digitalocean_agent_platform_custom_model: /v2/gen-ai/custom_models/{uuid}
@@ -254,6 +277,7 @@ overrides:
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   idFrom:
+    /v2/security/secrets/{secret}: name
     /v2/insights/dashboards/{uuid}: uuid
     /v2/functions/namespaces/{namespace_id}: namespace
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: name
@@ -277,8 +301,10 @@ overrides:
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
   redact:
+    /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/security/secrets/{secret}: [values]
     /v2/databases/metrics/credentials: [credentials.basic_auth_username, credentials.basic_auth_password]
     /v2/functions/namespaces/{namespace_id}: [key]
     # An agent's reads carry its API keys, and its functions' and routes'

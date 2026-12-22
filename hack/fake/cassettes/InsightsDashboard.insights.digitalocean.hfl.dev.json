@@ -11,82 +11,82 @@
       "body": "{\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"{\\\"kind\\\":\\\"Dashboard\\\",\\\"apiVersion\\\":\\\"perses.dev/v1alpha1\\\",\\\"spec\\\":{\\\"display\\\":{\\\"name\\\":\\\"Example dashboard\\\"},\\\"duration\\\":\\\"1h\\\",\\\"variables\\\":[],\\\"layouts\\\":[],\\\"panels\\\":{}}}\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "body": "{\"spec\":\"changed-spec\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "body": "{\"spec\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"hfl-live-drift\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"hfl-live-drift\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"hfl-live-drift\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"hfl-live-drift\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "PUT",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "body": "{\"spec\":\"changed-spec\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000053}}\n"
+      "response": "{\"dashboard\":{\"created_at\":\"2026-10-29T10:21:44Z\",\"description\":\"System health example\",\"name\":\"Example dashboard\",\"spec\":\"changed-spec\",\"updated_at\":\"2026-10-29T10:21:44Z\",\"uuid\":270000054}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v2/insights/dashboards/270000053",
+      "path": "/v2/insights/dashboards/270000054",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
