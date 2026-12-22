@@ -23,7 +23,7 @@ microvms,4,0,3,75.0
 monitoring,3,0,1,33.3
 nfs,2,0,2,100.0
 partner_network_connect,1,0,1,100.0
-projects,2,0,1,50.0
+projects,2,0,2,100.0
 registries,1,0,1,100.0
 reserved_ips,1,0,1,100.0
 reserved_ipv6,1,0,1,100.0

@@ -78,7 +78,7 @@ monitoring,/v2/monitoring/sinks/{sink_uuid},crud,,,
 nfs,/v2/nfs/access_points/{access_point_id},crud,digitalocean_nfs_access_point,,NfsAccessPoint
 nfs,/v2/nfs/{nfs_id},crud,digitalocean_nfs,,Nfs;NfsAttachment
 partner_network_connect,/v2/partner_network_connect/attachments/{pa_id},crud,digitalocean_partner_attachment,,PartnerAttachment
-projects,/v2/projects/default,settings,,,
+projects,/v2/projects/default,settings,,,ProjectDefault
 projects,/v2/projects/{project_id},crud,digitalocean_project,,Project
 registries,/v2/registries/{registry_name},crud,digitalocean_container_registries;digitalocean_container_registry,,ContainerRegistry
 reserved_ips,/v2/reserved_ips/{reserved_ip},crud,digitalocean_reserved_ip,,ReservedIp;ReservedIpAssignment

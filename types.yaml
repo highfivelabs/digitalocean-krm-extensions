@@ -2938,3 +2938,25 @@ kinds:
   serverFields:
     subject_name: example-subject-name
   readiness: fake
+- kind: ProjectDefault
+  group: project.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: projectdefaults
+  shape: settings
+  read:
+    method: GET
+    path: /v2/projects/default
+  update:
+    method: PATCH
+    path: /v2/projects/default
+  envelope: project
+  terraform: []
+  sample:
+    name: example-name
+  serverFields:
+    created_at: '2018-09-27T20:10:35Z'
+    is_default: false
+    owner_id: 258992
+    owner_uuid: 99525febec065ca37b2ffe4f852fd2b2581895e7
+    updated_at: '2018-09-27T20:10:35Z'
+  readiness: fake
