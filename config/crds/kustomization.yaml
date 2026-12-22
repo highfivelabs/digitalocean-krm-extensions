@@ -47,6 +47,7 @@ resources:
 - function.digitalocean.hfl.dev_functiontriggers.yaml
 - insights.digitalocean.hfl.dev_insightsalertrules.yaml
 - insights.digitalocean.hfl.dev_insightsdashboards.yaml
+- insights.digitalocean.hfl.dev_insightslogexportpolicies.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebasedatasources.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebases.yaml
 - kubernetes.digitalocean.hfl.dev_kubernetesclusters.yaml

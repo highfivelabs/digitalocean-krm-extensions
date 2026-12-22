@@ -95,6 +95,7 @@ rules:
   - functiontriggers
   - insightsalertrules
   - insightsdashboards
+  - insightslogexportpolicies
   - knowledgebasedatasources
   - knowledgebases
   - kubernetesclusters
@@ -217,6 +218,7 @@ rules:
   - functiontriggers/status
   - insightsalertrules/status
   - insightsdashboards/status
+  - insightslogexportpolicies/status
   - knowledgebasedatasources/status
   - knowledgebases/status
   - kubernetesclusters/status
@@ -337,6 +339,7 @@ rules:
   - functiontriggers/finalizers
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
+  - insightslogexportpolicies/finalizers
   - knowledgebasedatasources/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers

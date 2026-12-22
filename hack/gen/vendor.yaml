@@ -73,6 +73,7 @@ overrides:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: FunctionTrigger
     /v2/insights/alert-rules/{id}: InsightsAlertRule
     /v2/insights/dashboards/{uuid}: InsightsDashboard
+    /v2/insights/log-export/policies/{uuid}: InsightsLogExportPolicy
   fakeServerFields:
     /v2/functions/namespaces/{namespace_id}:
       api_host: https://functions.example.com
@@ -92,6 +93,7 @@ overrides:
       # This kind edits the current default project's metadata.
       is_default: {type: boolean, readOnly: true}
   createOnly:
+    /v2/insights/log-export/policies/{uuid}: [region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
   map:
