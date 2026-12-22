@@ -157,6 +157,7 @@ spec:
 | `vpc.digitalocean.hfl.dev/v1alpha1` `Vpc` | `digitalocean_vpc` | crud | `GET /v2/vpcs/{vpc_id}` |
 | `vpc.digitalocean.hfl.dev/v1alpha1` `VpcNatGateway` | `digitalocean_vpc_nat_gateway` | crud | `GET /v2/vpc_nat_gateways/{id}` |
 | `vpc.digitalocean.hfl.dev/v1alpha1` `VpcPeering` | `digitalocean_vpc_peering` | crud | `GET /v2/vpc_peerings/{vpc_peering_id}` |
+| `vpc.digitalocean.hfl.dev/v1alpha1` `VpcSubnet` | | crud | `GET /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}` |
 
 ## Not covered
 

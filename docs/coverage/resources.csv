@@ -96,4 +96,4 @@ volumes,/v2/volumes/{volume_id},crud,digitalocean_volume,,Volume;VolumeAttachmen
 vpc_nat_gateways,/v2/vpc_nat_gateways/{id},crud,digitalocean_vpc_nat_gateway,,VpcNatGateway
 vpc_peerings,/v2/vpc_peerings/{vpc_peering_id},crud,digitalocean_vpc_peering,,VpcPeering
 vpcs,/v2/vpcs/{vpc_id},crud,digitalocean_vpc,,Vpc
-vpcs,/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid},crud,,,
+vpcs,/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid},crud,,,VpcSubnet

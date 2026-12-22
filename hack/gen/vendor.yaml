@@ -62,6 +62,11 @@ overrides:
   - /code
   - /api/
   - /<upload_url>
+  # OpenAPI resources with no Terraform equivalent at the provider pin.
+  apiOnly:
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: VpcSubnet
+  createOnly:
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
   map:
     digitalocean_agent_platform_agent: /v2/gen-ai/agents/{uuid}
     digitalocean_agent_platform_custom_model: /v2/gen-ai/custom_models/{uuid}

@@ -2857,3 +2857,41 @@ kinds:
     droplet_id: 3164444
     region: nyc1
   readiness: fake
+- kind: VpcSubnet
+  group: vpc.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: vpcsubnets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/vpcs/{vpc_uuid}/subnets
+  read:
+    method: GET
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}
+  update:
+    method: PATCH
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}
+  delete:
+    method: DELETE
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}
+  params:
+  - name: vpc_uuid
+    field: vpcUuid
+  id:
+    param: subnet_uuid
+    from: id
+  createOnly:
+  - ip_range
+  envelope: vpc_subnet
+  terraform: []
+  sample:
+    vpcUuid: example-vpc-uuid
+    name: new-subnet
+  serverFields:
+    created_at: '2024-01-01T12:00:00Z'
+    default: true
+    meta: {}
+    region: nyc3
+    type: REGULAR
+    urn: do:vpc_subnet:4de7ac8b-495b-4884-9a69-1050c6793cd6
+  readiness: fake
