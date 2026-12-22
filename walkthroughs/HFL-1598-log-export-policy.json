@@ -1,0 +1,42 @@
+{
+  "summary": "Manage an Insights policy that links DigitalOcean logs to an existing export destination.",
+  "primer": {
+    "question": "How can a platform operator select which DigitalOcean logs are sent to an existing export destination?",
+    "use_cases": [
+      {
+        "name": "Ship selected logs",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "InsightsLogExportPolicy"
+        ],
+        "decided": [
+          "A policy names a destination and the DigitalOcean resources whose logs it sends."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Keep log export policies independent of destination configuration",
+      "rationale": "The Insights API gives policies a separate lifecycle. A policy owns its filters and enabled flag. It references a pre-existing destination by ID and sets a region when it is created. Require an explicit resource list because an omitted list can expand forwarding to the whole region. An explicit empty list selects the whole region.",
+      "example": "A platform operator creates a policy for one Droplet in nyc1. Changing its enabled flag updates the policy while retaining the destination.",
+      "eli5": "The policy tells DigitalOcean which logs to send to an address that is already set up.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Forward logs for one Droplet",
+          "code": "apiVersion: insights.digitalocean.hfl.dev/v1alpha1\nkind: InsightsLogExportPolicy\nmetadata:\n  name: app-logs\nspec:\n  name: app-logs\n  region: nyc1\n  destination_uuid: 00000000-0000-4000-8000-000000000001\n  resource_urns:\n    - do:droplet:123456\n  enabled: true"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "A policy sends logs to the chosen destination when enabled. Confirm the destination and resource selection before enabling it.",
+    "The manager gains RBAC for the new kind. The DigitalOcean token needs its existing Insights access."
+  ],
+  "questions": []
+}

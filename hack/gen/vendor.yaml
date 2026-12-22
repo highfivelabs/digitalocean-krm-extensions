@@ -84,6 +84,7 @@ overrides:
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: AgentModelEvaluationRun
     /v2/gen-ai/simulation_runs/{run_uuid}: AgentSimulationRun
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: AgentAnthropicApiKey
+    /v2/insights/log-export/policies/{uuid}: InsightsLogExportPolicy
   fakeServerFields:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
       created_by: null
@@ -205,6 +206,13 @@ overrides:
     /v2/databases/metrics/credentials:
       # Resolved through dotted Secret references instead of inline spec fields.
       credentials: {type: object, readOnly: true}
+    /v2/insights/log-export/policies/{uuid}:
+      # Explicit empty means all resource URNs in the region.
+      resource_urns:
+        type: array
+        items: {type: string}
+        required: true
+        example: [do:droplet:123456]
     /v2/insights/dashboards/{uuid}:
       spec:
         type: string
@@ -223,6 +231,7 @@ overrides:
     /v2/harness-runtime/templates/{template_id}: [name]
     /v2/gen-ai/agents/{uuid}: [workspace_uuid]
     /v2/security/secrets/{secret}: [name, region]
+    /v2/insights/log-export/policies/{uuid}: [region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
   readQuery:
