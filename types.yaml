@@ -3058,3 +3058,69 @@ kinds:
     scheduled_runs: {}
     updated_at: '2022-11-11T04:16:45Z'
   readiness: fake
+- kind: InsightsAlertRule
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightsalertrules
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/alert-rules
+  read:
+    method: GET
+    path: /v2/insights/alert-rules/{id}
+  update:
+    method: PUT
+    path: /v2/insights/alert-rules/{id}
+  delete:
+    method: DELETE
+    path: /v2/insights/alert-rules/{id}
+  id:
+    param: id
+    from: id
+  compare:
+    spec.notification_channels: unordered
+  envelope: alert_rule
+  terraform: []
+  sample:
+    spec:
+      name: High CPU
+      notification_channels: []
+      query:
+        metric: do.droplets.cpu_utilization
+      thresholds:
+        operator: THRESHOLD_OPERATOR_GREATER_THAN
+  serverFields:
+    created_at: '2026-09-03T10:00:00Z'
+    updated_at: '2026-09-03T10:00:00Z'
+  readiness: fake
+- kind: InsightsDashboard
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightsdashboards
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/dashboards
+  read:
+    method: GET
+    path: /v2/insights/dashboards/{uuid}
+  update:
+    method: PUT
+    path: /v2/insights/dashboards/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/insights/dashboards/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  envelope: dashboard
+  terraform: []
+  sample:
+    spec: "{\"kind\":\"Dashboard\",\"apiVersion\":\"perses.dev/v1alpha1\",\"spec\":{\"display\":{\"name\":\"Example dashboard\"},\"duration\":\"1h\",\"variables\":[],\"layouts\":[],\"panels\":{}}}"
+  serverFields:
+    created_at: '2026-10-29T10:21:44Z'
+    description: System health example
+    name: Example dashboard
+    updated_at: '2026-10-29T10:21:44Z'
+  readiness: fake
