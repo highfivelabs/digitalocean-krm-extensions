@@ -226,6 +226,8 @@ kinds:
   - open_ai_key_uuid
   - router_preset_slug
   - workspace_uuid
+  createOnly:
+  - workspace_uuid
   envelope: agent
   terraform:
   - digitalocean_agent_platform_agent
@@ -3535,4 +3537,81 @@ kinds:
   - webhook.headers
   - webhook.signature.secret
   - webhook.url
+  readiness: fake
+- kind: AgentWorkspace
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentworkspaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/workspaces
+  read:
+    method: GET
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  id:
+    param: workspace_uuid
+    from: uuid
+  updateID: workspace_uuid
+  envelope: workspace
+  terraform: []
+  sample:
+    name: Example workspace
+  serverFields:
+    agents: []
+    created_at: '2023-01-01T00:00:00Z'
+    created_by: null
+    created_by_email: null
+    deleted_at: '2023-01-01T00:00:00Z'
+    evaluation_test_cases: []
+    updated_at: '2023-01-01T00:00:00Z'
+  secretOutputs:
+  - agents
+  - created_by
+  - created_by_email
+  - evaluation_test_cases
+  redact:
+  - agents
+  - created_by
+  - created_by_email
+  - evaluation_test_cases
+  readiness: fake
+- kind: AgentModelRouter
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentmodelrouters
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/models/routers
+  read:
+    method: GET
+    path: /v2/gen-ai/models/routers/{uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/models/routers/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/models/routers/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  updateID: uuid
+  envelope: model_router
+  terraform: []
+  sample:
+    name: example-router
+    fallback_models:
+    - example-model
+  serverFields:
+    config: {}
+    created_at: '2023-01-01T00:00:00Z'
+    regions: []
+    updated_at: '2023-01-01T00:00:00Z'
   readiness: fake
