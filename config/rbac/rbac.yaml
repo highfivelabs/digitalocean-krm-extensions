@@ -60,8 +60,10 @@ rules:
   - actiongatewaytoolbelts
   - agentfunctions
   - agentknowledgebaseattachments
+  - agentmodelrouters
   - agentroutes
   - agents
+  - agentworkspaces
   - apps
   - byoipprefixes
   - cdns
@@ -189,8 +191,10 @@ rules:
   - actiongatewaytoolbelts/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
+  - agentmodelrouters/status
   - agentroutes/status
   - agents/status
+  - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
   - cdns/status
@@ -316,8 +320,10 @@ rules:
   - actiongatewaytoolbelts/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
+  - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
+  - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
   - cdns/finalizers

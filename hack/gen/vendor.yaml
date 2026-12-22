@@ -78,7 +78,12 @@ overrides:
     /v2/monitoring/sinks/destinations/{destination_uuid}: MonitoringSinkDestination
     /v2/insights/log-export/destinations/{uuid}: InsightsLogExportDestination
     /v2/insights/notification-channels/{id}: InsightsNotificationChannel
+    /v2/gen-ai/workspaces/{workspace_uuid}: AgentWorkspace
+    /v2/gen-ai/models/routers/{uuid}: AgentModelRouter
   fakeServerFields:
+    /v2/gen-ai/workspaces/{workspace_uuid}:
+      created_by: null
+      created_by_email: null
     /v2/security/secrets/{secret}:
       delete_requested_at: null
       # The fake create already returns name. The focused test covers the GET secret field.
@@ -96,6 +101,17 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/gen-ai/workspaces/{workspace_uuid}:
+      name: {type: string, required: true, example: Example workspace}
+      agent_uuids: {type: array, readOnly: true}
+    /v2/gen-ai/models/routers/{uuid}:
+      name: {type: string, required: true, example: example-router}
+      fallback_models:
+        type: array
+        required: true
+        items: {type: string}
+        example: [example-model]
+      regions: {type: array, readOnly: true}
     /v2/insights/notification-channels/{id}:
       slack:
         allOf:
@@ -148,6 +164,7 @@ overrides:
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
+    /v2/gen-ai/agents/{uuid}: [workspace_uuid]
     /v2/security/secrets/{secret}: [name, region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
@@ -158,9 +175,13 @@ overrides:
   specVariants:
   - /v2/insights/notification-channels/{id}
   fakeSample:
+    /v2/gen-ai/models/routers/{uuid}: {fallback_models: [example-model]}
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
   specValidations:
+    /v2/gen-ai/models/routers/{uuid}:
+    - rule: has(self.fallback_models) && size(self.fallback_models) > 0
+      message: Supply at least one fallback model. The list order sets failover priority.
     /v2/insights/notification-channels/{id}:
     - rule: "(has(self.email) ? 1 : 0) + (has(self.slack) ? 1 : 0) + (has(self.webhook) ? 1 : 0) == 1"
       message: Configure exactly one of email, slack or webhook.
@@ -346,7 +367,11 @@ overrides:
       request: ""
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
+  updateID:
+    /v2/gen-ai/workspaces/{workspace_uuid}: workspace_uuid
+    /v2/gen-ai/models/routers/{uuid}: uuid
   idFrom:
+    /v2/gen-ai/workspaces/{workspace_uuid}: uuid
     /v2/security/secrets/{secret}: name
     /v2/insights/dashboards/{uuid}: uuid
     /v2/functions/namespaces/{namespace_id}: namespace
@@ -370,17 +395,21 @@ overrides:
     /v2/tags/{tag_id}: name
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
+  readable:
+    /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
   writeOnly:
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials.username, config.credentials.password]
     /v2/security/secrets/{secret}: [values]
