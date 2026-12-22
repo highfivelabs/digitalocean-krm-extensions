@@ -1,0 +1,37 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -1273,6 +1273,8 @@
+     states = ov.get("states") or {}
+     states_used = set()
+     create_body_used = set()
++    omit_create = ov.get("omitOnCreate") or {}
++    omit_create_used = set()
+     vendor, suffix = cfg["vendor"], cfg["groupSuffix"]
+     env_cfg = cfg.get("envelope") or {}
+     spec_query = query_from_spec(cfg.get("queryFromSpec"))
+@@ -1636,6 +1638,15 @@
+                         sys.exit(f"overrides.createBody: {item}: no param fills {{{ph_}}}")
+                 desc["create"]["body"] = copy.deepcopy(r["createBody"])
+                 create_body_used.add(item)
++            if item in omit_create:
++                # A field returned with the resource can have its own write
++                # endpoint, even when create reuses the response schema.
++                omit = set(omit_create[item])
++                missing = omit - set(bprops)
++                if missing or r.get("createBody") or body_env or free_body:
++                    sys.exit(f"overrides.omitOnCreate: {item} needs named fields in a plain create body: {', '.join(sorted(missing))}")
++                desc["create"]["request"] = {f: "{" + f + "}" for f in bprops if f not in omit}
++                omit_create_used.add(item)
+             if item in create_query:
+                 # A create that does more than make the item unless told not
+                 # to (Okta activates a new user, and emails it, unless
+@@ -2151,6 +2162,9 @@
+     unused = sorted(set(any_value) - any_value_used)
+     if unused:
+         sys.exit(f"overrides.anyValue: no generated kind matched {', '.join(unused)}")
++    unused = sorted(set(omit_create) - omit_create_used)
++    if unused:
++        sys.exit(f"overrides.omitOnCreate: no generated create at {', '.join(unused)}")
+     unused = sorted(set(create_query) - create_query_used)
+     if unused:
+         sys.exit(f"overrides.createQuery: no generated kind creates {', '.join(unused)}")
