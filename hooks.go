@@ -15,6 +15,7 @@ import (
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
+	"MonitoringSinkDestination":  {redactManagedAPIErrors},
 	"SecuritySecret":             {prepareSecuritySecret},
 	"DatabaseHostnameConfig":     {normalizeDatabaseServiceNames},
 	"InsightsDashboard":          {normalizeInsightsDashboard},
