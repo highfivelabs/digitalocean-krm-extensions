@@ -10,9 +10,9 @@ endpoints, container registries, certificates, SSH keys, tags, projects,
 uptime checks and alerts, and monitoring alerts. DigitalOcean publishes no
 Kubernetes operator for these.
 
-By the numbers: `digitalocean/digitalocean` 2.109.0 (19,057,130 downloads)
-has 87 resources. This repository adds **74 kinds** standing in for **78 of
-87 (90%)** of them. The other nine are in "Not covered" below.
+The [generated kind report](zz_generated.report.md) lists this repository's
+kinds and Terraform equivalents. The [API coverage report](docs/coverage/README.md)
+tracks coverage against the pinned OpenAPI spec.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
