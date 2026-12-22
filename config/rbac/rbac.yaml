@@ -65,6 +65,8 @@ rules:
   - containerregistries
   - customimages
   - custommodels
+  - databaseadvancedmysqlconfigs
+  - databaseadvancedpostgresqlconfigs
   - databaseclusters
   - databaseconfigs
   - databaseconnectionpools
@@ -179,6 +181,8 @@ rules:
   - containerregistries/status
   - customimages/status
   - custommodels/status
+  - databaseadvancedmysqlconfigs/status
+  - databaseadvancedpostgresqlconfigs/status
   - databaseclusters/status
   - databaseconfigs/status
   - databaseconnectionpools/status
@@ -291,6 +295,8 @@ rules:
   - containerregistries/finalizers
   - customimages/finalizers
   - custommodels/finalizers
+  - databaseadvancedmysqlconfigs/finalizers
+  - databaseadvancedpostgresqlconfigs/finalizers
   - databaseclusters/finalizers
   - databaseconfigs/finalizers
   - databaseconnectionpools/finalizers

@@ -19,7 +19,9 @@ var kubernetesMinorVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+$`)
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
-	"KubernetesCluster": {resolveKubernetesVersionAlias},
+	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
+	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
+	"KubernetesCluster":                {resolveKubernetesVersionAlias},
 }
 
 // DigitalOcean resolves version aliases when it creates a cluster. A GET
