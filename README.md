@@ -79,6 +79,12 @@ certificate's `private_key`) go in a Kubernetes Secret, not the spec:
 To run only some API groups, install those groups' CRDs from `config/crds`
 and pass `--groups` to the manager.
 
+To upgrade a `KubernetesCluster` in place, set `spec.version` to an exact
+version slug from DigitalOcean's available upgrades for that cluster.
+Aliases such as `latest` and `1.36` select a version at creation time.
+When DigitalOcean upgrades a cluster automatically, update any pinned
+version in its manifest to match.
+
 A VPC and a Droplet in it:
 
 ```yaml

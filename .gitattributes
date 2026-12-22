@@ -1,0 +1,7 @@
+types.yaml linguist-generated=true
+config/crds/*.yaml linguist-generated=true
+config/rbac/rbac.yaml linguist-generated=true
+docs/coverage/README.md linguist-generated=true
+docs/coverage/resources.csv linguist-generated=true
+docs/coverage/services.csv linguist-generated=true
+zz_generated.report.md linguist-generated=true
