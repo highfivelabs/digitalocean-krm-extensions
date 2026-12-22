@@ -3545,3 +3545,63 @@ kinds:
     status: TEMPLATE_STATUS_READY
     updated_at: '2026-08-01T12:05:00Z'
   readiness: fake
+- kind: AddonSaasResource
+  group: addon.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: addonsaasresources
+  shape: crud
+  create:
+    method: POST
+    path: /v2/add-ons/saas
+  read:
+    method: GET
+    path: /v2/add-ons/saas/{resource_uuid}
+  update:
+    method: PATCH
+    path: /v2/add-ons/saas/{resource_uuid}
+  delete:
+    method: DELETE
+    path: /v2/add-ons/saas/{resource_uuid}
+  id:
+    param: resource_uuid
+    from: uuid
+  writeOnly:
+  - fleet_uuid
+  - linked_droplet_id
+  - metadata
+  createOnly:
+  - app_slug
+  - fleet_uuid
+  - linked_droplet_id
+  - metadata
+  - plan_slug
+  settle:
+    field: state
+    ready:
+    - provisioned
+    failed:
+    - provisioning-failed
+    - deprovisioning-failed
+  envelope: resource
+  terraform: []
+  sample:
+    app_slug: example-app
+    metadata: []
+    name: my-resource-01
+    plan_slug: basic_plan
+  serverFields:
+    app_name: Example App
+    has_config: true
+    message: Resource is provisioned successfully.
+    plan_name: Basic Plan
+    plan_price_per_month: 10
+    sso_url: null
+    state: provisioned
+  secretOutputs:
+  - message
+  - sso_url
+  redact:
+  - message
+  - metadata
+  - sso_url
+  readiness: fake

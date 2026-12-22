@@ -15,6 +15,7 @@ import (
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
+	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors},
 	"HarnessTemplate":                  {projectHarnessTemplateBuild},
 	"ActionGatewayMcpServerToolPolicy": {projectEnabledServerTools},
 	"AgentModelRouter":                 {normalizeGenAIModelRouterRead},
