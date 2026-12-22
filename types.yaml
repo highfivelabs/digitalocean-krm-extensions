@@ -1419,6 +1419,16 @@ kinds:
   delete:
     method: DELETE
     path: /v2/kubernetes/clusters/{cluster_id}
+  actions:
+  - fields:
+    - version
+    calls:
+    - method: POST
+      path: /v2/kubernetes/clusters/{cluster_id}/upgrade
+      when:
+        status.state: running
+      request:
+        version: "{version}"
   id:
     param: cluster_id
     from: id

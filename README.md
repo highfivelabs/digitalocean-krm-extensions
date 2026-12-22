@@ -89,6 +89,12 @@ A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
 manager applies them once the database is active. Changes to `spec.tags`
 use the separate tags endpoint.
 
+To upgrade a `KubernetesCluster` in place, set `spec.version` to an exact
+version slug from DigitalOcean's available upgrades for that cluster.
+Aliases such as `latest` and `1.36` select a version at creation time.
+When DigitalOcean upgrades a cluster automatically, update any pinned
+version in its manifest to match.
+
 A VPC and a Droplet in it:
 
 ```yaml

@@ -37,7 +37,7 @@
     {
       "method": "PUT",
       "path": "/v2/kubernetes/clusters/270000012",
-      "body": "{\"name\":\"{{name}}-2\",\"node_pools\":[{\"count\":1,\"name\":\"{{name}}-pool\",\"size\":\"s-1vcpu-2gb\"}],\"region\":\"nyc3\",\"version\":\"rehearsal-k8sVersion\"}",
+      "body": "{\"name\":\"{{name}}-2\",\"node_pools\":[{\"count\":1,\"name\":\"{{name}}-pool\",\"size\":\"s-1vcpu-2gb\"}],\"region\":\"nyc3\"}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000012,\"ipv4\":\"68.183.121.157\",\"name\":\"{{name}}-2\",\"node_pools\":[{\"count\":1,\"name\":\"{{name}}-pool\",\"size\":\"s-1vcpu-2gb\"}],\"region\":\"nyc3\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"rehearsal-k8sVersion\"}}\n"
@@ -67,7 +67,7 @@
     {
       "method": "PUT",
       "path": "/v2/kubernetes/clusters/270000012",
-      "body": "{\"name\":\"{{name}}-2\",\"node_pools\":[{\"count\":1,\"name\":\"{{name}}-pool\",\"size\":\"s-1vcpu-2gb\"}],\"region\":\"nyc3\",\"version\":\"rehearsal-k8sVersion\"}",
+      "body": "{\"name\":\"{{name}}-2\",\"node_pools\":[{\"count\":1,\"name\":\"{{name}}-pool\",\"size\":\"s-1vcpu-2gb\"}],\"region\":\"nyc3\"}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"kubernetes_cluster\":{\"created_at\":\"2018-11-15T16:00:11Z\",\"endpoint\":\"https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com\",\"id\":270000012,\"ipv4\":\"68.183.121.157\",\"name\":\"{{name}}-2\",\"node_pools\":[{\"count\":1,\"name\":\"{{name}}-pool\",\"size\":\"s-1vcpu-2gb\"}],\"region\":\"nyc3\",\"registries\":[],\"registry_enabled\":true,\"status\":{\"state\":\"running\"},\"updated_at\":\"2018-11-15T16:00:11Z\",\"version\":\"rehearsal-k8sVersion\"}}\n"

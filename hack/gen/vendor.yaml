@@ -171,6 +171,15 @@ overrides:
         path: /v2/volumes/{volume_id}/actions
         request: {type: resize, size_gigabytes: "{size_gigabytes}", region: "{region}"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+    /v2/kubernetes/clusters/{cluster_id}:
+    - fields: [version]
+      calls:
+      - method: POST
+        path: /v2/kubernetes/clusters/{cluster_id}/upgrade
+        # An accepted upgrade returns no operation ID. The cluster read
+        # reports its state, and another upgrade is allowed once running.
+        when: {status.state: running}
+        request: {version: "{version}"}
   # Made (or changed) after the call answers: Ready only once a read's
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
