@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/monitoring/sinks/destinations",
+      "body": "{\"config\":{},\"type\":\"opensearch_dbaas\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"opensearch_dbaas\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"opensearch_dbaas\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"opensearch_dbaas\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "body": "{\"config\":{},\"type\":\"changed-type\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "body": "{\"type\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "body": "{\"config\":{},\"type\":\"changed-type\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"destination\":{\"config\":{},\"id\":270000055,\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/monitoring/sinks/destinations/270000055",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

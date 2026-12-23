@@ -1,0 +1,44 @@
+{
+  "summary": "Manage an HTTPS log export destination with an explicit, complete list of export headers.",
+  "primer": {
+    "question": "How can a platform operator point Insights logs at a collector without putting credentials in the custom resource?",
+    "use_cases": [
+      {
+        "name": "Export Insights logs to an authenticated collector",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "InsightsLogExportDestination",
+          "Secret"
+        ],
+        "decided": [
+          "A destination sets the collector endpoint. An explicit empty list disables headers, or one Kubernetes Secret stores the entire ordered header list."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Require an explicit header list on every write",
+      "rationale": "DigitalOcean replaces the entire list on update and clears it when omitted. The CRD accepts an explicit empty list for unauthenticated destinations or a Secret with the complete JSON list. The controller omits headers from status and filters provider error bodies.",
+      "example": "An operator edits the collector's enabled flag. The controller resends its current header list from the Secret in the same PUT.",
+      "eli5": "When a destination changes, DigitalOcean needs the whole list of headers again. Kubernetes gets it from a Secret when the collector uses headers.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Use an authenticated collector",
+          "code": "apiVersion: insights.digitalocean.hfl.dev/v1alpha1\nkind: InsightsLogExportDestination\nmetadata:\n  name: collector\nspec:\n  name: collector\n  endpoint: https://otlp.example.com\n  enabled: true\n  secretRefs:\n    headers:\n      name: collector-headers\n      key: headers.json"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Changing the destination can redirect all log export policies that use it. Verify that the collector is authorized to receive those logs.",
+    "The manager uses its existing Secret permissions for the new kind. Restrict who can read or edit the header Secret.",
+    "A destination stays in use until its associated policies are removed or reconfigured."
+  ],
+  "questions": []
+}

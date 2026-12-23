@@ -64,6 +64,43 @@ replaces the deprecated single-registry `/v2/registry`. `DatabaseConfig`
 is a database cluster's configuration (`/v2/databases/{id}/config`), one
 kind for every engine's `digitalocean_database_*_config` type.
 
+`DatabaseMetricsCredentials` manages one username and password shared by all
+managed databases in the account. Use one object per account. Set
+`spec.secretRefs` for both `credentials.basic_auth_username` and
+`credentials.basic_auth_password` to rotate the pair. Omit both references
+to read existing credentials. Set `spec.writeSecretRef.name` to export them
+using the same dotted keys in a separate Kubernetes Secret.
+
+`SecuritySecret` manages one DigitalOcean Secrets Manager secret in a fixed
+region. Set `spec.secretRefs.values` to a Kubernetes Secret key containing a
+nonempty JSON object of string values. The map is authoritative. An update
+removes keys omitted from the input. To export the current map, set
+`spec.writeSecretRef.name` to a separate Secret. Its `values` key contains
+JSON, and the controller omits values from status. Deleting the Kubernetes
+object requests DigitalOcean's recoverable deletion. Use
+`krm.hfl.dev/deletion-policy: abandon` to keep the DigitalOcean secret.
+
+```mermaid
+flowchart LR
+    source["Input Kubernetes Secret"] --> controller["KRM controller"]
+    controller -->|"Versioned update"| service["DigitalOcean Secrets Manager"]
+    service -->|"Current version and values"| controller
+    controller --> output["Optional output Kubernetes Secret"]
+```
+
+`InsightsLogExportDestination` takes an HTTPS OTLP/HTTP base endpoint.
+Set `spec.headers: []` explicitly for a collector that needs no headers,
+or set `spec.secretRefs.headers` to a Secret key containing a JSON array
+of `{name, value, secret}` objects. Each update sends the complete list.
+Use `secret: true` without a value to retain an existing secret header.
+A log export policy can reference the destination's `status.id`.
+
+`InsightsNotificationChannel` accepts exactly one of `email`, `slack`,
+and `webhook`. Use dotted `spec.secretRefs` keys for `slack.webhook_url`,
+`webhook.url`, `webhook.headers`, `webhook.basic_auth.password`,
+`webhook.bearer_token.token`, and `webhook.signature.secret` as applicable.
+The `webhook.headers` Secret key contains a JSON object of string values.
+
 ## Install
 
 ```sh
@@ -128,6 +165,7 @@ spec:
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistryConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/schema-registry/config` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaSchemaRegistrySubjectConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseKafkaTopic` | `digitalocean_database_kafka_topic` | crud | `GET /v2/databases/{database_cluster_uuid}/topics/{topic_name}` |
+| `database.digitalocean.hfl.dev/v1alpha1` `DatabaseMetricsCredentials` | | settings | `GET /v2/databases/metrics/credentials` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseOnlineMigration` | `digitalocean_database_online_migration` | settings | `GET /v2/databases/{database_cluster_uuid}/online-migration` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseReplica` | `digitalocean_database_replica` | crud | `GET /v2/databases/{database_cluster_uuid}/replicas/{replica_name}` |
 | `database.digitalocean.hfl.dev/v1alpha1` `DatabaseHostnameConfig` | | settings | `GET /v2/databases/{database_cluster_uuid}/do_settings` |
@@ -140,6 +178,8 @@ spec:
 | `floating.digitalocean.hfl.dev/v1alpha1` `FloatingIp` | `digitalocean_floating_ip` | crud | `GET /v2/floating_ips/{floating_ip}` |
 | `function.digitalocean.hfl.dev/v1alpha1` `FunctionNamespace` | | crud | `GET /v2/functions/namespaces/{namespace_id}` |
 | `function.digitalocean.hfl.dev/v1alpha1` `FunctionTrigger` | | crud | `GET /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}` |
+| `insights.digitalocean.hfl.dev/v1alpha1` `InsightsAlertRule` | | crud | `GET /v2/insights/alert-rules/{id}` |
+| `insights.digitalocean.hfl.dev/v1alpha1` `InsightsDashboard` | | crud | `GET /v2/insights/dashboards/{uuid}` |
 | `kubernetes.digitalocean.hfl.dev/v1alpha1` `KubernetesCluster` | `digitalocean_kubernetes_cluster` | crud | `GET /v2/kubernetes/clusters/{cluster_id}` |
 | `kubernetes.digitalocean.hfl.dev/v1alpha1` `KubernetesNodePool` | `digitalocean_kubernetes_node_pool` | crud | `GET /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}` |
 | `loadbalancer.digitalocean.hfl.dev/v1alpha1` `Loadbalancer` | `digitalocean_loadbalancer` | crud | `GET /v2/load_balancers/{lb_id}` |

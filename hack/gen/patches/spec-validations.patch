@@ -1,0 +1,10 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -2136,6 +2136,7 @@
+         # where the field's name can be written in CEL.
+         param_fields = {p["field"] for p in params if "." not in p["field"]} | set(desc.get("queryFields") or ())
+         rules, required = required_rules(required, param_fields, schema_props)
++        rules += copy.deepcopy((ov.get("specValidations") or {}).get(item) or [])
+         if rules:
+             spec_schema["x-kubernetes-validations"] = rules
+         if free_body:

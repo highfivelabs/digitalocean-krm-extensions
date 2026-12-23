@@ -1,0 +1,45 @@
+{
+  "summary": "Manage the account-wide database metrics login through existing Kubernetes Secret references.",
+  "primer": {
+    "question": "How can a monitoring operator rotate a DigitalOcean account's database metrics credentials through Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Rotate and distribute the metrics credentials",
+        "teams": [
+          "Monitoring operators"
+        ],
+        "resources": [
+          "DatabaseMetricsCredentials",
+          "Secret"
+        ],
+        "decided": [
+          "One object per DigitalOcean account owns the shared credential pair.",
+          "A Secret provides the desired pair and a separate object-owned Secret can export the current pair."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use one settings object and a pair of Secret references",
+      "rationale": "The DigitalOcean API reads and updates one username and password shared by all managed databases in the account. A settings object leaves the credentials configured after Kubernetes deletion. Reconciliation requires both fields for a write and drops API error bodies from managed requests.",
+      "example": "The operator updates both keys in metrics-input. The controller sends the complete pair and exports the result to metrics-output.",
+      "eli5": "The same login serves all database metrics in the account. Kubernetes reads the new login from a Secret and can put the current login in a second Secret.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Configure the shared credentials",
+          "code": "apiVersion: database.digitalocean.hfl.dev/v1alpha1\nkind: DatabaseMetricsCredentials\nmetadata:\n  name: account-metrics\nspec:\n  secretRefs:\n    credentials.basic_auth_username:\n      name: metrics-input\n      key: username\n    credentials.basic_auth_password:\n      name: metrics-input\n      key: password\n  writeSecretRef:\n    name: metrics-output"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Changing the pair affects all database metrics collectors for the account. Configure one writer, and update collectors together.",
+    "The manager gains RBAC for this kind and uses its existing permission for same-namespace Secret references.",
+    "Use RBAC to restrict access to the referenced and exported Secrets and to the controller Connection."
+  ],
+  "questions": []
+}
