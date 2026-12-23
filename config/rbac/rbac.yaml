@@ -82,6 +82,7 @@ rules:
   - cdns
   - certificates
   - containerregistries
+  - containerregistrysubscriptions
   - customimages
   - custommodels
   - databaseadvancedmysqlconfigs
@@ -237,6 +238,7 @@ rules:
   - cdns/status
   - certificates/status
   - containerregistries/status
+  - containerregistrysubscriptions/status
   - customimages/status
   - custommodels/status
   - databaseadvancedmysqlconfigs/status
@@ -390,6 +392,7 @@ rules:
   - cdns/finalizers
   - certificates/finalizers
   - containerregistries/finalizers
+  - containerregistrysubscriptions/finalizers
   - customimages/finalizers
   - custommodels/finalizers
   - databaseadvancedmysqlconfigs/finalizers

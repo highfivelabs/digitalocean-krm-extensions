@@ -29,6 +29,7 @@ resources:
 - cdn.digitalocean.hfl.dev_cdns.yaml
 - certificate.digitalocean.hfl.dev_certificates.yaml
 - container.digitalocean.hfl.dev_containerregistries.yaml
+- container.digitalocean.hfl.dev_containerregistrysubscriptions.yaml
 - core.digitalocean.hfl.dev_connections.yaml
 - custom.digitalocean.hfl.dev_customimages.yaml
 - custom.digitalocean.hfl.dev_custommodels.yaml

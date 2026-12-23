@@ -1320,6 +1320,55 @@ kinds:
     path: /v2/droplets/{droplet_id}
   actions:
   - fields:
+    - backups
+    calls:
+    - method: POST
+      path: /v2/droplets/{droplet_id}/actions
+      request:
+        type: enable_backups
+        backup_policy: "{backup_policy}"
+      when:
+        spec.backups: "true"
+      await:
+        id: action/id
+        path: /v2/actions/{id}
+        status: action/status
+        done:
+        - completed
+        failed:
+        - errored
+    - method: POST
+      path: /v2/droplets/{droplet_id}/actions
+      body:
+        type: disable_backups
+      when:
+        spec.backups: "false"
+      await:
+        id: action/id
+        path: /v2/actions/{id}
+        status: action/status
+        done:
+        - completed
+        failed:
+        - errored
+  - fields:
+    - ipv6
+    calls:
+    - method: POST
+      path: /v2/droplets/{droplet_id}/actions
+      body:
+        type: enable_ipv6
+      when:
+        spec.ipv6: "true"
+      await:
+        id: action/id
+        path: /v2/actions/{id}
+        status: action/status
+        done:
+        - completed
+        failed:
+        - errored
+  - fields:
     - name
     calls:
     - method: POST
@@ -1386,8 +1435,6 @@ kinds:
     from: id
   writeOnly:
   - backup_policy
-  - backups
-  - ipv6
   - monitoring
   - private_networking
   - public_networking
@@ -1400,7 +1447,7 @@ kinds:
     field: status
     ready:
     - active
-    - false
+    - "off"
     - archive
   compare:
     size: slugObject
@@ -1829,6 +1876,31 @@ kinds:
   delete:
     method: DELETE
     path: /v2/nfs/{nfs_id}
+  actions:
+  - fields:
+    - size_gib
+    calls:
+    - method: POST
+      path: /v2/nfs/{nfs_id}/actions
+      when:
+        status: ACTIVE
+      request:
+        type: resize
+        region: "{region}"
+        params:
+          size_gib: "{size_gib}"
+  - fields:
+    - performance_tier
+    calls:
+    - method: POST
+      path: /v2/nfs/{nfs_id}/actions
+      when:
+        status: ACTIVE
+      request:
+        type: switch_performance_tier
+        region: "{region}"
+        params:
+          performance_tier: "{performance_tier}"
   id:
     param: nfs_id
     from: id
@@ -2222,13 +2294,22 @@ kinds:
         id: "{id}"
         config: "{config}"
         project_id: "{project_id}"
+  - fields:
+    - size
+    calls:
+    - method: POST
+      path: /v2/vector-databases/{id}/resize
+      when:
+        status: active
+      request:
+        id: "{id}"
+        size: "{size}"
   id:
     param: id
     from: id
   createOnly:
   - name
   - region
-  - size
   settle:
     field: status
     ready:
@@ -3861,6 +3942,16 @@ kinds:
   delete:
     method: DELETE
     path: /v2/add-ons/saas/{resource_uuid}
+  actions:
+  - fields:
+    - plan_slug
+    calls:
+    - method: PATCH
+      path: /v2/add-ons/saas/{resource_uuid}/plan
+      when:
+        state: provisioned
+      request:
+        plan_slug: "{plan_slug}"
   id:
     param: resource_uuid
     from: uuid
@@ -3873,7 +3964,6 @@ kinds:
   - fleet_uuid
   - linked_droplet_id
   - metadata
-  - plan_slug
   settle:
     field: state
     ready:
@@ -4428,6 +4518,22 @@ kinds:
   redact:
   - created_by_user_email
   - created_by_user_id
+  readiness: fake
+- kind: ContainerRegistrySubscription
+  group: container.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: containerregistrysubscriptions
+  shape: settings
+  read:
+    method: GET
+    path: /v2/registries/subscription
+  update:
+    method: POST
+    path: /v2/registries/subscription
+  envelope: subscription
+  terraform: []
+  sample:
+    tier_slug: basic
   readiness: fake
 - kind: KnowledgeBaseIndexingSchedule
   group: knowledge.digitalocean.hfl.dev

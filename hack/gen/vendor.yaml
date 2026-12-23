@@ -268,11 +268,11 @@ overrides:
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
-    /v2/vector-databases/{id}: [name, region, size]
+    /v2/vector-databases/{id}: [name, region]
     /v2/gen-ai/simulation_runs/{run_uuid}: [agent_config, evaluation_config, exploration_budget, judge_model_uuid, max_turns, scenario_set_uuid, user_simulator_model_uuid]
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_model_name, candidate_model_source, candidate_model_uuid, dataset_uuid, epochs, eval_preset_uuid, judge_model_uuid, metric_uuids, source, star_metric]
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: [scenarios, file_upload_scenario_set]
-    /v2/add-ons/saas/{resource_uuid}: [app_slug, plan_slug, metadata, linked_droplet_id, fleet_uuid]
+    /v2/add-ons/saas/{resource_uuid}: [app_slug, metadata, linked_droplet_id, fleet_uuid]
     /v2/harness-runtime/templates/{template_id}: [name]
     /v2/gen-ai/agents/{uuid}: [workspace_uuid, region, knowledge_base_uuid]
     /v2/gen-ai/custom_models/{uuid}: [accept_hf_token_storage, accept_terms_and_conditions, preferred_gpu_region, source_ref, source_type]
@@ -466,6 +466,12 @@ overrides:
         path: /v2/vector-databases/{id}
         when: {status: active}
         request: {id: "{id}", config: "{config}", project_id: "{project_id}"}
+    - fields: [size]
+      calls:
+      - method: POST
+        path: /v2/vector-databases/{id}/resize
+        when: {status: active}
+        request: {id: "{id}", size: "{size}"}
     /v2/gen-ai/agents/{uuid}:
     - fields: [visibility]
       calls:
@@ -503,6 +509,25 @@ overrides:
         when: {status: online}
         request: {region: "{region}"}
     /v2/droplets/{droplet_id}:
+    - fields: [backups]
+      calls:
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        request: {type: enable_backups, backup_policy: "{backup_policy}"}
+        when: {spec.backups: "true"}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        body: {type: disable_backups}
+        when: {spec.backups: "false"}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
+    - fields: [ipv6]
+      calls:
+      - method: POST
+        path: /v2/droplets/{droplet_id}/actions
+        body: {type: enable_ipv6}
+        when: {spec.ipv6: "true"}
+        await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
     - fields: [name]
       calls:
       - method: POST
@@ -541,6 +566,26 @@ overrides:
         # reports its state, and another upgrade is allowed once running.
         when: {status.state: running}
         request: {version: "{version}"}
+    /v2/add-ons/saas/{resource_uuid}:
+    - fields: [plan_slug]
+      calls:
+      - method: PATCH
+        path: /v2/add-ons/saas/{resource_uuid}/plan
+        when: {state: provisioned}
+        request: {plan_slug: "{plan_slug}"}
+    /v2/nfs/{nfs_id}:
+    - fields: [size_gib]
+      calls:
+      - method: POST
+        path: /v2/nfs/{nfs_id}/actions
+        when: {status: ACTIVE}
+        request: {type: resize, region: "{region}", params: {size_gib: "{size_gib}"}}
+    - fields: [performance_tier]
+      calls:
+      - method: POST
+        path: /v2/nfs/{nfs_id}/actions
+        when: {status: ACTIVE}
+        request: {type: switch_performance_tier, region: "{region}", params: {performance_tier: "{performance_tier}"}}
   # Made (or changed) after the call answers: Ready only once a read's
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
@@ -555,6 +600,7 @@ overrides:
     /v2/vector-databases/{id}: {field: status, ready: [active], failed: [errored]}
     /v2/gen-ai/custom_models/{uuid}: {field: status, ready: [STATUS_READY], failed: [STATUS_FAILED]}
     /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
+    /v2/droplets/{droplet_id}: {field: status, ready: [active, "off", archive]}
     /v2/databases/{database_cluster_uuid}: {field: status, ready: [online]}
     /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: {field: status, ready: [online]}
     /v2/kubernetes/clusters/{cluster_id}: {field: status.state, ready: [running], failed: [error]}
@@ -707,6 +753,7 @@ overrides:
     /v2/gen-ai/agents/{uuid}: [agent_log_insights_enabled, allowed_domains, visibility]
     /v2/gen-ai/workspaces/{workspace_uuid}/agents: [agent_uuids]
     /v2/byoip_prefixes/{byoip_prefix_uuid}: [advertise]
+    /v2/droplets/{droplet_id}: [backups, ipv6]
   writeOnly:
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key]

@@ -11,18 +11,18 @@
       "body": "{\"config\":{\"requires_ground_truth\":false,\"scoring_prompt\":\"Score how polite the answer is.\"},\"description\":\"Judges whether an answer is polite.\",\"metric_name\":\"example-tone\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"metric\":{\"description\":\"Judges whether an answer is polite.\",\"metric_name\":\"example-tone\",\"metric_uuid\":270000071,\"source\":\"EVALUATION_METRIC_SOURCE_CUSTOM\"}}\n"
+      "response": "{\"metric\":{\"description\":\"Judges whether an answer is polite.\",\"metric_name\":\"example-tone\",\"metric_uuid\":270000072,\"source\":\"EVALUATION_METRIC_SOURCE_CUSTOM\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/gen-ai/model_evaluation_metrics",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"metrics\":[{\"config\":{\"requires_ground_truth\":false,\"scoring_prompt\":\"Score how polite the answer is.\"},\"description\":\"Judges whether an answer is polite.\",\"metric_name\":\"example-tone\",\"metric_uuid\":270000071}]}\n"
+      "response": "{\"metrics\":[{\"config\":{\"requires_ground_truth\":false,\"scoring_prompt\":\"Score how polite the answer is.\"},\"description\":\"Judges whether an answer is polite.\",\"metric_name\":\"example-tone\",\"metric_uuid\":270000072}]}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v2/gen-ai/custom_evaluation_metrics/270000071",
+      "path": "/v2/gen-ai/custom_evaluation_metrics/270000072",
       "status": 204
     },
     {
