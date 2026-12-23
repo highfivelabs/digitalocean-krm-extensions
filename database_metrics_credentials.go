@@ -26,7 +26,11 @@ func protectDatabaseMetricsCredentials(_ context.Context, api *rest.Client, _ *d
 	// Preserve redirects, timeouts, and the guarded transport on the
 	// per-reconcile client. Only the error response body is discarded.
 	client := *api.HTTP
-	client.Transport = redactedErrorTransport{next: client.Transport, allowWrite: len(body) != 0}
+	transport := redactedErrorTransport{next: client.Transport}
+	if len(body) == 0 {
+		transport.refuseWrite = "set database metrics credentials through secretRefs to initialize them"
+	}
+	client.Transport = transport
 	api.HTTP = &client
 	return nil
 }
@@ -35,19 +39,20 @@ func protectDatabaseMetricsCredentials(_ context.Context, api *rest.Client, _ *d
 // credentials into the resource's conditions.
 func redactManagedAPIErrors(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, _ map[string]any) error {
 	client := *api.HTTP
-	client.Transport = redactedErrorTransport{next: client.Transport, allowWrite: true}
+	client.Transport = redactedErrorTransport{next: client.Transport}
 	api.HTTP = &client
 	return nil
 }
 
 type redactedErrorTransport struct {
-	next       http.RoundTripper
-	allowWrite bool
+	next http.RoundTripper
+	// refuseWrite, when set, is the error a PUT fails with instead of being sent.
+	refuseWrite string
 }
 
 func (t redactedErrorTransport) RoundTrip(req *http.Request) (*http.Response, error) {
-	if req.Method == http.MethodPut && !t.allowWrite {
-		return nil, errors.New("set database metrics credentials through secretRefs to initialize them")
+	if req.Method == http.MethodPut && t.refuseWrite != "" {
+		return nil, errors.New(t.refuseWrite)
 	}
 	next := t.next
 	if next == nil {

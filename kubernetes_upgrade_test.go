@@ -78,6 +78,12 @@ func TestKubernetesClusterUpgrade(t *testing.T) {
 			}
 		})
 	}
+	for _, alias := range []string{"1.37", "1.3"} {
+		body := map[string]any{"version": alias}
+		if err := resolveKubernetesVersionAlias(t.Context(), api, kind, map[string]string{kind.ID.Param: "cluster-id"}, body); err == nil {
+			t.Errorf("alias %q for another minor was taken as the running version", alias)
+		}
+	}
 	missingAPI := rest.New(Vendor, server.URL, map[string]string{"token": "missing"})
 	for _, id := range []string{"", "cluster-id"} {
 		body := map[string]any{"version": "latest"}

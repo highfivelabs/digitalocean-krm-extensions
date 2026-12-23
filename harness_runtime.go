@@ -43,12 +43,8 @@ func templateBuildSource(fields map[string]json.RawMessage, desired string) erro
 			template["base_template"], _ = json.Marshal(spec.BaseTemplate)
 		}
 		if spec.Image.Registry != "" && spec.Image.Repository != "" {
-			ref := spec.Image.Registry + "/" + spec.Image.Repository
-			if spec.Image.Digest != "" && strings.Contains(desired, "@") {
-				ref += "@" + spec.Image.Digest
-			} else if spec.Image.Tag != "" && (spec.Image.Tag != "latest" || desired != ref) {
-				ref += ":" + spec.Image.Tag
-			}
+			name := spec.Image.Registry + "/" + spec.Image.Repository
+			ref := imageRef(name, spec.Image.Tag, spec.Image.Digest, desired)
 			template["source_oci_ref"], _ = json.Marshal(ref)
 		}
 	}
@@ -58,4 +54,30 @@ func templateBuildSource(fields map[string]json.RawMessage, desired string) erro
 	}
 	fields["template"] = encoded
 	return nil
+}
+
+// imageRef writes the API's image in the form the spec uses, so that an
+// unchanged reference compares equal: with a tag, a digest, both or neither.
+func imageRef(name, tag, digest, desired string) string {
+	tagged := name
+	if tag != "" {
+		tagged += ":" + tag
+	}
+	if digest != "" {
+		if desired == name+"@"+digest || desired == tagged+"@"+digest {
+			return desired
+		}
+		// A digest pins the image, so a tag the API does not report back
+		// is taken from the spec.
+		if tag == "" && strings.HasPrefix(desired, name+":") && strings.HasSuffix(desired, "@"+digest) {
+			return desired
+		}
+		if strings.Contains(desired, "@") {
+			return name + "@" + digest
+		}
+	}
+	if tag == "latest" && desired == name {
+		return name
+	}
+	return tagged
 }

@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
@@ -35,6 +36,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
+	"DatabaseCluster":                  {keepGrownDatabaseStorage},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a
@@ -69,6 +71,34 @@ func normalizeDatabaseServiceNames(ctx context.Context, api *rest.Client, kind *
 	return nil
 }
 
+// Storage autoscaling raises storage_size_mib above what the spec says, and
+// the resize action sends the spec's value. On an existing cluster the spec's
+// value is a minimum: a larger observed size is kept, never resized down.
+func keepGrownDatabaseStorage(ctx context.Context, api *rest.Client, kind *descriptor.Kind, params map[string]string, body map[string]any) error {
+	desired, set := body["storage_size_mib"]
+	if !set || params[kind.ID.Param] == "" {
+		return nil
+	}
+	path, err := rest.Expand(kind.Read.Path, params)
+	if err != nil {
+		return err
+	}
+	response, err := api.DoWith(ctx, http.MethodGet, path, nil, nil)
+	if errors.Is(err, rest.ErrNotFound) {
+		return nil // A replacement cluster takes the spec's size.
+	}
+	if err != nil {
+		return fmt.Errorf("read database storage size: %w", err)
+	}
+	current := descriptor.Dig(response, kind.Envelope+"/storage_size_mib")
+	have, haveErr := strconv.ParseFloat(fmt.Sprint(current), 64)
+	want, wantErr := strconv.ParseFloat(fmt.Sprint(desired), 64)
+	if haveErr == nil && wantErr == nil && have > want {
+		body["storage_size_mib"] = current
+	}
+	return nil
+}
+
 // DigitalOcean resolves version aliases when it creates a cluster. A GET
 // reports the concrete version slug, and the upgrade endpoint needs a
 // concrete target slug as well.
@@ -91,6 +121,11 @@ func resolveKubernetesVersionAlias(ctx context.Context, api *rest.Client, kind *
 	current, _ := descriptor.Dig(response, kind.Envelope+"/version").(string)
 	if current == "" {
 		return errors.New("read returned no Kubernetes version")
+	}
+	// An alias for another minor version asks for an upgrade, which needs an
+	// exact slug: say so instead of treating it as the running version.
+	if version != "latest" && !strings.HasPrefix(current, version+".") {
+		return fmt.Errorf("spec.version %q does not match the running version %s: to upgrade, set an exact version slug from the cluster's available upgrades", version, current)
 	}
 	body["version"] = current
 	return nil

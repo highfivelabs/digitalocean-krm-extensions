@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -13,6 +14,7 @@ import (
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
+	"github.com/highfivelabs/krm-rest-runtime/rest"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -162,4 +164,42 @@ func TestDatabaseClusterResizeAndMaintenanceSettle(t *testing.T) {
 	checkReady("False")
 	checkReady("True")
 	checkReady("True")
+}
+
+// Autoscaled storage is never resized back down to the spec's smaller value.
+func TestDatabaseClusterKeepsGrownStorage(t *testing.T) {
+	file, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	index := slices.IndexFunc(file.Kinds, func(kind descriptor.Kind) bool { return kind.Kind == "DatabaseCluster" })
+	if index < 0 {
+		t.Fatal("missing DatabaseCluster descriptor")
+	}
+	kind := &file.Kinds[index]
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		if req.Method != http.MethodGet {
+			t.Errorf("unexpected API call %s %s", req.Method, req.URL.Path)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"database":{"storage_size_mib":71680}}`))
+	}))
+	defer server.Close()
+	api := rest.New(Vendor, server.URL, map[string]string{"token": "fake"})
+	for _, tt := range []struct {
+		id         string
+		spec, want int64
+	}{
+		{id: "database-id", spec: 61440, want: 71680},
+		{id: "database-id", spec: 81920, want: 81920},
+		{id: "", spec: 61440, want: 61440},
+	} {
+		body := map[string]any{"storage_size_mib": tt.spec}
+		if err := keepGrownDatabaseStorage(t.Context(), api, kind, map[string]string{kind.ID.Param: tt.id}, body); err != nil {
+			t.Fatal(err)
+		}
+		if got := fmt.Sprint(body["storage_size_mib"]); got != fmt.Sprint(tt.want) {
+			t.Errorf("id %q, spec %d: storage = %s, want %d", tt.id, tt.spec, got, tt.want)
+		}
+	}
 }

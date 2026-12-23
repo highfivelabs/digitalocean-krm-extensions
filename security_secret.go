@@ -25,8 +25,12 @@ func prepareSecuritySecret(_ context.Context, api *rest.Client, _ *descriptor.Ki
 		body["values"] = string(encoded)
 	}
 	client := *api.HTTP
+	redacted := redactedErrorTransport{next: client.Transport}
+	if body["values"] == nil {
+		redacted.refuseWrite = "set secret values through secretRefs.values to write this secret"
+	}
 	client.Transport = securitySecretTransport{
-		next: redactedErrorTransport{next: client.Transport, allowWrite: body["values"] != nil},
+		next: redacted,
 		max:  api.Policy.MaxResponse(),
 	}
 	api.HTTP = &client

@@ -47,12 +47,12 @@ the manager unwraps it. Requests keep to DigitalOcean's rate limit for a
 token (5,000 an hour): 1.25 a second, unless the manager's `--api-qps`
 names another.
 
-**DigitalOcean specifics.** Many resources have no update call: Droplets,
-volumes and volume snapshots, domains, certificates, tags, reserved and
-floating IPs, container registries, database clusters, databases and
-replicas. Their fields are set at create only, and a changed spec shows as
-drift to fix by re-creating the object; resizing, renaming or attaching
-goes through DigitalOcean's action calls, which have no kind yet. A
+**DigitalOcean specifics.** Many resources have no update call: volume
+snapshots, domains, certificates, tags, reserved and floating IPs, container
+registries, databases and replicas. Their fields are set at create only, and
+a changed spec shows as drift to fix by re-creating the object. Droplets,
+volumes and database clusters change some fields through DigitalOcean's
+action calls (below). A
 database cluster's, replica's and connection pool's connection details
 (`connection`, `private_connection`, `standby_connection` and the like:
 their `password` and `uri`) are never kept in the status: an object that
@@ -99,6 +99,9 @@ or set `spec.secretRefs.headers` to a Secret key containing a JSON array
 of `{name, value, secret}` objects. Each update sends the complete list.
 Use `secret: true` without a value to retain an existing secret header.
 A log export policy can reference the destination's `status.id`.
+In an `InsightsLogExportPolicy`, an empty `spec.resource_urns` exports the logs
+of **every resource in the region**. To stop an export, set `spec.enabled:
+false` rather than emptying the list.
 
 `InsightsNotificationChannel` accepts exactly one of `email`, `slack`,
 and `webhook`. Use dotted `spec.secretRefs` keys for `slack.webhook_url`,
@@ -127,6 +130,14 @@ DigitalOcean cannot shrink a resized Droplet disk. A new Droplet can name its
 initial volumes in `spec.volumes`. Manage later attachments with
 `VolumeAttachment`.
 
+A `DatabaseCluster` is changed in place: `spec.size`, `spec.num_nodes` and
+`spec.storage_size_mib` resize it, and `spec.maintenance_window` moves its
+maintenance. The manager applies these to existing objects, so before
+upgrading it, make sure each manifest matches the running cluster: a size or
+node count changed outside Kubernetes is set back to the manifest's.
+`spec.storage_size_mib` is a minimum for an existing cluster: storage that
+autoscaling or a person has grown is never resized down.
+
 A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
 manager applies them once the database is active. Changes to `spec.tags`
 use the separate tags endpoint.
@@ -134,6 +145,8 @@ use the separate tags endpoint.
 To upgrade a `KubernetesCluster` in place, set `spec.version` to an exact
 version slug from DigitalOcean's available upgrades for that cluster.
 Aliases such as `latest` and `1.36` select a version at creation time.
+An alias for a different minor version than the running one is reported as
+an error.
 When DigitalOcean upgrades a cluster automatically, update any pinned
 version in its manifest to match.
 
