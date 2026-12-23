@@ -203,3 +203,27 @@ func TestDatabaseClusterKeepsGrownStorage(t *testing.T) {
 		}
 	}
 }
+
+func TestMaintenanceHourAsWritten(t *testing.T) {
+	for _, tt := range []struct{ observed, desired, want string }{
+		{"14:00:00", "14:00", "14:00"},
+		{"14:00:00", "14:00:00", "14:00:00"},
+		{"15:00:00", "14:00", "15:00:00"},
+	} {
+		fields := map[string]json.RawMessage{"database": json.RawMessage(
+			`{"size":"small","maintenance_window":{"day":"monday","hour":"` + tt.observed + `"}}`)}
+		if err := maintenanceHourAsWritten(fields, tt.desired); err != nil {
+			t.Fatal(err)
+		}
+		var got struct {
+			Size   string            `json:"size"`
+			Window map[string]string `json:"maintenance_window"`
+		}
+		if err := json.Unmarshal(fields["database"], &got); err != nil {
+			t.Fatal(err)
+		}
+		if got.Window["hour"] != tt.want || got.Window["day"] != "monday" || got.Size != "small" {
+			t.Errorf("observed %s, desired %s: got %v", tt.observed, tt.desired, got)
+		}
+	}
+}

@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -36,7 +37,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
-	"DatabaseCluster":                  {keepGrownDatabaseStorage},
+	"DatabaseCluster":                  {keepGrownDatabaseStorage, projectMaintenanceHour},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a
@@ -97,6 +98,40 @@ func keepGrownDatabaseStorage(ctx context.Context, api *rest.Client, kind *descr
 		body["storage_size_mib"] = current
 	}
 	return nil
+}
+
+// DigitalOcean takes a maintenance hour as HH:MM and reports it with seconds.
+// Reads are compared in the form the spec writes, or the window would be sent
+// again at every sync.
+func projectMaintenanceHour(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+	window, _ := body["maintenance_window"].(map[string]any)
+	desired, _ := window["hour"].(string)
+	if desired == "" {
+		return nil
+	}
+	projectAPIReads(api, func(fields map[string]json.RawMessage) error {
+		return maintenanceHourAsWritten(fields, desired)
+	})
+	return nil
+}
+
+func maintenanceHourAsWritten(fields map[string]json.RawMessage, desired string) error {
+	var database, window map[string]json.RawMessage
+	var hour string
+	if json.Unmarshal(fields["database"], &database) != nil ||
+		json.Unmarshal(database["maintenance_window"], &window) != nil ||
+		json.Unmarshal(window["hour"], &hour) != nil || hour != desired+":00" {
+		return nil // Nothing to rewrite.
+	}
+	var err error
+	if window["hour"], err = json.Marshal(desired); err != nil {
+		return err
+	}
+	if database["maintenance_window"], err = json.Marshal(window); err != nil {
+		return err
+	}
+	fields["database"], err = json.Marshal(database)
+	return err
 }
 
 // DigitalOcean resolves version aliases when it creates a cluster. A GET
