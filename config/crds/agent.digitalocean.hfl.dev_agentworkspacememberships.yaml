@@ -106,7 +106,7 @@ spec:
               message: spec.workspace_uuid is required (or set it from spec.fieldRefs.workspace_uuid)
             - rule: has(self.agent_uuids) && size(self.agent_uuids) > 0
               message: List at least one agent. The API moves agents into a workspace and removes none.
-            - rule: has(self.workspace_uuid) == has(oldSelf.workspace_uuid) && (!has(self.workspace_uuid) || self.workspace_uuid == oldSelf.workspace_uuid)
+            - rule: has(self.workspace_uuid) == has(oldSelf.workspace_uuid) && (!has(self.workspace_uuid) || self.workspace_uuid == oldSelf.workspace_uuid) && (has(self.fieldRefs) && 'workspace_uuid' in self.fieldRefs) == (has(oldSelf.fieldRefs) && 'workspace_uuid' in oldSelf.fieldRefs) && (!(has(self.fieldRefs) && 'workspace_uuid' in self.fieldRefs) || self.fieldRefs['workspace_uuid'] == oldSelf.fieldRefs['workspace_uuid']) && (has(self.secretRefs) && 'workspace_uuid' in self.secretRefs) == (has(oldSelf.secretRefs) && 'workspace_uuid' in oldSelf.secretRefs) && (!(has(self.secretRefs) && 'workspace_uuid' in self.secretRefs) || self.secretRefs['workspace_uuid'] == oldSelf.secretRefs['workspace_uuid'])
               message: The workspace is immutable.
           status:
             type: object

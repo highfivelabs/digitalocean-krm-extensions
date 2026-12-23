@@ -5,8 +5,10 @@ package extensions
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
+	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
@@ -113,6 +115,33 @@ func TestMatchingResourceIsLeftAlone(t *testing.T) {
 		h.set(optIn, "resize_in_place")
 		if writes, ready, message := h.sync(); len(writes) != 0 || ready != "True" {
 			t.Errorf("resize_in_place %v: writes %q, Ready=%s (%s)", optIn, writes, ready, message)
+		}
+	}
+}
+
+// oneChangeAtATime holds back a change in the order the kind's actions make
+// them: the two lists have to agree.
+func TestOrderedChangesMatchActions(t *testing.T) {
+	file, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, changes := range map[string][][]string{"DatabaseCluster": databaseChanges, "Nfs": nfsChanges} {
+		index := slices.IndexFunc(file.Kinds, func(kind descriptor.Kind) bool { return kind.Kind == name })
+		if index < 0 {
+			t.Fatalf("missing %s descriptor", name)
+		}
+		var actions [][]string
+		for _, action := range file.Kinds[index].Actions {
+			fields := slices.DeleteFunc(slices.Clone(action.Fields), func(field string) bool {
+				return strings.HasSuffix(field, "_in_place") || field == "maintenance_window" // Not a long-running change.
+			})
+			if len(fields) > 0 {
+				actions = append(actions, fields)
+			}
+		}
+		if !slices.EqualFunc(actions, changes, slices.Equal[[]string]) {
+			t.Errorf("%s: actions change %v, oneChangeAtATime %v", name, actions, changes)
 		}
 	}
 }
