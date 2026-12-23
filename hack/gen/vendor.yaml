@@ -76,7 +76,35 @@ overrides:
     /v2/databases/metrics/credentials: DatabaseMetricsCredentials
     /v2/security/secrets/{secret}: SecuritySecret
     /v2/monitoring/sinks/destinations/{destination_uuid}: MonitoringSinkDestination
+    /v2/insights/log-export/destinations/{uuid}: InsightsLogExportDestination
+    /v2/insights/notification-channels/{id}: InsightsNotificationChannel
+    /v2/gen-ai/workspaces/{workspace_uuid}: AgentWorkspace
+    /v2/gen-ai/models/routers/{uuid}: AgentModelRouter
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: ActionGatewayMcpServerToolPolicy
+    /v2/action-gateway/output-views/{view_id}: ActionGatewayOutputView
+    /v2/harness-runtime/workspaces/{workspace_id}: HarnessWorkspace
+    /v2/harness-runtime/templates/{template_id}: HarnessTemplate
+    /v2/add-ons/saas/{resource_uuid}: AddonSaasResource
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: AgentScenarioSet
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: HarnessCheckpoint
   fakeServerFields:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}:
+      status: READY
+      error_message: null
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+      status: SCENARIO_SET_STATUS_READY
+    /v2/add-ons/saas/{resource_uuid}:
+      state: provisioned
+      sso_url: null
+    /v2/harness-runtime/workspaces/{workspace_id}:
+      created_by: null
+      updated_by: null
+      state: AVAILABLE
+    /v2/harness-runtime/templates/{template_id}:
+      status: TEMPLATE_STATUS_READY
+    /v2/gen-ai/workspaces/{workspace_uuid}:
+      created_by: null
+      created_by_email: null
     /v2/security/secrets/{secret}:
       delete_requested_at: null
       # The fake create already returns name. The focused test covers the GET secret field.
@@ -94,6 +122,48 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+      name: {type: string, required: true, example: example-scenarios}
+    /v2/add-ons/saas/{resource_uuid}:
+      metadata: {type: array, items: {type: string}, required: true, example: []}
+    /v2/harness-runtime/templates/{template_id}:
+      name: {type: string, required: true, example: example-template}
+      base_template: {type: string, required: true, example: sandbox}
+      source_oci_ref: {type: string, required: true, example: registry.example.com/team/runtime:1.0}
+    /v2/gen-ai/workspaces/{workspace_uuid}:
+      name: {type: string, required: true, example: Example workspace}
+      agent_uuids: {type: array, readOnly: true}
+    /v2/gen-ai/models/routers/{uuid}:
+      name: {type: string, required: true, example: example-router}
+      fallback_models:
+        type: array
+        required: true
+        items: {type: string}
+        example: [example-model]
+      regions: {type: array, readOnly: true}
+    /v2/insights/notification-channels/{id}:
+      slack:
+        allOf:
+        - type: object
+          required: [channel]
+          properties:
+            channel: {type: string}
+            webhook_url: {type: string, readOnly: true}
+      webhook:
+        type: object
+        properties:
+          url: {type: string, readOnly: true}
+          headers: {type: object, readOnly: true}
+          basic_auth:
+            type: object
+            required: [username]
+            properties:
+              username: {type: string}
+              password: {type: string, readOnly: true}
+          bearer_token: {type: object, readOnly: true}
+          signature: {type: object, readOnly: true}
+    /v2/insights/log-export/destinations/{uuid}:
+      headers: {type: array, items: {type: string}, required: true, example: []}
     /v2/monitoring/sinks/destinations/{destination_uuid}:
       config:
         type: object
@@ -123,6 +193,10 @@ overrides:
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: [scenarios, file_upload_scenario_set]
+    /v2/add-ons/saas/{resource_uuid}: [app_slug, plan_slug, metadata, linked_droplet_id, fleet_uuid]
+    /v2/harness-runtime/templates/{template_id}: [name]
+    /v2/gen-ai/agents/{uuid}: [workspace_uuid]
     /v2/security/secrets/{secret}: [name, region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
@@ -130,7 +204,70 @@ overrides:
     /v2/security/secrets/{secret}: {region: "{region}"}
   deleteQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
+  specVariants:
+  - /v2/insights/notification-channels/{id}
+  fakeSample:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+      scenarios:
+      - name: Example task
+        description: Ask for the status of a test deployment.
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: [example-server-ref_read]}
+    /v2/action-gateway/output-views/{view_id}: {tool: example_read, fields: [name]}
+    /v2/gen-ai/models/routers/{uuid}: {fallback_models: [example-model]}
+    /v2/insights/notification-channels/{id}:
+      email: {to: alerts@example.com}
   specValidations:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+    - rule: "(has(self.scenarios) && size(self.scenarios) > 0) != has(self.file_upload_scenario_set)"
+      message: Supply either a nonempty scenario array or an uploaded scenario file.
+    - rule: "!has(self.scenarios) || self.scenarios.all(item, has(item.name) && has(item.description) && !has(item.scenario_uuid))"
+      message: Give each inline scenario a name and description. DigitalOcean supplies its UUID.
+    - rule: "has(self.scenarios) == has(oldSelf.scenarios) && (!has(self.scenarios) || self.scenarios == oldSelf.scenarios) && has(self.file_upload_scenario_set) == has(oldSelf.file_upload_scenario_set) && (!has(self.file_upload_scenario_set) || self.file_upload_scenario_set == oldSelf.file_upload_scenario_set)"
+      message: Create a new scenario set when changing its source content.
+    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, key == 'name')"
+      message: Set scenario content directly.
+    /v2/add-ons/saas/{resource_uuid}:
+    - rule: "has(self.metadata) ? size(self.metadata) == 0 && (!has(self.secretRefs) || !('metadata' in self.secretRefs)) : has(self.secretRefs) && 'metadata' in self.secretRefs"
+      message: Set metadata to [] or set secretRefs.metadata to the complete JSON array.
+    - rule: "!has(self.fieldRefs) || !('metadata' in self.fieldRefs)"
+      message: Use a Secret reference for add-on metadata.
+    /v2/harness-runtime/workspaces/{workspace_id}:
+    - rule: has(self.idempotency_key) && size(self.idempotency_key) > 0 && size(self.idempotency_key) <= 255
+      message: Set a unique idempotency key of at most 255 characters.
+    - rule: self.idempotency_key == oldSelf.idempotency_key
+      message: The idempotency key is immutable.
+    /v2/harness-runtime/templates/{template_id}:
+    - rule: self.name == oldSelf.name
+      message: The template name is immutable.
+    /v2/action-gateway/mcp-servers/{server_ref}/tools:
+    - rule: has(self.enabledToolSlugs)
+      message: Supply the entire enabled tool list. An explicit empty list disables all tools.
+    - rule: self.serverRef == oldSelf.serverRef
+      message: The server reference is immutable.
+    /v2/action-gateway/output-views/{view_id}:
+    - rule: has(self.tool) != has(self.tool_id)
+      message: Supply either the tool name or the tool ID.
+    /v2/gen-ai/models/routers/{uuid}:
+    - rule: has(self.fallback_models) && size(self.fallback_models) > 0
+      message: Supply at least one fallback model. The list order sets failover priority.
+    /v2/insights/notification-channels/{id}:
+    - rule: "(has(self.email) ? 1 : 0) + (has(self.slack) ? 1 : 0) + (has(self.webhook) ? 1 : 0) == 1"
+      message: Configure exactly one of email, slack or webhook.
+    - rule: "has(self.email) == has(oldSelf.email) && has(self.slack) == has(oldSelf.slack) && has(self.webhook) == has(oldSelf.webhook)"
+      message: The channel type cannot change.
+    - rule: "!has(self.webhook) || (has(self.secretRefs) && 'webhook.url' in self.secretRefs)"
+      message: Set secretRefs.webhook.url for a webhook channel.
+    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, key in ['name', 'email.to', 'slack.channel'])"
+      message: Use Secret references for webhook delivery settings.
+    - rule: "!has(self.secretRefs) || self.secretRefs.all(key, (has(self.slack) && key == 'slack.webhook_url') || (has(self.webhook) && key in ['webhook.url', 'webhook.headers', 'webhook.basic_auth.password', 'webhook.bearer_token.token', 'webhook.signature.secret']))"
+      message: Use only the supported Secret reference keys for the configured channel type.
+    /v2/insights/log-export/destinations/{uuid}:
+    - rule: "has(self.headers) ? size(self.headers) == 0 && (!has(self.secretRefs) || !('headers' in self.secretRefs)) : has(self.secretRefs) && 'headers' in self.secretRefs"
+      message: Set headers to [] or set secretRefs.headers to the complete JSON header list.
+    - rule: "has(self.endpoint) && self.endpoint.matches('^https://[^/?#@ ]+(/[^?#]*)?$')"
+      message: Set an HTTPS endpoint directly with no username, password, query, or fragment.
+    - rule: "!has(self.fieldRefs) || !('headers' in self.fieldRefs)"
+      message: Use a Secret reference for the header list.
     /v2/monitoring/sinks/destinations/{destination_uuid}:
     - rule: "!has(self.secretRefs) || (('config.credentials.username' in self.secretRefs) == ('config.credentials.password' in self.secretRefs))"
       message: Set both OpenSearch credential references or omit both.
@@ -219,6 +356,11 @@ overrides:
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
   settle:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: {field: status, ready: [READY], failed: [FAILED]}
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: {field: status, ready: [SCENARIO_SET_STATUS_READY], failed: [SCENARIO_SET_STATUS_FAILED, SCENARIO_SET_STATUS_CANCELLED]}
+    /v2/add-ons/saas/{resource_uuid}: {field: state, ready: [provisioned], failed: [provisioning-failed, deprovisioning-failed]}
+    /v2/harness-runtime/workspaces/{workspace_id}: {field: state, ready: [AVAILABLE, ATTACHED], failed: [FAILED]}
+    /v2/harness-runtime/templates/{template_id}: {field: status, ready: [TEMPLATE_STATUS_READY], failed: [TEMPLATE_STATUS_FAILED]}
     /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
     /v2/databases/{database_cluster_uuid}: {field: status, ready: [online]}
     /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: {field: status, ready: [online]}
@@ -239,6 +381,7 @@ overrides:
     /v2/droplets/{droplet_id}: name
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: unordered}
     /v2/insights/alert-rules/{id}: {spec.notification_channels: unordered}
     /v2/databases/{database_cluster_uuid}/do_settings: {service_cnames: unordered}
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
@@ -274,6 +417,8 @@ overrides:
   # Reads that answer the object beside other fields, not alone in an
   # envelope named for it.
   envelope:
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: {response: "", request: ""}
+    /v2/action-gateway/output-views/{view_id}: {response: view, request: ""}
     /v2/databases/metrics/credentials: {response: "", request: ""}
     /v2/gen-ai/custom_models/{uuid}:
       response: model
@@ -298,7 +443,24 @@ overrides:
       request: ""
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
+  updateID:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
+    /v2/gen-ai/workspaces/{workspace_uuid}: workspace_uuid
+    /v2/gen-ai/models/routers/{uuid}: uuid
+  headerFields:
+    /v2/harness-runtime/workspaces/{workspace_id}:
+      idempotency_key: {type: string}
+  headers:
+    /v2/harness-runtime/workspaces/{workspace_id}:
+      create: {Idempotency-Key: "{idempotency_key}"}
   idFrom:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: checkpoint_id
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
+    /v2/add-ons/saas/{resource_uuid}: uuid
+    /v2/harness-runtime/workspaces/{workspace_id}: workspace_id
+    /v2/harness-runtime/templates/{template_id}: template_id
+    /v2/action-gateway/output-views/{view_id}: view_id
+    /v2/gen-ai/workspaces/{workspace_uuid}: uuid
     /v2/security/secrets/{secret}: name
     /v2/insights/dashboards/{uuid}: uuid
     /v2/functions/namespaces/{namespace_id}: namespace
@@ -322,13 +484,33 @@ overrides:
     /v2/tags/{tag_id}: name
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
+  readable:
+    /v2/harness-runtime/templates/{template_id}: [base_template, source_oci_ref]
+    /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
+    /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
   writeOnly:
+    /v2/add-ons/saas/{resource_uuid}: [metadata]
+    /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
+    /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
+    /v2/add-ons/saas/{resource_uuid}: [metadata, sso_url, message]
+    /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
+    /v2/action-gateway/output-views/{view_id}: [audit, team_id]
+    /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
+    /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
+    /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
+    /v2/add-ons/saas/{resource_uuid}: [sso_url, message]
+    /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
+    /v2/action-gateway/output-views/{view_id}: [audit, team_id]
+    /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
+    /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.url, webhook.headers, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials.username, config.credentials.password]
     /v2/security/secrets/{secret}: [values]
     /v2/databases/metrics/credentials: [credentials.basic_auth_username, credentials.basic_auth_password]

@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/scenario_sets",
+      "body": "{\"name\":\"example-scenarios\",\"scenarios\":[{\"description\":\"Ask for the status of a test deployment.\",\"name\":\"Example task\"}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"example-scenarios\",\"scenario_count\":123,\"scenario_set_uuid\":270000064,\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"example-scenarios\",\"scenario_count\":123,\"scenario_set_uuid\":270000064,\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"example-scenarios\",\"scenario_count\":123,\"scenario_set_uuid\":270000064,\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "body": "{\"name\":\"changed-name\",\"scenario_set_uuid\":\"270000064\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"changed-name\",\"scenario_count\":123,\"scenario_set_uuid\":\"270000064\",\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"changed-name\",\"scenario_count\":123,\"scenario_set_uuid\":\"270000064\",\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "body": "{\"name\":\"hfl-live-drift\",\"scenario_set_uuid\":\"270000064\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"hfl-live-drift\",\"scenario_count\":123,\"scenario_set_uuid\":\"270000064\",\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"hfl-live-drift\",\"scenario_count\":123,\"scenario_set_uuid\":\"270000064\",\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "body": "{\"name\":\"changed-name\",\"scenario_set_uuid\":\"270000064\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"changed-name\",\"scenario_count\":123,\"scenario_set_uuid\":\"270000064\",\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"scenario_set\":{\"bucket_name\":\"example name\",\"bucket_region\":\"example string\",\"created_at\":\"2023-01-01T00:00:00Z\",\"deleted_at\":\"2023-01-01T00:00:00Z\",\"description\":\"example string\",\"failure_reason\":\"example string\",\"generator_model_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"library_scenario_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"changed-name\",\"scenario_count\":123,\"scenario_set_uuid\":\"270000064\",\"source_export_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"source_goal_description\":\"example string\",\"source_kind\":\"SCENARIO_SET_SOURCE_KIND_UNSPECIFIED\",\"spaces_key\":\"example string\",\"status\":\"SCENARIO_SET_STATUS_READY\",\"updated_at\":\"2023-01-01T00:00:00Z\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scenario_sets/270000064",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
