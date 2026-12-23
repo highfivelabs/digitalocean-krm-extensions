@@ -88,3 +88,34 @@ func TestImmutableFieldsByReference(t *testing.T) {
 		}
 	}
 }
+
+// A run may name what it tests by reference, so that both can be applied
+// together, but it has to name something.
+func TestRunsByReference(t *testing.T) {
+	const simulation, evaluation = "agent.digitalocean.hfl.dev_agentsimulationruns.yaml", "agent.digitalocean.hfl.dev_agentmodelevaluationruns.yaml"
+	refs := func(fields ...string) map[string]any {
+		all := map[string]any{}
+		for _, field := range fields {
+			all[field] = map[string]any{"kind": "Example", "name": "example"}
+		}
+		return all
+	}
+	for _, tt := range []struct {
+		name, crd string
+		spec      map[string]any
+		allowed   bool
+	}{
+		{"agent by reference", simulation, map[string]any{"name": "a", "agent_config": map[string]any{},
+			"fieldRefs": refs("agent_config.agent_uuid", "scenario_set_uuid")}, true},
+		{"no agent", simulation, map[string]any{"name": "a", "agent_config": map[string]any{},
+			"fieldRefs": refs("scenario_set_uuid")}, false},
+		{"dataset and model by reference", evaluation, map[string]any{"name": "a",
+			"fieldRefs": refs("dataset_uuid", "candidate_model_uuid")}, true},
+		{"no model", evaluation, map[string]any{"name": "a", "fieldRefs": refs("dataset_uuid")}, false},
+		{"no dataset", evaluation, map[string]any{"name": "a", "candidate_model_name": "m"}, false},
+	} {
+		if err := updateErrors(t, tt.crd, tt.spec, tt.spec); (err == nil) != tt.allowed {
+			t.Errorf("%s: allowed %v, want %v (%v)", tt.name, err == nil, tt.allowed, err)
+		}
+	}
+}

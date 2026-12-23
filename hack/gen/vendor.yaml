@@ -349,12 +349,12 @@ overrides:
     - rule: "!has(self.fieldRefs) || !('api_key' in self.fieldRefs)"
       message: Set the provider key through secretRefs.api_key.
     /v2/gen-ai/simulation_runs/{run_uuid}:
-    - rule: has(self.agent_config) && (has(self.agent_config.agent_uuid) || has(self.agent_config.agent_deployment_uuid))
-      message: Supply a candidate agent or its deployment UUID.
+    - rule: "(has(self.agent_config) && (has(self.agent_config.agent_uuid) || has(self.agent_config.agent_deployment_uuid))) || (has(self.fieldRefs) && ('agent_config.agent_uuid' in self.fieldRefs || 'agent_config.agent_deployment_uuid' in self.fieldRefs))"
+      message: Supply a candidate agent or its deployment UUID, directly or through fieldRefs with agent_config set to {}.
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}:
-    - rule: has(self.dataset_uuid) || has(self.eval_preset_uuid)
+    - rule: "has(self.dataset_uuid) || has(self.eval_preset_uuid) || (has(self.fieldRefs) && ('dataset_uuid' in self.fieldRefs || 'eval_preset_uuid' in self.fieldRefs))"
       message: Supply a dataset or an existing evaluation preset.
-    - rule: has(self.candidate_model_uuid) || has(self.candidate_model_name)
+    - rule: "has(self.candidate_model_uuid) || has(self.candidate_model_name) || (has(self.fieldRefs) && ('candidate_model_uuid' in self.fieldRefs || 'candidate_model_name' in self.fieldRefs))"
       message: Supply a candidate model UUID or name.
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
     - rule: "(has(self.scenarios) && size(self.scenarios) > 0) != has(self.file_upload_scenario_set)"
