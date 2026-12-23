@@ -56,6 +56,8 @@ spec:
                 type: string
               ip_range:
                 type: string
+              default:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -100,6 +102,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.region) || (has(self.fieldRefs) && 'region' in self.fieldRefs) || (has(self.secretRefs) && 'region' in self.secretRefs)
               message: spec.region is required (or set it from spec.fieldRefs.region or spec.secretRefs.region)
+            - rule: "!has(self.default) || self.default"
+              message: Make another VPC the region's default instead. The API cannot leave a region without one.
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

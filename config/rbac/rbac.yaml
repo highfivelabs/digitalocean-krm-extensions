@@ -162,6 +162,7 @@ rules:
   - vpcnatgateways
   - vpcpeerings
   - vpcs
+  - vpcsubnetroutes
   - vpcsubnets
   verbs:
   - get
@@ -316,6 +317,7 @@ rules:
   - vpcnatgateways/status
   - vpcpeerings/status
   - vpcs/status
+  - vpcsubnetroutes/status
   - vpcsubnets/status
   verbs:
   - get
@@ -468,6 +470,7 @@ rules:
   - vpcnatgateways/finalizers
   - vpcpeerings/finalizers
   - vpcs/finalizers
+  - vpcsubnetroutes/finalizers
   - vpcsubnets/finalizers
   verbs:
   - update

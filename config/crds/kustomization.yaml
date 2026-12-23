@@ -110,4 +110,5 @@ resources:
 - vpc.digitalocean.hfl.dev_vpcnatgateways.yaml
 - vpc.digitalocean.hfl.dev_vpcpeerings.yaml
 - vpc.digitalocean.hfl.dev_vpcs.yaml
+- vpc.digitalocean.hfl.dev_vpcsubnetroutes.yaml
 - vpc.digitalocean.hfl.dev_vpcsubnets.yaml

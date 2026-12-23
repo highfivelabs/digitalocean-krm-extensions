@@ -8,21 +8,21 @@
       "body": "{\"description\":\"hfl-live\",\"name\":\"{{name}}\",\"region\":\"nyc3\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/vpcs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/vpcs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "PATCH",
@@ -30,14 +30,14 @@
       "body": "{\"description\":\"hfl-live-2\",\"name\":\"{{name}}\",\"region\":\"nyc3\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/vpcs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "PATCH",
@@ -45,14 +45,14 @@
       "body": "{\"description\":\"hfl-live-3\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live-3\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live-3\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/vpcs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live-3\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live-3\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "PATCH",
@@ -60,14 +60,14 @@
       "body": "{\"description\":\"hfl-live-2\",\"name\":\"{{name}}\",\"region\":\"nyc3\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "GET",
       "path": "/v2/vpcs/270000004",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"default\":true,\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
+      "response": "{\"vpc\":{\"created_at\":\"2020-03-13T19:20:47.442049222Z\",\"description\":\"hfl-live-2\",\"id\":270000004,\"name\":\"{{name}}\",\"region\":\"nyc3\",\"urn\":\"do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4\"}}\n"
     },
     {
       "method": "DELETE",
