@@ -17,6 +17,7 @@ metadata:
 rules:
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -31,6 +32,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
@@ -60,11 +62,13 @@ rules:
   - actiongatewayoutputviews
   - actiongatewayprovidercredentials
   - actiongatewaytoolbelts
+  - addonsaasresources
   - agentfunctions
   - agentknowledgebaseattachments
   - agentmodelrouters
   - agentroutes
   - agents
+  - agentscenariosets
   - agentworkspaces
   - apps
   - byoipprefixes
@@ -100,6 +104,9 @@ rules:
   - floatingips
   - functionnamespaces
   - functiontriggers
+  - harnesscheckpoints
+  - harnesstemplates
+  - harnessworkspaces
   - insightsalertrules
   - insightsdashboards
   - insightslogexportdestinations
@@ -150,6 +157,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -164,6 +172,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
@@ -193,11 +202,13 @@ rules:
   - actiongatewayoutputviews/status
   - actiongatewayprovidercredentials/status
   - actiongatewaytoolbelts/status
+  - addonsaasresources/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
   - agentmodelrouters/status
   - agentroutes/status
   - agents/status
+  - agentscenariosets/status
   - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
@@ -233,6 +244,9 @@ rules:
   - floatingips/status
   - functionnamespaces/status
   - functiontriggers/status
+  - harnesscheckpoints/status
+  - harnesstemplates/status
+  - harnessworkspaces/status
   - insightsalertrules/status
   - insightsdashboards/status
   - insightslogexportdestinations/status
@@ -281,6 +295,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -295,6 +310,7 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
@@ -324,11 +340,13 @@ rules:
   - actiongatewayoutputviews/finalizers
   - actiongatewayprovidercredentials/finalizers
   - actiongatewaytoolbelts/finalizers
+  - addonsaasresources/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
   - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
+  - agentscenariosets/finalizers
   - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
@@ -364,6 +382,9 @@ rules:
   - floatingips/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
+  - harnesscheckpoints/finalizers
+  - harnesstemplates/finalizers
+  - harnessworkspaces/finalizers
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
   - insightslogexportdestinations/finalizers

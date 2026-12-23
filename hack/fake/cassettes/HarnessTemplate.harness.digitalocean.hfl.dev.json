@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/harness-runtime/templates",
+      "body": "{\"base_template\":\"sandbox\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"sandbox\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"sandbox\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"sandbox\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "body": "{\"base_template\":\"changed-base_template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"changed-base_template\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"changed-base_template\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "body": "{\"base_template\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"hfl-live-drift\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"hfl-live-drift\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "body": "{\"base_template\":\"changed-base_template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"changed-base_template\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"base_template\":\"changed-base_template\",\"created_at\":\"2026-08-01T12:00:00Z\",\"name\":\"example-template\",\"source_oci_ref\":\"registry.example.com/team/runtime:1.0\",\"spec\":{},\"status\":\"TEMPLATE_STATUS_READY\",\"template_id\":270000062,\"updated_at\":\"2026-08-01T12:05:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/templates/270000062",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

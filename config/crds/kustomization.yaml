@@ -9,11 +9,13 @@ resources:
 - action.digitalocean.hfl.dev_actiongatewayoutputviews.yaml
 - action.digitalocean.hfl.dev_actiongatewayprovidercredentials.yaml
 - action.digitalocean.hfl.dev_actiongatewaytoolbelts.yaml
+- addon.digitalocean.hfl.dev_addonsaasresources.yaml
 - agent.digitalocean.hfl.dev_agentfunctions.yaml
 - agent.digitalocean.hfl.dev_agentknowledgebaseattachments.yaml
 - agent.digitalocean.hfl.dev_agentmodelrouters.yaml
 - agent.digitalocean.hfl.dev_agentroutes.yaml
 - agent.digitalocean.hfl.dev_agents.yaml
+- agent.digitalocean.hfl.dev_agentscenariosets.yaml
 - agent.digitalocean.hfl.dev_agentworkspaces.yaml
 - app.digitalocean.hfl.dev_apps.yaml
 - byoip.digitalocean.hfl.dev_byoipprefixes.yaml
@@ -50,6 +52,9 @@ resources:
 - floating.digitalocean.hfl.dev_floatingips.yaml
 - function.digitalocean.hfl.dev_functionnamespaces.yaml
 - function.digitalocean.hfl.dev_functiontriggers.yaml
+- harness.digitalocean.hfl.dev_harnesscheckpoints.yaml
+- harness.digitalocean.hfl.dev_harnesstemplates.yaml
+- harness.digitalocean.hfl.dev_harnessworkspaces.yaml
 - insights.digitalocean.hfl.dev_insightsalertrules.yaml
 - insights.digitalocean.hfl.dev_insightsdashboards.yaml
 - insights.digitalocean.hfl.dev_insightslogexportdestinations.yaml
