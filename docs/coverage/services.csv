@@ -1,7 +1,7 @@
 service,resources_total,resources_official,resources_ours_beyond,pct_covered
 account,1,0,1,100.0
-action-gateway,7,0,5,71.4
-add-ons,1,0,0,0.0
+action-gateway,7,0,7,100.0
+add-ons,1,0,1,100.0
 apps,1,0,1,100.0
 byoip_prefixes,1,0,1,100.0
 cdn,1,0,1,100.0
@@ -13,14 +13,14 @@ droplets,2,0,2,100.0
 firewalls,1,0,1,100.0
 floating_ips,1,0,1,100.0
 functions,2,0,2,100.0
-gen-ai,13,0,5,38.5
-harness-runtime,7,0,0,0.0
+gen-ai,13,0,8,61.5
+harness-runtime,7,0,3,42.9
 images,1,0,1,100.0
-insights,5,0,2,40.0
+insights,5,0,4,80.0
 kubernetes,2,0,2,100.0
 load_balancers,1,0,1,100.0
 microvms,4,0,3,75.0
-monitoring,3,0,1,33.3
+monitoring,3,0,2,66.7
 nfs,2,0,2,100.0
 partner_network_connect,1,0,1,100.0
 projects,2,0,2,100.0
@@ -28,7 +28,7 @@ registries,1,0,1,100.0
 reserved_ips,1,0,1,100.0
 reserved_ipv6,1,0,1,100.0
 sandboxes,2,0,0,0.0
-security,1,0,0,0.0
+security,1,0,1,100.0
 spaces,1,0,1,100.0
 tags,1,0,1,100.0
 uptime,2,0,2,100.0

@@ -71,6 +71,36 @@ managed databases in the account. Use one object per account. Set
 to read existing credentials. Set `spec.writeSecretRef.name` to export them
 using the same dotted keys in a separate Kubernetes Secret.
 
+`SecuritySecret` manages one DigitalOcean Secrets Manager secret in a fixed
+region. Set `spec.secretRefs.values` to a Kubernetes Secret key containing a
+nonempty JSON object of string values. The map is authoritative. An update
+removes keys omitted from the input. To export the current map, set
+`spec.writeSecretRef.name` to a separate Secret. Its `values` key contains
+JSON, and the controller omits values from status. Deleting the Kubernetes
+object requests DigitalOcean's recoverable deletion. Use
+`krm.hfl.dev/deletion-policy: abandon` to keep the DigitalOcean secret.
+
+```mermaid
+flowchart LR
+    source["Input Kubernetes Secret"] --> controller["KRM controller"]
+    controller -->|"Versioned update"| service["DigitalOcean Secrets Manager"]
+    service -->|"Current version and values"| controller
+    controller --> output["Optional output Kubernetes Secret"]
+```
+
+`InsightsLogExportDestination` takes an HTTPS OTLP/HTTP base endpoint.
+Set `spec.headers: []` explicitly for a collector that needs no headers,
+or set `spec.secretRefs.headers` to a Secret key containing a JSON array
+of `{name, value, secret}` objects. Each update sends the complete list.
+Use `secret: true` without a value to retain an existing secret header.
+A log export policy can reference the destination's `status.id`.
+
+`InsightsNotificationChannel` accepts exactly one of `email`, `slack`,
+and `webhook`. Use dotted `spec.secretRefs` keys for `slack.webhook_url`,
+`webhook.url`, `webhook.headers`, `webhook.basic_auth.password`,
+`webhook.bearer_token.token`, and `webhook.signature.secret` as applicable.
+The `webhook.headers` Secret key contains a JSON object of string values.
+
 ## Install
 
 ```sh
