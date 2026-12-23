@@ -39,6 +39,7 @@ firewalls,/v2/firewalls/{firewall_id},crud,digitalocean_firewall,,Firewall
 floating_ips,/v2/floating_ips/{floating_ip},crud,digitalocean_floating_ip,,FloatingIp;FloatingIpAssignment
 functions,/v2/functions/namespaces/{namespace_id},crud,,,FunctionNamespace
 functions,/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name},crud,,,FunctionTrigger
+gen-ai,/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid},crud,,,AgentApiKey
 gen-ai,/v2/gen-ai/agents/{uuid},crud,digitalocean_agent_platform_agent,,Agent;AgentFunction;AgentKnowledgeBaseAttachment
 gen-ai,/v2/gen-ai/agents/{uuid}/versions,settings,,,
 gen-ai,/v2/gen-ai/anthropic/keys/{api_key_uuid},crud,,,AgentAnthropicApiKey
@@ -51,7 +52,7 @@ gen-ai,/v2/gen-ai/openai/keys/{api_key_uuid},crud,digitalocean_agent_platform_op
 gen-ai,/v2/gen-ai/scenario_sets/{scenario_set_uuid},crud,,,AgentScenarioSet
 gen-ai,/v2/gen-ai/simulation_runs/{run_uuid},crud,,,AgentSimulationRun
 gen-ai,/v2/gen-ai/workspaces/{workspace_uuid},crud,,,AgentWorkspace
-gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,
+gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,AgentWorkspaceMembership
 harness-runtime,/v2/harness-runtime/auth/{provider}/connections/{connection_id},crud,,,
 harness-runtime,/v2/harness-runtime/configs/{config_id},crud,,,
 harness-runtime,/v2/harness-runtime/sessions/{session_id},crud,,,

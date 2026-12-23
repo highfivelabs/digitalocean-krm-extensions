@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/scheduled-indexing",
+      "body": "{\"days\":[1,4],\"knowledge_base_uuid\":\"3f2a1c90-0000-4000-8000-000000000002\",\"time\":\"02:00\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"indexing_info\":{\"days\":[1,4],\"is_active\":true,\"knowledge_base_uuid\":\"3f2a1c90-0000-4000-8000-000000000002\",\"next_run_at\":\"2026-01-05T02:00:00Z\",\"time\":\"02:00\",\"uuid\":270000073}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scheduled-indexing/knowledge-base/3f2a1c90-0000-4000-8000-000000000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"indexing_info\":{\"days\":[1,4],\"is_active\":true,\"knowledge_base_uuid\":\"3f2a1c90-0000-4000-8000-000000000002\",\"next_run_at\":\"2026-01-05T02:00:00Z\",\"time\":\"02:00\",\"uuid\":270000073}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/scheduled-indexing/270000073",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/scheduled-indexing/knowledge-base/3f2a1c90-0000-4000-8000-000000000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"indexing_info\":{}}\n"
+    }
+  ]
+}

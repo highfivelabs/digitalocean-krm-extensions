@@ -85,9 +85,13 @@ overrides:
     /v2/gen-ai/simulation_runs/{run_uuid}: AgentSimulationRun
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: AgentAnthropicApiKey
     /v2/insights/log-export/policies/{uuid}: InsightsLogExportPolicy
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: AgentApiKey
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: AgentWorkspaceMembership
   fakeServerFields:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
       created_by: null
+      deleted_at: null
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}:
       deleted_at: null
     /v2/gen-ai/simulation_runs/{run_uuid}:
       status: SIMULATION_RUN_STATUS_SUCCEEDED
@@ -141,6 +145,28 @@ overrides:
     /v2/vector-databases/{id}:
       config:
         $ref: "#/components/schemas/vector_databases.definitions.vectordbVectorDBConfig"
+    # Settings only the agent's update takes. The create leaves them out, and
+    # the first sync after it sends them.
+    /v2/gen-ai/agents/{uuid}:
+      agent_log_insights_enabled: {type: boolean}
+      allowed_domains: {type: array, items: {type: string}}
+      conversation_logs_enabled: {type: boolean}
+      k: {type: integer, format: int64}
+      max_tokens: {type: integer, format: int64}
+      provide_citations: {type: boolean}
+      retrieval_method:
+        type: string
+        enum: [RETRIEVAL_METHOD_REWRITE, RETRIEVAL_METHOD_STEP_BACK, RETRIEVAL_METHOD_SUB_QUERIES, RETRIEVAL_METHOD_NONE]
+      temperature: {type: number, format: float}
+      top_p: {type: number, format: float}
+      visibility:
+        type: string
+        enum: [VISIBILITY_DISABLED, VISIBILITY_PLAYGROUND, VISIBILITY_PUBLIC, VISIBILITY_PRIVATE]
+    /v2/gen-ai/custom_models/{uuid}:
+      input_modalities: {type: array, items: {type: string}}
+      output_modalities: {type: array, items: {type: string}}
+      license: {type: string}
+      parameters: {type: string, format: uint64}
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
       api_key: {type: string, readOnly: true}
       name: {type: string, required: true, example: example-provider-key}
@@ -239,13 +265,16 @@ overrides:
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: [scenarios, file_upload_scenario_set]
     /v2/add-ons/saas/{resource_uuid}: [app_slug, plan_slug, metadata, linked_droplet_id, fleet_uuid]
     /v2/harness-runtime/templates/{template_id}: [name]
-    /v2/gen-ai/agents/{uuid}: [workspace_uuid]
+    /v2/gen-ai/agents/{uuid}: [workspace_uuid, region, knowledge_base_uuid]
+    /v2/gen-ai/custom_models/{uuid}: [accept_hf_token_storage, accept_terms_and_conditions, preferred_gpu_region, source_ref, source_type]
     /v2/security/secrets/{secret}: [name, region]
     /v2/insights/log-export/policies/{uuid}: [region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
   readQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: {per_page: "200"}
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: {per_page: "200"}
   deleteQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
   specVariants:
@@ -265,6 +294,7 @@ overrides:
     /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: [example-server-ref_read]}
     /v2/action-gateway/output-views/{view_id}: {tool: example_read, fields: [name]}
     /v2/gen-ai/models/routers/{uuid}: {fallback_models: [example-model]}
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: {agent_uuids: [example-agent-uuid]}
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
   specValidations:
@@ -314,6 +344,11 @@ overrides:
     /v2/gen-ai/models/routers/{uuid}:
     - rule: has(self.fallback_models) && size(self.fallback_models) > 0
       message: Supply at least one fallback model. The list order sets failover priority.
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents:
+    - rule: has(self.agent_uuids) && size(self.agent_uuids) > 0
+      message: List at least one agent. The API moves agents into a workspace and removes none.
+    - rule: "has(self.workspace_uuid) == has(oldSelf.workspace_uuid) && (!has(self.workspace_uuid) || self.workspace_uuid == oldSelf.workspace_uuid)"
+      message: The workspace is immutable.
     /v2/insights/notification-channels/{id}:
     - rule: "(has(self.email) ? 1 : 0) + (has(self.slack) ? 1 : 0) + (has(self.webhook) ? 1 : 0) == 1"
       message: Configure exactly one of email, slack or webhook.
@@ -391,6 +426,8 @@ overrides:
   # off and on again. Resizing the disk requires an explicit preference.
   omitOnCreate:
     /v2/vector-databases/{id}: [config]
+    /v2/gen-ai/agents/{uuid}: [agent_log_insights_enabled, allowed_domains, conversation_logs_enabled, k, max_tokens, provide_citations, retrieval_method, temperature, top_p, visibility]
+    /v2/gen-ai/custom_models/{uuid}: [input_modalities, output_modalities, license, parameters]
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/databases/{database_cluster_uuid}: [maintenance_window]
   actions:
@@ -407,6 +444,12 @@ overrides:
         path: /v2/vector-databases/{id}
         when: {status: active}
         request: {id: "{id}", config: "{config}", project_id: "{project_id}"}
+    /v2/gen-ai/agents/{uuid}:
+    - fields: [visibility]
+      calls:
+      - method: PUT
+        path: /v2/gen-ai/agents/{uuid}/deployment_visibility
+        request: {uuid: "{uuid}", visibility: "{visibility}"}
     /v2/databases/{database_cluster_uuid}:
     # The maintenance window's write completes before a resize starts.
     - fields: [maintenance_window]
@@ -474,6 +517,7 @@ overrides:
     /v2/harness-runtime/workspaces/{workspace_id}: {field: state, ready: [AVAILABLE, ATTACHED], failed: [FAILED]}
     /v2/harness-runtime/templates/{template_id}: {field: status, ready: [TEMPLATE_STATUS_READY], failed: [TEMPLATE_STATUS_FAILED]}
     /v2/vector-databases/{id}: {field: status, ready: [active], failed: [errored]}
+    /v2/gen-ai/custom_models/{uuid}: {field: status, ready: [STATUS_READY], failed: [STATUS_FAILED]}
     /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
     /v2/databases/{database_cluster_uuid}: {field: status, ready: [online]}
     /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: {field: status, ready: [online]}
@@ -495,6 +539,7 @@ overrides:
   # Sent as a slug, read back as the object it names ({"slug": ...}).
   compare:
     /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: unordered}
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: {agent_uuids: unordered}
     /v2/insights/alert-rules/{id}: {spec.notification_channels: unordered}
     /v2/databases/{database_cluster_uuid}/do_settings: {service_cnames: unordered}
     /v2/vector-databases/{id}: {tags: unordered}
@@ -504,6 +549,7 @@ overrides:
   # URLs on a MicroVM.
   readFrom:
     /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: {path: "/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources", list: knowledge_base_data_sources, field: uuid}
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: {path: "/v2/gen-ai/agents/{agent_uuid}/api_keys", list: api_key_infos, field: uuid}
     /v2/microvms/{microvm_id}/urls/{url_id}: {path: "/v2/microvms/{microvm_id}", list: microvm/urls, field: id}
   updates:
     /v2/projects/default: {path: /v2/projects/default, method: patch}
@@ -549,6 +595,8 @@ overrides:
     /v2/gen-ai/knowledge_bases/{uuid}:
       response: knowledge_base
       request: ""
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: {response: api_key_info, request: ""}
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: {response: "", request: ""}
     /v2/gen-ai/openai/keys/{api_key_uuid}:
       response: api_key_info
       request: ""
@@ -596,6 +644,7 @@ overrides:
     /v2/gen-ai/knowledge_bases/{uuid}: uuid
     /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: uuid
     /v2/gen-ai/openai/keys/{api_key_uuid}: uuid
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: uuid
     /v2/action-gateway/mcp-servers/{server_ref}: serverRef
     /v2/byoip_prefixes/{byoip_prefix_uuid}: uuid
     /v2/registries/{registry_name}: name
@@ -616,6 +665,8 @@ overrides:
     /v2/harness-runtime/templates/{template_id}: [base_template, source_oci_ref]
     /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
     /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
+    /v2/gen-ai/agents/{uuid}: [agent_log_insights_enabled, allowed_domains, visibility]
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: [agent_uuids]
   writeOnly:
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key]
@@ -625,6 +676,7 @@ overrides:
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: [secret_key, created_by]
     /v2/gen-ai/simulation_runs/{run_uuid}: [created_by_user_email, created_by_user_id, failure_reason, user_simulator_config]
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_inference_config, error_description]
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
@@ -639,6 +691,7 @@ overrides:
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
+    /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: [secret_key, created_by]
     /v2/gen-ai/simulation_runs/{run_uuid}: [created_by_user_email, created_by_user_id, failure_reason, user_simulator_config]
     /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}: [candidate_inference_config, error_description]
     /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]

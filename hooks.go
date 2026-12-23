@@ -23,10 +23,13 @@ var kubernetesMinorVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+$`)
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
 	"AgentAnthropicApiKey":             {redactManagedAPIErrors},
+	"AgentApiKey":                      {redactManagedAPIErrors},
 	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors},
 	"HarnessTemplate":                  {projectHarnessTemplateBuild},
 	"ActionGatewayMcpServerToolPolicy": {projectEnabledServerTools},
 	"AgentModelRouter":                 {normalizeGenAIModelRouterRead},
+	"Agent":                            {projectAgentSettings},
+	"AgentWorkspaceMembership":         {projectWorkspaceAgents},
 	"InsightsNotificationChannel":      {prepareInsightsNotificationChannel, redactManagedAPIErrors},
 	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},
 	"MonitoringSinkDestination":        {redactManagedAPIErrors},

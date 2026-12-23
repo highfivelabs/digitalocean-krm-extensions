@@ -11,6 +11,9 @@ resources:
 - action.digitalocean.hfl.dev_actiongatewaytoolbelts.yaml
 - addon.digitalocean.hfl.dev_addonsaasresources.yaml
 - agent.digitalocean.hfl.dev_agentanthropicapikeys.yaml
+- agent.digitalocean.hfl.dev_agentapikeys.yaml
+- agent.digitalocean.hfl.dev_agentevaluationmetrics.yaml
+- agent.digitalocean.hfl.dev_agentevaluationtestcases.yaml
 - agent.digitalocean.hfl.dev_agentfunctions.yaml
 - agent.digitalocean.hfl.dev_agentknowledgebaseattachments.yaml
 - agent.digitalocean.hfl.dev_agentmodelevaluationruns.yaml
@@ -19,6 +22,7 @@ resources:
 - agent.digitalocean.hfl.dev_agents.yaml
 - agent.digitalocean.hfl.dev_agentscenariosets.yaml
 - agent.digitalocean.hfl.dev_agentsimulationruns.yaml
+- agent.digitalocean.hfl.dev_agentworkspacememberships.yaml
 - agent.digitalocean.hfl.dev_agentworkspaces.yaml
 - app.digitalocean.hfl.dev_apps.yaml
 - byoip.digitalocean.hfl.dev_byoipprefixes.yaml
@@ -69,6 +73,7 @@ resources:
 - insights.digitalocean.hfl.dev_insightslogexportpolicies.yaml
 - insights.digitalocean.hfl.dev_insightsnotificationchannels.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebasedatasources.yaml
+- knowledge.digitalocean.hfl.dev_knowledgebaseindexingschedules.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebases.yaml
 - kubernetes.digitalocean.hfl.dev_kubernetesclusters.yaml
 - kubernetes.digitalocean.hfl.dev_kubernetesnodepools.yaml

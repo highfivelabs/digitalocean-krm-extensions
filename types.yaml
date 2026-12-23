@@ -205,6 +205,26 @@ kinds:
   create:
     method: POST
     path: /v2/gen-ai/agents
+    request:
+      anthropic_key_uuid: "{anthropic_key_uuid}"
+      description: "{description}"
+      instruction: "{instruction}"
+      knowledge_base_uuid: "{knowledge_base_uuid}"
+      mcp_servers: "{mcp_servers}"
+      model_provider_key_uuid: "{model_provider_key_uuid}"
+      model_router_uuid: "{model_router_uuid}"
+      model_uuid: "{model_uuid}"
+      name: "{name}"
+      open_ai_key_uuid: "{open_ai_key_uuid}"
+      project_id: "{project_id}"
+      reasoning_effort: "{reasoning_effort}"
+      region: "{region}"
+      router_preset_slug: "{router_preset_slug}"
+      tags: "{tags}"
+      thinking_token_budget: "{thinking_token_budget}"
+      web_fetch_enabled: "{web_fetch_enabled}"
+      web_search_enabled: "{web_search_enabled}"
+      workspace_uuid: "{workspace_uuid}"
   read:
     method: GET
     path: /v2/gen-ai/agents/{uuid}
@@ -214,6 +234,15 @@ kinds:
   delete:
     method: DELETE
     path: /v2/gen-ai/agents/{uuid}
+  actions:
+  - fields:
+    - visibility
+    calls:
+    - method: PUT
+      path: /v2/gen-ai/agents/{uuid}/deployment_visibility
+      request:
+        uuid: "{uuid}"
+        visibility: "{visibility}"
   id:
     param: uuid
     from: uuid
@@ -227,6 +256,8 @@ kinds:
   - router_preset_slug
   - workspace_uuid
   createOnly:
+  - knowledge_base_uuid
+  - region
   - workspace_uuid
   envelope: agent
   terraform:
@@ -240,30 +271,23 @@ kinds:
     chatbot: {}
     chatbot_identifiers: []
     child_agents: []
-    conversation_logs_enabled: true
     created_at: '2023-01-01T00:00:00Z'
     deployment: {}
     functions: []
     guardrails: []
     if_case: example string
-    k: 123
     knowledge_bases: []
     logging_config: {}
-    max_tokens: 123
     model: {}
     model_provider_key: {}
     model_router: {}
     openai_api_key: {}
     parent_agents: []
-    provide_citations: true
-    retrieval_method: RETRIEVAL_METHOD_UNKNOWN
     route_created_at: '2023-01-01T00:00:00Z'
     route_created_by: '12345'
     route_name: example name
     route_uuid: 123e4567-e89b-12d3-a456-426614174000
-    temperature: 123
     template: {}
-    top_p: 123
     updated_at: '2023-01-01T00:00:00Z'
     url: example string
     user_id: '12345'
@@ -287,6 +311,15 @@ kinds:
   create:
     method: POST
     path: /v2/gen-ai/custom_models/import
+    request:
+      accept_hf_token_storage: "{accept_hf_token_storage}"
+      accept_terms_and_conditions: "{accept_terms_and_conditions}"
+      description: "{description}"
+      name: "{name}"
+      preferred_gpu_region: "{preferred_gpu_region}"
+      source_ref: "{source_ref}"
+      source_type: "{source_type}"
+      tags: "{tags}"
   read:
     method: GET
     path: /v2/gen-ai/custom_models/{uuid}
@@ -303,6 +336,18 @@ kinds:
   - accept_hf_token_storage
   - accept_terms_and_conditions
   - preferred_gpu_region
+  createOnly:
+  - accept_hf_token_storage
+  - accept_terms_and_conditions
+  - preferred_gpu_region
+  - source_ref
+  - source_type
+  settle:
+    field: status
+    ready:
+    - STATUS_READY
+    failed:
+    - STATUS_FAILED
   envelope: model
   terraform:
   - digitalocean_agent_platform_custom_model
@@ -317,10 +362,6 @@ kinds:
     created_at: '2023-01-01T00:00:00Z'
     error_message: example string
     file_count: 123
-    input_modalities: []
-    license: example string
-    output_modalities: []
-    parameters: '12345'
     status: STATUS_UNSPECIFIED
     storage_region: example string
     team_id: '12345'
@@ -4148,4 +4189,197 @@ kinds:
   serverFields:
     created_at: '2026-11-20T09:45:00Z'
     updated_at: '2026-11-20T09:45:00Z'
+  readiness: fake
+- kind: AgentApiKey
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentapikeys
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/agents/{agent_uuid}/api_keys
+  read:
+    method: GET
+    path: /v2/gen-ai/agents/{agent_uuid}/api_keys
+    find:
+      list: api_key_infos
+      field: uuid
+      param: api_key_uuid
+    query:
+      per_page: '200'
+  update:
+    method: PUT
+    path: /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}
+  params:
+  - name: agent_uuid
+    field: agent_uuid
+  id:
+    param: api_key_uuid
+    from: uuid
+  writeOnly:
+  - agent_uuid
+  envelope: api_key_info
+  terraform: []
+  sample:
+    agent_uuid: example-agent-uuid
+    name: example-name
+  serverFields:
+    created_at: '2023-01-01T00:00:00Z'
+    created_by: '12345'
+    deleted_at: null
+    secret_key: example string
+  secretOutputs:
+  - created_by
+  - secret_key
+  redact:
+  - created_by
+  - secret_key
+  readiness: fake
+- kind: AgentWorkspaceMembership
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentworkspacememberships
+  shape: settings
+  read:
+    method: GET
+    path: /v2/gen-ai/workspaces/{workspace_uuid}/agents
+    query:
+      per_page: '200'
+  update:
+    method: PUT
+    path: /v2/gen-ai/workspaces/{workspace_uuid}/agents
+  params:
+  - name: workspace_uuid
+    field: workspace_uuid
+  writeOnly:
+  - workspace_uuid
+  compare:
+    agent_uuids: unordered
+  terraform: []
+  sample:
+    workspace_uuid: example-workspace-uuid
+    agent_uuids:
+    - example-agent-uuid
+  serverFields:
+    agents: []
+    links: {}
+    meta: {}
+  readiness: fake
+- kind: AgentEvaluationMetric
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentevaluationmetrics
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/custom_evaluation_metrics
+    envelope: metric
+  read:
+    method: GET
+    path: /v2/gen-ai/model_evaluation_metrics
+    find:
+      list: metrics
+      field: metric_uuid
+      param: id
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/custom_evaluation_metrics/{id}
+  id:
+    param: id
+    from: metric_uuid
+  writeOnly:
+  - config
+  terraform: []
+  sample:
+    metric_name: example-tone
+    description: Judges whether an answer is polite.
+    config:
+      scoring_prompt: Score how polite the answer is.
+      requires_ground_truth: false
+  serverFields:
+    source: EVALUATION_METRIC_SOURCE_CUSTOM
+  readiness: fake
+- kind: AgentEvaluationTestCase
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentevaluationtestcases
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/evaluation_test_cases
+  read:
+    method: GET
+    path: /v2/gen-ai/evaluation_test_cases/{id}
+    envelope: evaluation_test_case
+  update:
+    method: PUT
+    path: /v2/gen-ai/evaluation_test_cases/{id}
+    request:
+      test_case_uuid: "{id}"
+      name: "{name}"
+      description: "{description}"
+      dataset_uuid: "{dataset_uuid}"
+      metrics:
+        metric_uuids: "{metrics}"
+      star_metric: "{star_metric}"
+  id:
+    param: id
+    from: test_case_uuid
+  forget: The API has no call that deletes an evaluation test case.
+  writeOnly:
+  - metrics
+  - workspace_uuid
+  createOnly:
+  - workspace_uuid
+  terraform: []
+  sample:
+    name: example-questions
+    dataset_uuid: 3f2a1c90-0000-4000-8000-000000000022
+    metrics:
+    - 3f2a1c90-0000-4000-8000-000000000023
+  secretOutputs:
+  - created_by_user_email
+  - created_by_user_id
+  redact:
+  - created_by_user_email
+  - created_by_user_id
+  readiness: fake
+- kind: KnowledgeBaseIndexingSchedule
+  group: knowledge.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: knowledgebaseindexingschedules
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/scheduled-indexing
+  read:
+    method: GET
+    path: /v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}
+    absent:
+      uuid: null
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/scheduled-indexing/{id}
+  params:
+  - name: knowledge_base_uuid
+    field: knowledge_base_uuid
+    inBody: true
+  id:
+    param: id
+    from: uuid
+  envelope: indexing_info
+  terraform: []
+  sample:
+    knowledge_base_uuid: 3f2a1c90-0000-4000-8000-000000000002
+    days:
+    - 1
+    - 4
+    time: 02:00
+  serverFields:
+    uuid: 3f2a1c90-0000-4000-8000-000000000021
+    is_active: true
+    next_run_at: '2026-01-05T02:00:00Z'
   readiness: fake

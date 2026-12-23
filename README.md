@@ -109,6 +109,29 @@ and `webhook`. Use dotted `spec.secretRefs` keys for `slack.webhook_url`,
 `webhook.bearer_token.token`, and `webhook.signature.secret` as applicable.
 The `webhook.headers` Secret key contains a JSON object of string values.
 
+An `Agent`'s model settings (`temperature`, `top_p`, `k`, `max_tokens`,
+`retrieval_method` and the like), its `allowed_domains` and its `visibility`
+are not part of DigitalOcean's create call. The controller applies them in
+the first sync after the agent exists, so an agent has its defaults for a
+moment. Setting any of them on an object that manages an existing agent
+changes that agent.
+
+`AgentApiKey` makes an API key for one agent. DigitalOcean answers the key
+once, when it is created: set `spec.writeSecretRef.name` before creating the
+object, or the key is lost and the object has to be made again.
+
+`AgentWorkspaceMembership` moves the agents in `spec.agent_uuids` into a
+workspace. The API has no call that takes one out, so an agent removed from
+the list stays where it is until another workspace claims it, and deleting
+the object moves nothing. Agents the list does not name are left alone.
+
+`KnowledgeBaseIndexingSchedule` is a knowledge base's one indexing schedule,
+in UTC, with Monday as day 1. DigitalOcean has no call that changes a
+schedule: delete the object and create it again. The same goes for an
+`AgentEvaluationMetric`, because DigitalOcean gives an updated metric a new
+UUID. An `AgentEvaluationTestCase` cannot be deleted through the API, so
+deleting the object leaves the test case in the account.
+
 ## Install
 
 ```sh

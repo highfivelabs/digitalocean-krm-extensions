@@ -64,6 +64,9 @@ rules:
   - actiongatewaytoolbelts
   - addonsaasresources
   - agentanthropicapikeys
+  - agentapikeys
+  - agentevaluationmetrics
+  - agentevaluationtestcases
   - agentfunctions
   - agentknowledgebaseattachments
   - agentmodelevaluationruns
@@ -72,6 +75,7 @@ rules:
   - agents
   - agentscenariosets
   - agentsimulationruns
+  - agentworkspacememberships
   - agentworkspaces
   - apps
   - byoipprefixes
@@ -121,6 +125,7 @@ rules:
   - insightslogexportpolicies
   - insightsnotificationchannels
   - knowledgebasedatasources
+  - knowledgebaseindexingschedules
   - knowledgebases
   - kubernetesclusters
   - kubernetesnodepools
@@ -213,6 +218,9 @@ rules:
   - actiongatewaytoolbelts/status
   - addonsaasresources/status
   - agentanthropicapikeys/status
+  - agentapikeys/status
+  - agentevaluationmetrics/status
+  - agentevaluationtestcases/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
   - agentmodelevaluationruns/status
@@ -221,6 +229,7 @@ rules:
   - agents/status
   - agentscenariosets/status
   - agentsimulationruns/status
+  - agentworkspacememberships/status
   - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
@@ -270,6 +279,7 @@ rules:
   - insightslogexportpolicies/status
   - insightsnotificationchannels/status
   - knowledgebasedatasources/status
+  - knowledgebaseindexingschedules/status
   - knowledgebases/status
   - kubernetesclusters/status
   - kubernetesnodepools/status
@@ -360,6 +370,9 @@ rules:
   - actiongatewaytoolbelts/finalizers
   - addonsaasresources/finalizers
   - agentanthropicapikeys/finalizers
+  - agentapikeys/finalizers
+  - agentevaluationmetrics/finalizers
+  - agentevaluationtestcases/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
   - agentmodelevaluationruns/finalizers
@@ -368,6 +381,7 @@ rules:
   - agents/finalizers
   - agentscenariosets/finalizers
   - agentsimulationruns/finalizers
+  - agentworkspacememberships/finalizers
   - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
@@ -417,6 +431,7 @@ rules:
   - insightslogexportpolicies/finalizers
   - insightsnotificationchannels/finalizers
   - knowledgebasedatasources/finalizers
+  - knowledgebaseindexingschedules/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers
   - kubernetesnodepools/finalizers

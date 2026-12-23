@@ -13,7 +13,7 @@ droplets,2,0,2,100.0
 firewalls,1,0,1,100.0
 floating_ips,1,0,1,100.0
 functions,2,0,2,100.0
-gen-ai,13,0,11,84.6
+gen-ai,14,0,13,92.9
 harness-runtime,7,0,3,42.9
 images,1,0,1,100.0
 insights,5,0,5,100.0

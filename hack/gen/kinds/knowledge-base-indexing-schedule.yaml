@@ -1,0 +1,32 @@
+# When a knowledge base is indexed again: POST /v2/gen-ai/scheduled-indexing
+# makes its one schedule, read by the knowledge base and deleted by the
+# schedule's own ID. No call changes one: re-create the object instead.
+apiOnly: true
+kind: KnowledgeBaseIndexingSchedule
+group: knowledge
+shape: crud
+params:
+  knowledge_base_uuid:
+    type: string
+    inBody: true
+fields:
+  days:
+    type: array
+    items: {type: integer, format: int32}
+  time:
+    type: string
+required: [days, time]
+envelope: indexing_info
+id: uuid
+create:
+  method: POST
+  path: /v2/gen-ai/scheduled-indexing
+read:
+  method: GET
+  path: /v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}
+  absent: {uuid: null}
+delete:
+  method: DELETE
+  path: /v2/gen-ai/scheduled-indexing/{id}
+serverFields: {uuid: 3f2a1c90-0000-4000-8000-000000000021, is_active: true, next_run_at: "2026-01-05T02:00:00Z"}
+sample: {knowledge_base_uuid: 3f2a1c90-0000-4000-8000-000000000002, days: [1, 4], time: "02:00"}
