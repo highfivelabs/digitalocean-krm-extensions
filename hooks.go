@@ -26,6 +26,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors},
 	"HarnessTemplate":                  {projectHarnessTemplateBuild},
 	"ActionGatewayMcpServerToolPolicy": {projectEnabledServerTools},
+	"ByoipPrefix":                      {projectAdvertisedPrefix},
 	"AgentModelRouter":                 {normalizeGenAIModelRouterRead},
 	"InsightsNotificationChannel":      {prepareInsightsNotificationChannel, redactManagedAPIErrors},
 	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},

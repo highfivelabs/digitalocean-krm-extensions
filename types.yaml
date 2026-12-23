@@ -496,6 +496,10 @@ kinds:
   create:
     method: POST
     path: /v2/byoip_prefixes
+    request:
+      prefix: "{prefix}"
+      region: "{region}"
+      signature: "{signature}"
   read:
     method: GET
     path: /v2/byoip_prefixes/{byoip_prefix_uuid}
@@ -509,6 +513,10 @@ kinds:
     param: byoip_prefix_uuid
     from: uuid
   writeOnly:
+  - signature
+  createOnly:
+  - prefix
+  - region
   - signature
   envelope: byoip_prefix
   terraform:
@@ -1877,6 +1885,11 @@ kinds:
   create:
     method: POST
     path: /v2/projects
+    request:
+      name: "{name}"
+      description: "{description}"
+      purpose: "{purpose}"
+      environment: "{environment}"
   read:
     method: GET
     path: /v2/projects/{project_id}
@@ -1897,7 +1910,6 @@ kinds:
     purpose: Service or API
   serverFields:
     created_at: '2018-09-27T20:10:35Z'
-    is_default: false
     owner_id: 258992
     owner_uuid: 99525febec065ca37b2ffe4f852fd2b2581895e7
     updated_at: '2018-09-27T20:10:35Z'
@@ -2272,6 +2284,11 @@ kinds:
   create:
     method: POST
     path: /v2/vpcs
+    request:
+      name: "{name}"
+      description: "{description}"
+      region: "{region}"
+      ip_range: "{ip_range}"
   read:
     method: GET
     path: /v2/vpcs/{vpc_id}
@@ -2292,7 +2309,6 @@ kinds:
     region: nyc1
   serverFields:
     created_at: '2020-03-13T19:20:47.442049222Z'
-    default: true
     urn: do:vpc:5a4981aa-9653-4bd1-bef5-d6bff52042e4
   readiness: fake
 - kind: VpcNatGateway
@@ -4148,4 +4164,52 @@ kinds:
   serverFields:
     created_at: '2026-11-20T09:45:00Z'
     updated_at: '2026-11-20T09:45:00Z'
+  readiness: fake
+- kind: VpcSubnetRoute
+  group: vpc.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: vpcsubnetroutes
+  shape: crud
+  create:
+    method: POST
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes
+  read:
+    method: GET
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes
+    find:
+      list: routes
+      field: id
+      param: route_uuid
+    query:
+      per_page: '200'
+  update:
+    method: PATCH
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}
+  delete:
+    method: DELETE
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}
+  params:
+  - name: vpc_uuid
+    field: vpcUuid
+  - name: subnet_uuid
+    field: subnetUuid
+  id:
+    param: route_uuid
+    from: id
+  createOnly:
+  - destination_cidr
+  compare:
+    target_urns: unordered
+  envelope: route
+  terraform: []
+  sample:
+    vpcUuid: example-vpc-uuid
+    subnetUuid: example-subnet-uuid
+    destination_cidr: 192.0.2.0/24
+    target_urns:
+    - do:droplet:123456
+  serverFields:
+    created_at: '2026-01-14T10:05:00Z'
+    modifiable: true
+    type: STATIC
   readiness: fake

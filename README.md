@@ -179,6 +179,19 @@ spec:
     vpc_uuid: {kind: Vpc, name: web}
 ```
 
+A `Vpc` with `spec.default: true` becomes its region's default VPC, and a
+`Project` with `spec.is_default: true` the account's default project. Either
+is applied after the create and takes the place of the current default. Set
+it on one object only: two objects that both claim it take it from each other
+at every sync. DigitalOcean does not delete a default VPC, so make another
+one the default first.
+
+`ByoipPrefix` announces your address range when `spec.advertise` is true and
+withdraws it when false. Withdrawing a range stops traffic to its addresses.
+
+`VpcSubnetRoute` is one static route of a VPC subnet. A Droplet target is
+named by its numeric ID (`do:droplet:123456`), not its UUID.
+
 ## Kinds
 
 | Kind | Terraform equivalent | Shape | Read |

@@ -85,6 +85,7 @@ overrides:
     /v2/gen-ai/simulation_runs/{run_uuid}: AgentSimulationRun
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: AgentAnthropicApiKey
     /v2/insights/log-export/policies/{uuid}: InsightsLogExportPolicy
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: VpcSubnetRoute
   fakeServerFields:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
       created_by: null
@@ -230,6 +231,14 @@ overrides:
     /v2/projects/default:
       # This kind edits the current default project's metadata.
       is_default: {type: boolean, readOnly: true}
+    # Settings the update takes and the create does not. The API moves the
+    # default to another VPC or project; it has no call that leaves none.
+    /v2/vpcs/{vpc_id}:
+      default: {type: boolean}
+    /v2/projects/{project_id}:
+      is_default: {type: boolean}
+    /v2/byoip_prefixes/{byoip_prefix_uuid}:
+      advertise: {type: boolean}
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
@@ -244,8 +253,11 @@ overrides:
     /v2/insights/log-export/policies/{uuid}: [region]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}: [ip_range]
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: [destination_cidr]
+    /v2/byoip_prefixes/{byoip_prefix_uuid}: [prefix, region, signature]
   readQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {per_page: "200"}
   deleteQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
   specVariants:
@@ -267,6 +279,7 @@ overrides:
     /v2/gen-ai/models/routers/{uuid}: {fallback_models: [example-model]}
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {destination_cidr: 192.0.2.0/24, target_urns: ["do:droplet:123456"]}
   specValidations:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
     - rule: "!has(self.fieldRefs) || !('api_key' in self.fieldRefs)"
@@ -346,6 +359,12 @@ overrides:
       message: Use a Secret reference for values.
     - rule: "!has(self.secretRefs) || self.secretRefs.all(key, key == 'values')"
       message: The only supported secretRefs key is values.
+    /v2/vpcs/{vpc_id}:
+    - rule: "!has(self.default) || self.default"
+      message: Make another VPC the region's default instead. The API cannot leave a region without one.
+    /v2/projects/{project_id}:
+    - rule: "!has(self.is_default) || self.is_default"
+      message: Make another project the default instead. The API cannot leave the account without one.
   carry:
     /v2/security/secrets/{secret}: [region, version]
   map:
@@ -393,6 +412,9 @@ overrides:
     /v2/vector-databases/{id}: [config]
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/databases/{database_cluster_uuid}: [maintenance_window]
+    /v2/vpcs/{vpc_id}: [default]
+    /v2/projects/{project_id}: [is_default]
+    /v2/byoip_prefixes/{byoip_prefix_uuid}: [advertise]
   actions:
     /v2/vector-databases/{id}:
     - fields: [tags]
@@ -500,11 +522,13 @@ overrides:
     /v2/vector-databases/{id}: {tags: unordered}
     /v2/droplets/{droplet_id}: {size: slugObject, region: slugObject, image: slugObject}
     /v2/volumes/{volume_id}: {region: slugObject}
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {target_urns: unordered}
   # Read only in a list: of a knowledge base's data sources, and of the
   # URLs on a MicroVM.
   readFrom:
     /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}: {path: "/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources", list: knowledge_base_data_sources, field: uuid}
     /v2/microvms/{microvm_id}/urls/{url_id}: {path: "/v2/microvms/{microvm_id}", list: microvm/urls, field: id}
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {path: "/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes", list: routes, field: id}
   updates:
     /v2/projects/default: {path: /v2/projects/default, method: patch}
     /v2/gen-ai/custom_models/{uuid}: {path: "/v2/gen-ai/custom_models/{uuid}/metadata", method: patch}
@@ -564,6 +588,7 @@ overrides:
     /v2/action-gateway/toolbelts/{name}:
       response: toolbelt
       request: ""
+    /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {response: route, request: ""}
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   updateID:
@@ -616,6 +641,7 @@ overrides:
     /v2/harness-runtime/templates/{template_id}: [base_template, source_oci_ref]
     /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
     /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
+    /v2/byoip_prefixes/{byoip_prefix_uuid}: [advertise]
   writeOnly:
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key]
