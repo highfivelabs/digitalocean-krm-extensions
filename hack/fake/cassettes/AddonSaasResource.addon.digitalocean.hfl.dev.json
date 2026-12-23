@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/add-ons/saas",
+      "body": "{\"app_slug\":\"example-app\",\"metadata\":[],\"name\":\"my-resource-01\",\"plan_slug\":\"basic_plan\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"my-resource-01\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"my-resource-01\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"my-resource-01\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/add-ons/saas/270000063",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"changed-name\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"changed-name\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/add-ons/saas/270000063",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/add-ons/saas/270000063",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"changed-name\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"app_name\":\"Example App\",\"app_slug\":\"example-app\",\"has_config\":true,\"message\":\"{{redacted}}\",\"name\":\"changed-name\",\"plan_name\":\"Basic Plan\",\"plan_price_per_month\":10,\"plan_slug\":\"basic_plan\",\"sso_url\":null,\"state\":\"provisioned\",\"uuid\":270000063}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/add-ons/saas/270000063",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"{{redacted}}\"}"
+    }
+  ]
+}

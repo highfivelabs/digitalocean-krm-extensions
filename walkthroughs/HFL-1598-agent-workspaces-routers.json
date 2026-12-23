@@ -1,0 +1,49 @@
+{
+  "summary": "Manage DigitalOcean Agent Platform workspaces and model routers from Kubernetes.",
+  "primer": {
+    "question": "How can a team manage the organization of its agents and the fallback order of its model routers?",
+    "use_cases": [
+      {
+        "name": "Declare an agent workspace and router",
+        "teams": [
+          "Application operators"
+        ],
+        "resources": [
+          "AgentWorkspace",
+          "AgentModelRouter"
+        ],
+        "decided": [
+          "A workspace owns a name and description. A router owns task policy and an ordered list of fallback models."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Give workspace metadata and agent placement separate lifecycles",
+      "rationale": "The metadata endpoint accepts name and description. A new Agent can use the workspace ID in its create request. The workspace kind suppresses embedded agents, evaluation details, and creator identity from status.",
+      "example": "A team creates a workspace and then references its ID when creating an Agent.",
+      "eli5": "The workspace is the folder. A new agent can say which folder to use."
+    },
+    {
+      "title": "Keep model fallback order in the Kubernetes spec",
+      "rationale": "The API writes fallback models and policies at the top level and reads them in config. Managed reconciliation flattens these two read fields before drift comparison and preserves array order.",
+      "example": "A team swaps the first and second fallback models. The controller sends the new ordered list to the existing router.",
+      "eli5": "The model list says which model to try first, then which to try if that one is unavailable.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Configure model fallback priority",
+          "code": "apiVersion: agent.digitalocean.hfl.dev/v1alpha1\nkind: AgentModelRouter\nmetadata:\n  name: example-router\nspec:\n  name: example-router\n  fallback_models:\n    - example-primary-model\n    - example-fallback-model"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The manager gains RBAC for the two new kinds.",
+    "Changes to a router can affect inference routing for callers using it. A workspace must be empty for DigitalOcean to delete it."
+  ],
+  "questions": []
+}
