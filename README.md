@@ -138,6 +138,17 @@ node count changed outside Kubernetes is set back to the manifest's.
 `spec.storage_size_mib` is a minimum for an existing cluster: storage that
 autoscaling or a person has grown is never resized down.
 
+These also change in place: a `Droplet`'s `spec.backups` and `spec.ipv6`, an
+`Nfs` share's `spec.size_gib` and `spec.performance_tier`, a
+`VectorDatabase`'s `spec.size` and an `AddonSaasResource`'s
+`spec.plan_slug`. They apply to existing objects as well, and most change
+what DigitalOcean bills. DigitalOcean cannot turn a Droplet's IPv6 off again.
+`spec.backup_policy` is sent when backups are turned on. A later change to it
+alone is reported as an error: turn backups off and on again to apply it.
+
+`ContainerRegistrySubscription` is the account's one container registry plan.
+Use one object per account. Deleting it leaves the plan as it is.
+
 A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
 manager applies them once the database is active. Changes to `spec.tags`
 use the separate tags endpoint.

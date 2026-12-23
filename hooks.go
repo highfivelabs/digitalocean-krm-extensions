@@ -31,6 +31,8 @@ var Hooks = map[string][]reconciler.Hook{
 	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},
 	"MonitoringSinkDestination":        {redactManagedAPIErrors},
 	"SecuritySecret":                   {prepareSecuritySecret},
+	"Droplet":                          {projectDropletFeatures},
+	"ContainerRegistrySubscription":    {projectRegistryTier},
 	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
 	"InsightsDashboard":                {normalizeInsightsDashboard},
 	"DatabaseMetricsCredentials":       {protectDatabaseMetricsCredentials},

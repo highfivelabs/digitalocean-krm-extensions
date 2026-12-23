@@ -1,0 +1,20 @@
+# The account's container registry plan: POST /v2/registries/subscription
+# changes it, taking tier_slug where the read answers the whole tier. A
+# registry's first create makes it, and nothing deletes it.
+apiOnly: true
+kind: ContainerRegistrySubscription
+group: container
+shape: settings
+fields:
+  tier_slug:
+    type: string
+    enum: [starter, basic, professional]
+required: [tier_slug]
+envelope: subscription
+read:
+  method: GET
+  path: /v2/registries/subscription
+update:
+  method: POST
+  path: /v2/registries/subscription
+sample: {tier_slug: basic}
