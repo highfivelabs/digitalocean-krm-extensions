@@ -52,21 +52,16 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/replicas/{replica_name}.
               name:
-                description: The name to give the read-only replicating
                 type: string
               region:
-                description: A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be placed in the same region as the cluster.
                 type: string
               size:
-                description: A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
                 type: string
               tags:
-                description: A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
                 type: array
                 items:
                   type: string
               private_network_uuid:
-                description: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
                 type: string
               connection:
                 type: object
@@ -75,13 +70,11 @@ spec:
                 type: object
                 properties: {}
               storage_size_mib:
-                description: Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
                 type: integer
               do_settings:
                 type: object
                 properties:
                   service_cnames:
-                    description: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
                     type: array
                     items:
                       type: string

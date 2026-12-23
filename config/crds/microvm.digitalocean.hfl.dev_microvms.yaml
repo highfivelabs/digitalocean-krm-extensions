@@ -49,139 +49,106 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters, digits, and hyphens.
                 type: string
               source:
-                description: What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
                 type: object
                 properties:
                   oci_ref:
-                    description: A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public, such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry.
                     type: string
                   checkpoint_id:
-                    description: The ID of a checkpoint to create the MicroVM from. The new MicroVM inherits the checkpoint's region, size, container image, and environment variables.
                     type: string
               region:
-                description: The slug of the region to create the MicroVM in. Required with `source.oci_ref`.
                 type: string
               size:
-                description: The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or `16`/`32768`. The size sets the disk, which is returned in responses.
                 type: object
                 properties:
                   cpu:
-                    description: The number of vCPUs.
                     type: integer
                   memory:
-                    description: The amount of memory, in MiB.
                     type: integer
                 required:
                 - cpu
                 - memory
               networking:
-                description: "`public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by `vpc_uuid`."
                 type: string
                 enum:
                 - public
                 - vpc
               vpc_uuid:
-                description: The ID of a VPC network in the same region that belongs to your team. When `networking` is `vpc` and this is omitted, the team's default VPC is used.
                 type: string
               egress_policy:
-                description: "An outbound allow list. A destination that matches any rule is allowed; `default_action` decides every other destination. Only valid with `public` networking, and fixed at create: there is no way to change it later. With a policy set, direct connections out of the MicroVM are dropped; only HTTP and HTTPS through the platform proxy to the allowed destinations works, so clients must honor the inject"
                 type: object
                 properties:
                   default_action:
-                    description: What to do with a destination no rule matches. `deny` refuses it (an HTTP request gets a 403 and a TLS connection is closed).
                     type: string
                     enum:
                     - deny
                     - allow
                   rules:
-                    description: "The destinations to allow. Rules match the host only: port, path, and method are not considered, and a hostname that resolves to an IP is not matched by an `ip` rule. Each rule sets exactly one of `domain` or `ip`."
                     type: array
                     items:
                       type: object
                       properties:
                         domain:
-                          description: An exact host such as `api.example.com`, or a wildcard such as `*.example.com`.
                           type: string
                         ip:
-                          description: An exact IP address. CIDR ranges are not supported.
                           type: string
                   credentials:
-                    description: Credentials the platform adds to outbound requests, so the workload never holds them. Settable only at create, and only in regions that support credential injection. Each host must be allowed by a rule (or `default_action` must be `allow`). HTTPS requests to these hosts are intercepted so the credential can be attached; clients that pin certificates will fail on them. The credential is sent in the
                     type: array
                     items:
                       type: object
                       properties:
                         host:
-                          description: An exact host. Wildcards and IP addresses are not allowed.
                           type: string
                         path_prefix:
-                          description: Only requests whose path starts with this prefix get the credential. Must start with `/`. Defaults to every path.
                           type: string
                         scheme:
-                          description: How the value is sent. `bearer` sends `Bearer <secret>`; `raw` sends the secret as is.
                           type: string
                           enum:
                           - bearer
                           - raw
                         secret:
-                          description: The credential value. It is stored in a secrets vault, never returned by the API, and cannot be read back.
                           type: string
                       required:
                       - host
                       - secret
               project_id:
-                description: The project to place the MicroVM in. Omit to use the team's default project. A project that does not belong to the team is rejected.
                 type: string
               ingress:
-                description: Whether to create the MicroVM with a default public URL. Defaults to `true`. Set to `false` to create the MicroVM without one; URLs can be added later with POST `/v2/microvms/{microvm_id}/urls`.
                 type: boolean
               auto_pause:
-                description: Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to `false` is rejected.
                 type: object
                 properties:
                   enabled:
-                    description: Whether auto-pause is on. Always `true`.
                     type: boolean
                   idle_timeout:
-                    description: How long the MicroVM is idle before it pauses, as a duration such as `30s`, `5m`, or `1h`. Defaults to `5m`. The maximum is `4h`. Responses show the duration in the form `5m0s`.
                     type: string
               auto_resume:
-                description: Whether an HTTP request, command, or console session resumes the MicroVM when it is paused. Set to `false` to require a manual resume.
                 type: boolean
               http_port:
-                description: The guest port the workload serves HTTP on. Defaults to `8080`. Not returned in responses. When creating from a checkpoint without `ports`, must be one of the checkpoint's ports.
                 type: integer
               http_protocol:
-                description: The protocol the HTTP port serves.
                 type: string
                 enum:
                 - http
                 - http2
               ports:
-                description: The guest ports to declare, up to five. Must include `http_port`. Defaults to only the HTTP port. During the public preview, only the HTTP port is reachable through the MicroVM's endpoint.
                 type: array
                 items:
                   type: integer
               environment:
-                description: Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses.
                 type: object
                 additionalProperties:
                   type: string
               entrypoint:
-                description: Replaces the container image's `ENTRYPOINT`. Only valid with `source.oci_ref` and fixed at create. Rejected with `source.checkpoint_id`, because a restored MicroVM keeps its origin's entrypoint. Setting `entrypoint` without `command` also drops the image's `CMD`, as with `docker run --entrypoint`. Up to 128 non-empty elements, each up to 4096 bytes and 64 KiB in total. Not returned in responses. D
                 type: array
                 items:
                   type: string
               command:
-                description: Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`.
                 type: array
                 items:
                   type: string
               tags:
-                description: Tags to apply to the MicroVM.
                 type: array
                 items:
                   type: string

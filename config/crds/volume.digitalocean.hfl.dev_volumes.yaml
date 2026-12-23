@@ -49,28 +49,21 @@ spec:
             type: object
             properties:
               name:
-                description: A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
                 type: string
               description:
-                description: An optional free-form text field to describe a block storage volume.
                 type: string
               size_gigabytes:
-                description: The size of the block storage volume in GiB (1024^3). This field does not apply  when creating a volume from a snapshot.
                 type: integer
               tags:
-                description: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
                 nullable: true
                 type: array
                 items:
                   type: string
               snapshot_id:
-                description: The unique identifier for the volume snapshot from which to create the volume.
                 type: string
               filesystem_type:
-                description: 'The name of the filesystem type to be used on the volume. When provided, the volume will automatically be formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`. Pre-formatted volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April 26, 2018. Attaching pre-formatted volumes to '
                 type: string
               region:
-                description: The slug identifier for the region where the resource will initially be  available.
                 type: string
                 enum:
                 - ams1
@@ -89,7 +82,6 @@ spec:
                 - tor1
                 - syd1
               filesystem_label:
-                description: The label applied to the filesystem. Labels for ext4 type filesystems may contain 16 characters while labels for xfs type filesystems are limited to 12 characters. May only be used in conjunction with filesystem_type.
                 type: string
               connectionRef:
                 type: object

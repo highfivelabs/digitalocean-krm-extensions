@@ -49,17 +49,13 @@ spec:
             type: object
             properties:
               spec:
-                description: Structured configuration for a Dedicated Inference deployment.
                 type: object
                 properties:
                   version:
-                    description: Spec version.
                     type: integer
                   name:
-                    description: Name of the Dedicated Inference. Must be unique within the team.
                     type: string
                   region:
-                    description: DigitalOcean region where the Dedicated Inference is hosted.
                     type: string
                     enum:
                     - atl1
@@ -69,49 +65,37 @@ spec:
                     type: object
                     properties:
                       uuid:
-                        description: VPC UUID for the Dedicated Inference.
                         type: string
                     required:
                     - uuid
                   enable_public_endpoint:
-                    description: Whether to expose a public LLM endpoint.
                     type: boolean
                   model_deployments:
-                    description: At least one model deployment is required.
                     type: array
                     items:
-                      description: Configuration for a single model deployment.
                       type: object
                       properties:
                         model_id:
-                          description: Used to identify an existing deployment when updating; empty means create new.
                           type: string
                         model_slug:
-                          description: Model identifier (e.g. Hugging Face slug).
                           type: string
                         model_provider:
-                          description: Model provider.
                           type: string
                           enum:
                           - hugging_face
                         workload_config:
-                          description: Workload-specific configuration (e.g. ISL/OSL in future).
                           type: object
                           x-kubernetes-preserve-unknown-fields: true
                         accelerators:
-                          description: Accelerator configuration for this deployment.
                           type: array
                           items:
                             type: object
                             properties:
                               scale:
-                                description: Number of accelerator instances.
                                 type: integer
                               type:
-                                description: Accelerator type (e.g. prefill_decode).
                                 type: string
                               accelerator_slug:
-                                description: DigitalOcean GPU slug.
                                 type: string
                             required:
                             - accelerator_slug
@@ -125,7 +109,6 @@ spec:
                 - version
                 - vpc
               access_tokens:
-                description: Key-value pairs for provider tokens (e.g. Hugging Face).
                 type: object
                 additionalProperties:
                   type: string

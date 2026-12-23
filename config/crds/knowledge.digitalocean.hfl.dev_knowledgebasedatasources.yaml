@@ -52,22 +52,17 @@ spec:
                 type: string
                 description: Fills {knowledge_base_uuid} in /v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}.
               aws_data_source:
-                description: AWS S3 Data Source
                 type: object
                 properties:
                   bucket_name:
-                    description: Spaces bucket name
                     type: string
                   item_path:
                     type: string
                   key_id:
-                    description: The AWS Key ID
                     type: string
                   region:
-                    description: Region of bucket
                     type: string
                   secret_key:
-                    description: The AWS Secret Key
                     type: string
               chunking_algorithm:
                 type: string
@@ -83,35 +78,26 @@ spec:
                   child_chunk_size:
                     type: integer
                   max_chunk_size:
-                    description: Common options
                     type: integer
                   parent_chunk_size:
-                    description: Hierarchical options
                     type: integer
                   semantic_threshold:
-                    description: Semantic options
                     type: number
               spaces_data_source:
-                description: Spaces Bucket Data Source
                 type: object
                 properties:
                   bucket_name:
-                    description: Spaces bucket name
                     type: string
                   item_path:
                     type: string
                   region:
-                    description: Region of bucket
                     type: string
               web_crawler_data_source:
-                description: WebCrawlerDataSource
                 type: object
                 properties:
                   base_url:
-                    description: The base url to crawl.
                     type: string
                   crawling_option:
-                    description: "Options for specifying how URLs found on pages should be handled.\n\n - UNKNOWN: Default unknown value\n - SCOPED: Only include the base URL.\n - PATH: Crawl the base URL and linked pages within the URL path.\n - DOMAIN: Crawl the base URL and linked pages within the same domain.\n - SUBDOMAINS: Crawl the base URL and linked pages for any subdomain.\n - SITEMAP: Crawl URLs discovered in the sitemap."
                     type: string
                     enum:
                     - UNKNOWN
@@ -121,10 +107,8 @@ spec:
                     - SUBDOMAINS
                     - SITEMAP
                   embed_media:
-                    description: Whether to ingest and index media (images, etc.) on web pages.
                     type: boolean
                   exclude_tags:
-                    description: Declaring which tags to exclude in web pages while webcrawling
                     type: array
                     items:
                       type: string
