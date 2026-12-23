@@ -68,6 +68,7 @@ rules:
   - agentmodelrouters
   - agentroutes
   - agents
+  - agentscenariosets
   - agentworkspaces
   - apps
   - byoipprefixes
@@ -103,6 +104,7 @@ rules:
   - floatingips
   - functionnamespaces
   - functiontriggers
+  - harnesscheckpoints
   - harnesstemplates
   - harnessworkspaces
   - insightsalertrules
@@ -206,6 +208,7 @@ rules:
   - agentmodelrouters/status
   - agentroutes/status
   - agents/status
+  - agentscenariosets/status
   - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
@@ -241,6 +244,7 @@ rules:
   - floatingips/status
   - functionnamespaces/status
   - functiontriggers/status
+  - harnesscheckpoints/status
   - harnesstemplates/status
   - harnessworkspaces/status
   - insightsalertrules/status
@@ -342,6 +346,7 @@ rules:
   - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
+  - agentscenariosets/finalizers
   - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
@@ -377,6 +382,7 @@ rules:
   - floatingips/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
+  - harnesscheckpoints/finalizers
   - harnesstemplates/finalizers
   - harnessworkspaces/finalizers
   - insightsalertrules/finalizers

@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/harness-runtime/sessions/example-session-id/checkpoints",
+      "body": "{\"label\":\"example-label\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"checkpoint\":{\"checkpoint_id\":270000065,\"created_at\":\"2026-08-01T12:00:00Z\",\"error_message\":null,\"event_id\":\"01JABCDEFGHJKLMNPQRSTVWXYZ\",\"kind\":\"explicit\",\"label\":\"example-label\",\"session_id\":\"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\"size_bytes\":1048576,\"status\":\"READY\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/sessions/example-session-id/checkpoints/270000065",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"checkpoint\":{\"checkpoint_id\":270000065,\"created_at\":\"2026-08-01T12:00:00Z\",\"error_message\":null,\"event_id\":\"01JABCDEFGHJKLMNPQRSTVWXYZ\",\"kind\":\"explicit\",\"label\":\"example-label\",\"session_id\":\"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\"size_bytes\":1048576,\"status\":\"READY\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/harness-runtime/sessions/example-session-id/checkpoints/270000065",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/sessions/example-session-id/checkpoints/270000065",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
