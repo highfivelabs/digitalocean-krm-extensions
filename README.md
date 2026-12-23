@@ -109,6 +109,41 @@ and `webhook`. Use dotted `spec.secretRefs` keys for `slack.webhook_url`,
 `webhook.bearer_token.token`, and `webhook.signature.secret` as applicable.
 The `webhook.headers` Secret key contains a JSON object of string values.
 
+An `Agent`'s model settings (`temperature`, `top_p`, `k`, `max_tokens`,
+`retrieval_method` and the like), its `allowed_domains` and its `visibility`
+are not part of DigitalOcean's create call. The controller applies them in
+the first sync after the agent exists, so an agent has its defaults for a
+moment. Setting any of them on an object that manages an existing agent
+changes that agent.
+
+`AgentApiKey` makes an API key for one agent. DigitalOcean answers the key
+once, when it is created: set `spec.writeSecretRef.name` before creating the
+object, or the key is lost and the object has to be made again.
+
+`AgentWorkspaceMembership` moves the agents in `spec.agent_uuids` into a
+workspace. The API has no call that takes one out, so an agent removed from
+the list stays where it is until another workspace claims it, and deleting
+the object moves nothing. Agents the list does not name are left alone.
+
+`KnowledgeBaseIndexingSchedule` is a knowledge base's one indexing schedule,
+in UTC, with Monday as day 1. DigitalOcean has no call that changes a
+schedule: delete the object and create it again. The same goes for an
+`AgentEvaluationMetric`, because DigitalOcean gives an updated metric a new
+UUID. An `AgentEvaluationTestCase` cannot be deleted through the API, so
+deleting the object leaves the test case in the account.
+
+`HarnessTrigger` starts an agent session on a webhook or a schedule. A
+webhook's signing secret is answered once, at create: set
+`spec.writeSecretRef.name` first. `FunctionNamespaceAccessKey` keeps its
+`secret` the same way. Give a trigger's Slack URL, a `HarnessConfig`'s
+manifest when it declares secret values, and a `Sandbox`'s `env_vars` through
+`spec.secretRefs`. A `HarnessConfig`, `Sandbox` and `SandboxSnapshot` cannot be
+changed: make a new object.
+
+`InsightsResourceSignals` turns DigitalOcean's metrics, logs and traces on or
+off for one resource, named by its URN. Deleting the object leaves them as
+they are.
+
 ## Install
 
 ```sh
@@ -139,6 +174,30 @@ needs no opt-in.
 `spec.storage_size_mib` is a minimum for an existing cluster: storage that
 autoscaling or a person has grown is never resized down.
 
+`spec.version` upgrades a cluster to another major version of its engine, and
+`spec.region` migrates it to another region. They need
+`spec.upgrade_in_place: true` and `spec.migrate_in_place: true`. An upgrade
+cannot be undone, and DigitalOcean refuses a lower version.
+
+These also change in place, each with its own opt-in, because most change
+what DigitalOcean bills. Without the opt-in the difference is reported as an
+error, and the object's other changes wait.
+
+| Kind | Fields | Opt-in |
+| --- | --- | --- |
+| `Droplet` | `backups`, `ipv6` | `change_features_in_place` |
+| `Nfs` | `size_gib`, `performance_tier` | `resize_in_place` |
+| `VectorDatabase` | `size` | `resize_in_place` |
+| `AddonSaasResource` | `plan_slug` | `change_plan_in_place` |
+
+DigitalOcean cannot turn a Droplet's IPv6 off again, so `ipv6: false` on a
+Droplet that has it is an error, with or without the opt-in.
+`spec.backup_policy` is sent when backups are turned on. A later change to it
+alone is reported as an error: turn backups off and on again to apply it.
+
+`ContainerRegistrySubscription` is the account's one container registry plan.
+Use one object per account. Deleting it leaves the plan as it is.
+
 A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
 manager applies them once the database is active. Changes to `spec.tags`
 use the separate tags endpoint.
@@ -154,8 +213,8 @@ When DigitalOcean upgrades a cluster automatically, update any pinned
 version in its manifest to match: until then the object reports the
 difference, and its other changes wait.
 
-Upgrading the manager never resizes a database or upgrades a cluster by
-itself. It does apply a changed database maintenance window, and changed
+Upgrading the manager never makes one of these opt-in changes by itself. It
+does apply a changed database maintenance window, and changed
 `VectorDatabase` settings, tags and project, to existing objects.
 
 A VPC and a Droplet in it:
@@ -182,6 +241,19 @@ spec:
   fieldRefs:
     vpc_uuid: {kind: Vpc, name: web}
 ```
+
+A `Vpc` with `spec.default: true` becomes its region's default VPC, and a
+`Project` with `spec.is_default: true` the account's default project. Either
+is applied after the create and takes the place of the current default. Set
+it on one object only: two objects that both claim it take it from each other
+at every sync. DigitalOcean does not delete a default VPC, so make another
+one the default first.
+
+`ByoipPrefix` announces your address range when `spec.advertise` is true and
+withdraws it when false. Withdrawing a range stops traffic to its addresses.
+
+`VpcSubnetRoute` is one static route of a VPC subnet. A Droplet target is
+named by its numeric ID (`do:droplet:123456`), not its UUID.
 
 ## Kinds
 

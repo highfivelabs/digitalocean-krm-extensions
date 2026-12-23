@@ -1,0 +1,54 @@
+# What an agent is evaluated on: POST /v2/gen-ai/evaluation_test_cases
+# answers the new test case's UUID alone, and takes metrics as a list where
+# its PUT takes {metric_uuids: [...]} and its GET answers whole metrics.
+apiOnly: true
+kind: AgentEvaluationTestCase
+group: agent
+shape: crud
+fields:
+  name:
+    type: string
+  description:
+    type: string
+  dataset_uuid:
+    type: string
+  metrics:
+    type: array
+    items: {type: string}
+  star_metric:
+    type: object
+    properties:
+      metric_uuid: {type: string}
+      name: {type: string}
+      success_threshold: {type: number, format: float}
+      success_threshold_pct: {type: integer, format: int32}
+  workspace_uuid:
+    type: string
+required: [name, dataset_uuid, metrics]
+writeOnly: [metrics, workspace_uuid]
+createOnly: [workspace_uuid]
+id: test_case_uuid
+redact: [created_by_user_email, created_by_user_id]
+secretOutputs: [created_by_user_email, created_by_user_id]
+forget: The API has no call that deletes an evaluation test case.
+create:
+  method: POST
+  path: /v2/gen-ai/evaluation_test_cases
+read:
+  method: GET
+  path: /v2/gen-ai/evaluation_test_cases/{id}
+  envelope: evaluation_test_case
+update:
+  method: PUT
+  path: /v2/gen-ai/evaluation_test_cases/{id}
+  request:
+    test_case_uuid: "{id}"
+    name: "{name}"
+    description: "{description}"
+    dataset_uuid: "{dataset_uuid}"
+    metrics: {metric_uuids: "{metrics}"}
+    star_metric: "{star_metric}"
+sample:
+  name: example-questions
+  dataset_uuid: 3f2a1c90-0000-4000-8000-000000000022
+  metrics: [3f2a1c90-0000-4000-8000-000000000023]

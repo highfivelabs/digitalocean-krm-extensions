@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/registries/subscription",
+      "body": "{\"tier_slug\":\"basic\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"basic\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"basic\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"basic\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/registries/subscription",
+      "body": "{\"tier_slug\":\"changed-tier_slug\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"changed-tier_slug\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"changed-tier_slug\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/registries/subscription",
+      "body": "{\"tier_slug\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/registries/subscription",
+      "body": "{\"tier_slug\":\"changed-tier_slug\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"changed-tier_slug\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/registries/subscription",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"changed-tier_slug\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/registries/subscription",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"tier_slug\":\"changed-tier_slug\"}}\n"
+    }
+  ]
+}

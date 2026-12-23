@@ -21,15 +21,15 @@ func TestEveryKindOnFake(t *testing.T) {
 	kindtest.EveryKind(t, Types, Vendor, optedIn())
 }
 
-// optedIn is Hooks with every DatabaseCluster opted in to resizes: the
-// generic test changes its size, and its fake API would keep the opt-in
+// optedIn is Hooks with every DatabaseCluster opted in to every change:
+// the generic test changes its region, and its fake API would keep the opt-in
 // field, which is not DigitalOcean's, if the sample set it.
 // TestExistingResourcesChangeOnlyByOptIn covers the default.
 func optedIn() map[string][]reconciler.Hook {
 	hooks := maps.Clone(Hooks)
 	hooks["DatabaseCluster"] = append([]reconciler.Hook{
 		func(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
-			body["resize_in_place"] = true
+			body["resize_in_place"], body["upgrade_in_place"], body["migrate_in_place"] = true, true, true
 			return nil
 		},
 	}, hooks["DatabaseCluster"]...)

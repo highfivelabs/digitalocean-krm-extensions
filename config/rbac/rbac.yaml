@@ -46,6 +46,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - sandbox.digitalocean.hfl.dev
   - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
@@ -64,6 +65,9 @@ rules:
   - actiongatewaytoolbelts
   - addonsaasresources
   - agentanthropicapikeys
+  - agentapikeys
+  - agentevaluationmetrics
+  - agentevaluationtestcases
   - agentfunctions
   - agentknowledgebaseattachments
   - agentmodelevaluationruns
@@ -72,12 +76,14 @@ rules:
   - agents
   - agentscenariosets
   - agentsimulationruns
+  - agentworkspacememberships
   - agentworkspaces
   - apps
   - byoipprefixes
   - cdns
   - certificates
   - containerregistries
+  - containerregistrysubscriptions
   - customimages
   - custommodels
   - databaseadvancedmysqlconfigs
@@ -110,17 +116,22 @@ rules:
   - firewalls
   - floatingipassignments
   - floatingips
+  - functionnamespaceaccesskeys
   - functionnamespaces
   - functiontriggers
   - harnesscheckpoints
+  - harnessconfigs
   - harnesstemplates
+  - harnesstriggers
   - harnessworkspaces
   - insightsalertrules
   - insightsdashboards
   - insightslogexportdestinations
   - insightslogexportpolicies
   - insightsnotificationchannels
+  - insightsresourcesignalses
   - knowledgebasedatasources
+  - knowledgebaseindexingschedules
   - knowledgebases
   - kubernetesclusters
   - kubernetesnodepools
@@ -144,6 +155,9 @@ rules:
   - reservedips
   - reservedipv6assignments
   - reservedipv6s
+  - sandboxes
+  - sandboxsnapshots
+  - sandboxtemplates
   - securitysecrets
   - spaceskeys
   - sshkeys
@@ -157,6 +171,7 @@ rules:
   - vpcnatgateways
   - vpcpeerings
   - vpcs
+  - vpcsubnetroutes
   - vpcsubnets
   verbs:
   - get
@@ -195,6 +210,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - sandbox.digitalocean.hfl.dev
   - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
@@ -213,6 +229,9 @@ rules:
   - actiongatewaytoolbelts/status
   - addonsaasresources/status
   - agentanthropicapikeys/status
+  - agentapikeys/status
+  - agentevaluationmetrics/status
+  - agentevaluationtestcases/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
   - agentmodelevaluationruns/status
@@ -221,12 +240,14 @@ rules:
   - agents/status
   - agentscenariosets/status
   - agentsimulationruns/status
+  - agentworkspacememberships/status
   - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
   - cdns/status
   - certificates/status
   - containerregistries/status
+  - containerregistrysubscriptions/status
   - customimages/status
   - custommodels/status
   - databaseadvancedmysqlconfigs/status
@@ -259,17 +280,22 @@ rules:
   - firewalls/status
   - floatingipassignments/status
   - floatingips/status
+  - functionnamespaceaccesskeys/status
   - functionnamespaces/status
   - functiontriggers/status
   - harnesscheckpoints/status
+  - harnessconfigs/status
   - harnesstemplates/status
+  - harnesstriggers/status
   - harnessworkspaces/status
   - insightsalertrules/status
   - insightsdashboards/status
   - insightslogexportdestinations/status
   - insightslogexportpolicies/status
   - insightsnotificationchannels/status
+  - insightsresourcesignalses/status
   - knowledgebasedatasources/status
+  - knowledgebaseindexingschedules/status
   - knowledgebases/status
   - kubernetesclusters/status
   - kubernetesnodepools/status
@@ -293,6 +319,9 @@ rules:
   - reservedips/status
   - reservedipv6assignments/status
   - reservedipv6s/status
+  - sandboxes/status
+  - sandboxsnapshots/status
+  - sandboxtemplates/status
   - securitysecrets/status
   - spaceskeys/status
   - sshkeys/status
@@ -306,6 +335,7 @@ rules:
   - vpcnatgateways/status
   - vpcpeerings/status
   - vpcs/status
+  - vpcsubnetroutes/status
   - vpcsubnets/status
   verbs:
   - get
@@ -342,6 +372,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - sandbox.digitalocean.hfl.dev
   - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
@@ -360,6 +391,9 @@ rules:
   - actiongatewaytoolbelts/finalizers
   - addonsaasresources/finalizers
   - agentanthropicapikeys/finalizers
+  - agentapikeys/finalizers
+  - agentevaluationmetrics/finalizers
+  - agentevaluationtestcases/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
   - agentmodelevaluationruns/finalizers
@@ -368,12 +402,14 @@ rules:
   - agents/finalizers
   - agentscenariosets/finalizers
   - agentsimulationruns/finalizers
+  - agentworkspacememberships/finalizers
   - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
   - cdns/finalizers
   - certificates/finalizers
   - containerregistries/finalizers
+  - containerregistrysubscriptions/finalizers
   - customimages/finalizers
   - custommodels/finalizers
   - databaseadvancedmysqlconfigs/finalizers
@@ -406,17 +442,22 @@ rules:
   - firewalls/finalizers
   - floatingipassignments/finalizers
   - floatingips/finalizers
+  - functionnamespaceaccesskeys/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
   - harnesscheckpoints/finalizers
+  - harnessconfigs/finalizers
   - harnesstemplates/finalizers
+  - harnesstriggers/finalizers
   - harnessworkspaces/finalizers
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
   - insightslogexportdestinations/finalizers
   - insightslogexportpolicies/finalizers
   - insightsnotificationchannels/finalizers
+  - insightsresourcesignalses/finalizers
   - knowledgebasedatasources/finalizers
+  - knowledgebaseindexingschedules/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers
   - kubernetesnodepools/finalizers
@@ -440,6 +481,9 @@ rules:
   - reservedips/finalizers
   - reservedipv6assignments/finalizers
   - reservedipv6s/finalizers
+  - sandboxes/finalizers
+  - sandboxsnapshots/finalizers
+  - sandboxtemplates/finalizers
   - securitysecrets/finalizers
   - spaceskeys/finalizers
   - sshkeys/finalizers
@@ -453,6 +497,7 @@ rules:
   - vpcnatgateways/finalizers
   - vpcpeerings/finalizers
   - vpcs/finalizers
+  - vpcsubnetroutes/finalizers
   - vpcsubnets/finalizers
   verbs:
   - update

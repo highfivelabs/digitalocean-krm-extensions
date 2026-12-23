@@ -140,8 +140,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.scenario_set_uuid) || (has(self.fieldRefs) && 'scenario_set_uuid' in self.fieldRefs) || (has(self.secretRefs) && 'scenario_set_uuid' in self.secretRefs)
               message: spec.scenario_set_uuid is required (or set it from spec.fieldRefs.scenario_set_uuid or spec.secretRefs.scenario_set_uuid)
-            - rule: has(self.agent_config) && (has(self.agent_config.agent_uuid) || has(self.agent_config.agent_deployment_uuid))
-              message: Supply a candidate agent or its deployment UUID.
+            - rule: (has(self.agent_config) && (has(self.agent_config.agent_uuid) || has(self.agent_config.agent_deployment_uuid))) || (has(self.fieldRefs) && ('agent_config.agent_uuid' in self.fieldRefs || 'agent_config.agent_deployment_uuid' in self.fieldRefs))
+              message: Supply a candidate agent or its deployment UUID, directly or through fieldRefs with agent_config set to {}.
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -14,24 +14,40 @@ import (
 )
 
 func projectAPIReads(api *rest.Client, project func(map[string]json.RawMessage) error) {
+	projectAPIAnswers(api, false, project)
+}
+
+// projectAPICreates does the same for the answer to a create.
+func projectAPICreates(api *rest.Client, project func(map[string]json.RawMessage) error) {
+	projectAPIAnswers(api, true, project)
+}
+
+func projectAPIAnswers(api *rest.Client, creates bool, project func(map[string]json.RawMessage) error) {
 	client := *api.HTTP
 	next := client.Transport
 	if next == nil {
 		next = http.DefaultTransport
 	}
-	client.Transport = jsonProjectionTransport{next: next, max: api.Policy.MaxResponse(), project: project}
+	client.Transport = jsonProjectionTransport{next: next, max: api.Policy.MaxResponse(), creates: creates, project: project}
 	api.HTTP = &client
 }
 
 type jsonProjectionTransport struct {
 	next    http.RoundTripper
 	max     int64
+	creates bool // Project a create's answer instead of a read's.
 	project func(map[string]json.RawMessage) error
 }
 
 func (t jsonProjectionTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	resp, err := t.next.RoundTrip(req)
-	if err != nil || req.Method != http.MethodGet || resp.StatusCode != http.StatusOK {
+	method := http.MethodGet
+	if t.creates {
+		method = http.MethodPost
+	}
+	projected := err == nil && req.Method == method &&
+		(resp.StatusCode == http.StatusOK || t.creates && resp.StatusCode == http.StatusCreated)
+	if !projected {
 		return resp, err
 	}
 	defer resp.Body.Close()

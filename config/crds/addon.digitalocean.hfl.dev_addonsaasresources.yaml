@@ -61,6 +61,8 @@ spec:
                 type: integer
               fleet_uuid:
                 type: string
+              change_plan_in_place:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

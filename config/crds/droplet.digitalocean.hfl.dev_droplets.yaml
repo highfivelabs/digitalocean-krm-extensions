@@ -109,6 +109,8 @@ spec:
                 type: boolean
               resize_disk:
                 type: boolean
+              change_features_in_place:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

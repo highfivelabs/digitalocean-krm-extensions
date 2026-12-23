@@ -38,7 +38,9 @@ droplets,/v2/droplets/{droplet_id},crud,digitalocean_droplet,,Droplet
 firewalls,/v2/firewalls/{firewall_id},crud,digitalocean_firewall,,Firewall
 floating_ips,/v2/floating_ips/{floating_ip},crud,digitalocean_floating_ip,,FloatingIp;FloatingIpAssignment
 functions,/v2/functions/namespaces/{namespace_id},crud,,,FunctionNamespace
+functions,/v2/functions/namespaces/{namespace_id}/keys/{key_id},crud,,,FunctionNamespaceAccessKey
 functions,/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name},crud,,,FunctionTrigger
+gen-ai,/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid},crud,,,AgentApiKey
 gen-ai,/v2/gen-ai/agents/{uuid},crud,digitalocean_agent_platform_agent,,Agent;AgentFunction;AgentKnowledgeBaseAttachment
 gen-ai,/v2/gen-ai/agents/{uuid}/versions,settings,,,
 gen-ai,/v2/gen-ai/anthropic/keys/{api_key_uuid},crud,,,AgentAnthropicApiKey
@@ -51,13 +53,13 @@ gen-ai,/v2/gen-ai/openai/keys/{api_key_uuid},crud,digitalocean_agent_platform_op
 gen-ai,/v2/gen-ai/scenario_sets/{scenario_set_uuid},crud,,,AgentScenarioSet
 gen-ai,/v2/gen-ai/simulation_runs/{run_uuid},crud,,,AgentSimulationRun
 gen-ai,/v2/gen-ai/workspaces/{workspace_uuid},crud,,,AgentWorkspace
-gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,
+gen-ai,/v2/gen-ai/workspaces/{workspace_uuid}/agents,settings,,,AgentWorkspaceMembership
 harness-runtime,/v2/harness-runtime/auth/{provider}/connections/{connection_id},crud,,,
-harness-runtime,/v2/harness-runtime/configs/{config_id},crud,,,
+harness-runtime,/v2/harness-runtime/configs/{config_id},crud,,,HarnessConfig
 harness-runtime,/v2/harness-runtime/sessions/{session_id},crud,,,
 harness-runtime,/v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id},crud,,,HarnessCheckpoint
 harness-runtime,/v2/harness-runtime/templates/{template_id},crud,,,HarnessTemplate
-harness-runtime,/v2/harness-runtime/triggers/{trigger_id},crud,,,
+harness-runtime,/v2/harness-runtime/triggers/{trigger_id},crud,,,HarnessTrigger
 harness-runtime,/v2/harness-runtime/workspaces/{workspace_id},crud,,,HarnessWorkspace
 images,/v2/images/{image_id},crud,digitalocean_custom_image,,CustomImage
 insights,/v2/insights/alert-rules/{id},crud,,,InsightsAlertRule
@@ -83,8 +85,9 @@ projects,/v2/projects/{project_id},crud,digitalocean_project,,Project
 registries,/v2/registries/{registry_name},crud,digitalocean_container_registries;digitalocean_container_registry,,ContainerRegistry
 reserved_ips,/v2/reserved_ips/{reserved_ip},crud,digitalocean_reserved_ip,,ReservedIp;ReservedIpAssignment
 reserved_ipv6,/v2/reserved_ipv6/{reserved_ipv6},crud,digitalocean_reserved_ipv6,,ReservedIpv6;ReservedIpv6Assignment
-sandboxes,/v2/sandboxes/templates/{template_id},crud,,,
-sandboxes,/v2/sandboxes/{sandbox_id},crud,,,
+sandboxes,/v2/sandboxes/snapshots/{snapshot_id},crud,,,SandboxSnapshot
+sandboxes,/v2/sandboxes/templates/{template_id},crud,,,SandboxTemplate
+sandboxes,/v2/sandboxes/{sandbox_id},crud,,,Sandbox
 security,/v2/security/secrets/{secret},crud,,,SecuritySecret
 spaces,/v2/spaces/keys/{access_key},crud,,,SpacesKey
 tags,/v2/tags/{tag_id},crud,digitalocean_tag,,Tag
@@ -97,3 +100,4 @@ vpc_nat_gateways,/v2/vpc_nat_gateways/{id},crud,digitalocean_vpc_nat_gateway,,Vp
 vpc_peerings,/v2/vpc_peerings/{vpc_peering_id},crud,digitalocean_vpc_peering,,VpcPeering
 vpcs,/v2/vpcs/{vpc_id},crud,digitalocean_vpc,,Vpc
 vpcs,/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid},crud,,,VpcSubnet
+vpcs,/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid},crud,,,VpcSubnetRoute

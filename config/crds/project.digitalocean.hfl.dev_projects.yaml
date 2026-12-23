@@ -60,6 +60,8 @@ spec:
                 - Development
                 - Staging
                 - Production
+              is_default:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -104,6 +106,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.purpose) || (has(self.fieldRefs) && 'purpose' in self.fieldRefs) || (has(self.secretRefs) && 'purpose' in self.secretRefs)
               message: spec.purpose is required (or set it from spec.fieldRefs.purpose or spec.secretRefs.purpose)
+            - rule: "!has(self.is_default) || self.is_default"
+              message: Make another project the default instead. The API cannot leave the account without one.
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

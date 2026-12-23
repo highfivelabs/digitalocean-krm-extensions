@@ -107,6 +107,38 @@ spec:
                 type: boolean
               workspace_uuid:
                 type: string
+              agent_log_insights_enabled:
+                type: boolean
+              allowed_domains:
+                type: array
+                items:
+                  type: string
+              conversation_logs_enabled:
+                type: boolean
+              k:
+                type: integer
+              max_tokens:
+                type: integer
+              provide_citations:
+                type: boolean
+              retrieval_method:
+                type: string
+                enum:
+                - RETRIEVAL_METHOD_REWRITE
+                - RETRIEVAL_METHOD_STEP_BACK
+                - RETRIEVAL_METHOD_SUB_QUERIES
+                - RETRIEVAL_METHOD_NONE
+              temperature:
+                type: number
+              top_p:
+                type: number
+              visibility:
+                type: string
+                enum:
+                - VISIBILITY_DISABLED
+                - VISIBILITY_PLAYGROUND
+                - VISIBILITY_PUBLIC
+                - VISIBILITY_PRIVATE
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -1,0 +1,18 @@
+--- a/gen/graphqlgen.py
++++ b/gen/graphqlgen.py
+@@ -409,9 +409,13 @@
+         src = ctx["load"](path)
+         tf = src.get("terraform") or []
+         missing = [t for t in tf if t not in gaps]
+-        if not tf or missing:
++        if src.get("apiOnly"):
++            # A resource of the vendor's API that no Terraform type manages.
++            if tf or not src.get("kind") or not src.get("group"):
++                sys.exit(f"{fn}: apiOnly needs kind and group, and no terraform")
++        elif not tf or missing:
+             sys.exit(f"{fn}: terraform must list gap types ({', '.join(missing) or 'none listed'} not in the gap list)")
+-        words = max(tf, key=len)[len(prefix) + 1:].split("_")
++        words = max(tf, key=len, default="")[len(prefix) + 1:].split("_")
+         kind = src.get("kind") or ctx["camel"](words)
+         # group: the API group's first label, where the Terraform type's
+         # first word is not the area (Anthropic's anthropic_beta_agent: the

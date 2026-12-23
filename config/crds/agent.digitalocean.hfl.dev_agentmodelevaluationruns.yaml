@@ -135,9 +135,9 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
-            - rule: has(self.dataset_uuid) || has(self.eval_preset_uuid)
+            - rule: has(self.dataset_uuid) || has(self.eval_preset_uuid) || (has(self.fieldRefs) && ('dataset_uuid' in self.fieldRefs || 'eval_preset_uuid' in self.fieldRefs))
               message: Supply a dataset or an existing evaluation preset.
-            - rule: has(self.candidate_model_uuid) || has(self.candidate_model_name)
+            - rule: has(self.candidate_model_uuid) || has(self.candidate_model_name) || (has(self.fieldRefs) && ('candidate_model_uuid' in self.fieldRefs || 'candidate_model_name' in self.fieldRefs))
               message: Supply a candidate model UUID or name.
           status:
             type: object

@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/insights/resources/do:droplet:123456/signals",
+      "body": "{\"logs\":false,\"metrics\":true,\"region\":\"nyc3\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"nyc3\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"nyc3\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"nyc3\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/insights/resources/do:droplet:123456/signals",
+      "body": "{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/insights/resources/do:droplet:123456/signals",
+      "body": "{\"region\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/insights/resources/do:droplet:123456/signals",
+      "body": "{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/insights/resources/do:droplet:123456",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/insights/resources/do:droplet:123456/signals",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"resource\":{\"logs\":false,\"metrics\":true,\"region\":\"changed-region\"}}\n"
+    }
+  ]
+}

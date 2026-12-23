@@ -95,6 +95,18 @@ spec:
                     type: array
                     items:
                       type: string
+              input_modalities:
+                type: array
+                items:
+                  type: string
+              output_modalities:
+                type: array
+                items:
+                  type: string
+              license:
+                type: string
+              parameters:
+                type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

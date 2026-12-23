@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/harness-runtime/configs",
+      "body": "{\"manifest_yaml\":\"apiVersion: agents.digitalocean.com/v1alpha1\\nkind: Agent\\nspec:\\n  runtime:\\n    adapter: opencode\\n\",\"name\":\"support-agent\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"agentspec_schema_version\":\"agents.digitalocean.com/v1alpha1\",\"content_hash\":\"75803fef24dc731824ecd4a1853c76153c7d8503534092b94da3ca3f31a882f4\",\"created_at\":\"2026-08-01T12:00:00Z\",\"created_by\":\"user-1\",\"credentials\":[],\"id\":270000073,\"manifest\":{},\"name\":\"support-agent\",\"region\":\"ric1\",\"updated_at\":\"2026-08-01T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/configs/270000073",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"agentspec_schema_version\":\"agents.digitalocean.com/v1alpha1\",\"content_hash\":\"75803fef24dc731824ecd4a1853c76153c7d8503534092b94da3ca3f31a882f4\",\"created_at\":\"2026-08-01T12:00:00Z\",\"created_by\":\"user-1\",\"credentials\":[],\"id\":270000073,\"manifest\":{},\"name\":\"support-agent\",\"region\":\"ric1\",\"updated_at\":\"2026-08-01T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/harness-runtime/configs/270000073",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/configs/270000073",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

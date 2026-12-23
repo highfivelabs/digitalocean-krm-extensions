@@ -60,6 +60,8 @@ spec:
                 type: array
                 items:
                   type: string
+              resize_in_place:
+                type: boolean
               config:
                 type: object
                 properties:
