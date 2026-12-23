@@ -102,7 +102,7 @@ spec:
               message: spec.serverRef is required (or set it from spec.fieldRefs.serverRef)
             - rule: has(self.enabledToolSlugs)
               message: Supply the entire enabled tool list. An explicit empty list disables all tools.
-            - rule: self.serverRef == oldSelf.serverRef
+            - rule: has(self.serverRef) == has(oldSelf.serverRef) && (!has(self.serverRef) || self.serverRef == oldSelf.serverRef) && (has(self.fieldRefs) && 'serverRef' in self.fieldRefs) == (has(oldSelf.fieldRefs) && 'serverRef' in oldSelf.fieldRefs) && (!(has(self.fieldRefs) && 'serverRef' in self.fieldRefs) || self.fieldRefs['serverRef'] == oldSelf.fieldRefs['serverRef'])
               message: The server reference is immutable.
           status:
             type: object

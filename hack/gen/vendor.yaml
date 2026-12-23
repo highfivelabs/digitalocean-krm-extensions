@@ -299,12 +299,14 @@ overrides:
     - rule: self.idempotency_key == oldSelf.idempotency_key
       message: The idempotency key is immutable.
     /v2/harness-runtime/templates/{template_id}:
-    - rule: self.name == oldSelf.name
+    # The field may be set by reference: then compare the reference.
+    - rule: "has(self.name) == has(oldSelf.name) && (!has(self.name) || self.name == oldSelf.name) && (has(self.fieldRefs) && 'name' in self.fieldRefs) == (has(oldSelf.fieldRefs) && 'name' in oldSelf.fieldRefs) && (!(has(self.fieldRefs) && 'name' in self.fieldRefs) || self.fieldRefs['name'] == oldSelf.fieldRefs['name']) && (has(self.secretRefs) && 'name' in self.secretRefs) == (has(oldSelf.secretRefs) && 'name' in oldSelf.secretRefs) && (!(has(self.secretRefs) && 'name' in self.secretRefs) || self.secretRefs['name'] == oldSelf.secretRefs['name'])"
       message: The template name is immutable.
     /v2/action-gateway/mcp-servers/{server_ref}/tools:
     - rule: has(self.enabledToolSlugs)
       message: Supply the entire enabled tool list. An explicit empty list disables all tools.
-    - rule: self.serverRef == oldSelf.serverRef
+    # The field may be set by reference: then compare the reference.
+    - rule: "has(self.serverRef) == has(oldSelf.serverRef) && (!has(self.serverRef) || self.serverRef == oldSelf.serverRef) && (has(self.fieldRefs) && 'serverRef' in self.fieldRefs) == (has(oldSelf.fieldRefs) && 'serverRef' in oldSelf.fieldRefs) && (!(has(self.fieldRefs) && 'serverRef' in self.fieldRefs) || self.fieldRefs['serverRef'] == oldSelf.fieldRefs['serverRef'])"
       message: The server reference is immutable.
     /v2/action-gateway/output-views/{view_id}:
     - rule: has(self.tool) != has(self.tool_id)

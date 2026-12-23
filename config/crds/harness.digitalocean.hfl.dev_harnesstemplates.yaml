@@ -99,7 +99,7 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.source_oci_ref) || (has(self.fieldRefs) && 'source_oci_ref' in self.fieldRefs) || (has(self.secretRefs) && 'source_oci_ref' in self.secretRefs)
               message: spec.source_oci_ref is required (or set it from spec.fieldRefs.source_oci_ref or spec.secretRefs.source_oci_ref)
-            - rule: self.name == oldSelf.name
+            - rule: has(self.name) == has(oldSelf.name) && (!has(self.name) || self.name == oldSelf.name) && (has(self.fieldRefs) && 'name' in self.fieldRefs) == (has(oldSelf.fieldRefs) && 'name' in oldSelf.fieldRefs) && (!(has(self.fieldRefs) && 'name' in self.fieldRefs) || self.fieldRefs['name'] == oldSelf.fieldRefs['name']) && (has(self.secretRefs) && 'name' in self.secretRefs) == (has(oldSelf.secretRefs) && 'name' in oldSelf.secretRefs) && (!(has(self.secretRefs) && 'name' in self.secretRefs) || self.secretRefs['name'] == oldSelf.secretRefs['name'])
               message: The template name is immutable.
           status:
             type: object
