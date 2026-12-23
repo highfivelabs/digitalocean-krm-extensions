@@ -118,9 +118,10 @@ func projectMaintenanceHour(_ context.Context, api *rest.Client, _ *descriptor.K
 func maintenanceHourAsWritten(fields map[string]json.RawMessage, desired string) error {
 	var database, window map[string]json.RawMessage
 	var hour string
-	if json.Unmarshal(fields["database"], &database) != nil ||
-		json.Unmarshal(database["maintenance_window"], &window) != nil ||
-		json.Unmarshal(window["hour"], &hour) != nil || hour != desired+":00" {
+	found := json.Unmarshal(fields["database"], &database) == nil &&
+		json.Unmarshal(database["maintenance_window"], &window) == nil &&
+		json.Unmarshal(window["hour"], &hour) == nil
+	if !found || hour != desired+":00" {
 		return nil // Nothing to rewrite.
 	}
 	var err error
