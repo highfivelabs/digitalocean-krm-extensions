@@ -27,8 +27,11 @@ type optIns map[string]string
 // calls name the opt-in in their when as well.
 func changeInPlaceOnlyIf(needs optIns) reconciler.Hook {
 	return func(ctx context.Context, api *rest.Client, kind *descriptor.Kind, params map[string]string, body map[string]any) error {
-		if params[kind.ID.Param] == "" {
-			return nil
+		guarded := slices.DeleteFunc(slices.Sorted(maps.Keys(needs)), func(field string) bool {
+			return body[field] == nil || body[needs[field]] == true
+		})
+		if params[kind.ID.Param] == "" || len(guarded) == 0 {
+			return nil // Nothing to compare: save the read.
 		}
 		path, err := rest.Expand(kind.Read.Path, params)
 		if err != nil {
@@ -45,11 +48,10 @@ func changeInPlaceOnlyIf(needs optIns) reconciler.Hook {
 		if kind.Settle != nil && !descriptor.SettleIn(kind.Settle.Ready, kind.Settle.StatusOf(running)) {
 			return nil // Still being made or changed: nothing is sent, and it is not Ready.
 		}
-		for _, field := range slices.Sorted(maps.Keys(needs)) {
-			optIn := needs[field]
-			want, set := body[field]
+		for _, field := range guarded {
+			optIn, want := needs[field], body[field]
 			have, known := running[field]
-			if set && known && body[optIn] != true && descriptor.Text(want) != descriptor.Text(have) {
+			if known && descriptor.Text(want) != descriptor.Text(have) {
 				return fmt.Errorf("spec.%s is %s and the running %s has %s: set spec.%s to true to change it in place, or set spec.%s to the running value",
 					field, descriptor.Text(want), kind.Kind, descriptor.Text(have), optIn, field)
 			}

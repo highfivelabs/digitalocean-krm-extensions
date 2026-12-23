@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"maps"
 	"net/http"
+	"slices"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
@@ -30,6 +31,15 @@ func oneChangeAtATime(changes [][]string) reconciler.Hook {
 	return func(ctx context.Context, api *rest.Client, kind *descriptor.Kind, params map[string]string, body map[string]any) error {
 		if params[kind.ID.Param] == "" {
 			return nil // Not created yet: the create takes them all.
+		}
+		set := 0
+		for _, fields := range changes {
+			if slices.ContainsFunc(fields, func(field string) bool { return body[field] != nil }) {
+				set++
+			}
+		}
+		if set < 2 {
+			return nil // One change at most: nothing to hold back.
 		}
 		path, err := rest.Expand(kind.Read.Path, params)
 		if err != nil {

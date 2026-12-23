@@ -56,7 +56,7 @@ func TestImmutableFieldsByReference(t *testing.T) {
 			map[string]any{"enabledToolSlugs": []any{}}},
 		{"harness.digitalocean.hfl.dev_harnesstemplates.yaml", "name",
 			map[string]any{"base_template": "base", "source_oci_ref": "registry.example.com/image:1"}},
-	{"agent.digitalocean.hfl.dev_agentworkspacememberships.yaml", "workspace_uuid",
+		{"agent.digitalocean.hfl.dev_agentworkspacememberships.yaml", "workspace_uuid",
 			map[string]any{"agent_uuids": []any{"a"}}},
 	} {
 		spec := func(set map[string]any) map[string]any {
