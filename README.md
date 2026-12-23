@@ -147,6 +147,10 @@ version slug from DigitalOcean's available upgrades for that cluster.
 Aliases such as `latest` and `1.36` select a version at creation time.
 An alias for a different minor version than the running one is reported as
 an error.
+The upgrade cannot be undone, and it also applies to existing objects: before
+upgrading the manager, check that every exact `spec.version` is either the
+running version or an upgrade you intend. Changed `VectorDatabase` settings
+and tags, and database maintenance windows, are applied the same way.
 When DigitalOcean upgrades a cluster automatically, update any pinned
 version in its manifest to match.
 
