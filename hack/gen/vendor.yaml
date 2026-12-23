@@ -423,6 +423,20 @@ overrides:
         # settle check poll its status without sending another resize.
         when: {status: online}
         request: {size: "{size}", num_nodes: "{num_nodes}", storage_size_mib: "{storage_size_mib}"}
+    # Neither can be taken back: an upgrade has no downgrade, and a
+    # migration moves the data. They come last, once a resize is done.
+    - fields: [version]
+      calls:
+      - method: PUT
+        path: /v2/databases/{database_cluster_uuid}/upgrade
+        when: {status: online}
+        request: {version: "{version}"}
+    - fields: [region]
+      calls:
+      - method: PUT
+        path: /v2/databases/{database_cluster_uuid}/migrate
+        when: {status: online}
+        request: {region: "{region}"}
     /v2/droplets/{droplet_id}:
     - fields: [name]
       calls:

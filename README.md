@@ -138,6 +138,12 @@ node count changed outside Kubernetes is set back to the manifest's.
 `spec.storage_size_mib` is a minimum for an existing cluster: storage that
 autoscaling or a person has grown is never resized down.
 
+`spec.version` upgrades a cluster to another major version of its engine, and
+`spec.region` migrates it to another region. An upgrade cannot be undone, and
+DigitalOcean refuses a lower version. Both also apply to existing objects:
+before upgrading the manager, check that each manifest's version and region
+are the running cluster's, or a change you intend.
+
 A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
 manager applies them once the database is active. Changes to `spec.tags`
 use the separate tags endpoint.
