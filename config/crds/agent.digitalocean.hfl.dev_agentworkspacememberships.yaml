@@ -93,6 +93,14 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in agents to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                required:
+                - name
             x-kubernetes-validations:
             - rule: has(self.workspace_uuid) || (has(self.fieldRefs) && 'workspace_uuid' in self.fieldRefs)
               message: spec.workspace_uuid is required (or set it from spec.fieldRefs.workspace_uuid)

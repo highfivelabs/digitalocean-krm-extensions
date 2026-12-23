@@ -167,6 +167,8 @@ spec:
               message: spec.prompt_template is required (or set it from spec.fieldRefs.prompt_template or spec.secretRefs.prompt_template)
             - rule: has(self.session_mode) || (has(self.fieldRefs) && 'session_mode' in self.fieldRefs) || (has(self.secretRefs) && 'session_mode' in self.secretRefs)
               message: spec.session_mode is required (or set it from spec.fieldRefs.session_mode or spec.secretRefs.session_mode)
+            - rule: "!has(self.output) || !has(self.output.slack)"
+              message: Set the Slack webhook URL with secretRefs, under the key output.slack.webhook_url.
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

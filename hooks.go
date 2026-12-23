@@ -25,6 +25,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"AgentAnthropicApiKey":             {redactManagedAPIErrors},
 	"AgentApiKey":                      {redactManagedAPIErrors},
 	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors},
+	"Nfs":                              {oneChangeAtATime(nfsChanges)},
 	"HarnessConfig":                    {redactManagedAPIErrors},
 	"HarnessTrigger":                   {projectTriggerSecret, redactManagedAPIErrors},
 	"SandboxTemplate":                  {projectHarnessTemplateBuild},
@@ -49,7 +50,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
-	"DatabaseCluster":                  {keepGrownDatabaseStorage, oneDatabaseChangeAtATime, projectMaintenanceHour},
+	"DatabaseCluster":                  {keepGrownDatabaseStorage, oneChangeAtATime(databaseChanges), projectMaintenanceHour},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a

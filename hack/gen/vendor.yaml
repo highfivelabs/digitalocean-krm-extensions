@@ -421,6 +421,9 @@ overrides:
     /v2/projects/{project_id}:
     - rule: "!has(self.is_default) || self.is_default"
       message: Make another project the default instead. The API cannot leave the account without one.
+    /v2/harness-runtime/triggers/{trigger_id}:
+    - rule: "!has(self.output) || !has(self.output.slack)"
+      message: Set the Slack webhook URL with secretRefs, under the key output.slack.webhook_url.
   carry:
     /v2/security/secrets/{secret}: [region, version]
   map:
@@ -621,7 +624,6 @@ overrides:
     /v2/harness-runtime/templates/{template_id}: {field: status, ready: [TEMPLATE_STATUS_READY], failed: [TEMPLATE_STATUS_FAILED]}
     /v2/vector-databases/{id}: {field: status, ready: [active], failed: [errored]}
     /v2/gen-ai/custom_models/{uuid}: {field: status, ready: [STATUS_READY], failed: [STATUS_FAILED]}
-    /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
     /v2/droplets/{droplet_id}: {field: status, ready: [active, "off", archive]}
     /v2/databases/{database_cluster_uuid}: {field: status, ready: [online]}
     /v2/databases/{database_cluster_uuid}/replicas/{replica_name}: {field: status, ready: [online]}
@@ -819,6 +821,7 @@ overrides:
     /v2/functions/namespaces/{namespace_id}: [key]
     /v2/functions/namespaces/{namespace_id}/keys/{key_id}: [secret]
     /v2/harness-runtime/triggers/{trigger_id}: [webhook_secret]
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: [agents]
   secretOutputs:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
     /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: [secret_key, created_by]
@@ -872,3 +875,4 @@ overrides:
     - private_connection.uri
     /v2/functions/namespaces/{namespace_id}/keys/{key_id}: [secret]
     /v2/harness-runtime/triggers/{trigger_id}: [webhook_secret]
+    /v2/gen-ai/workspaces/{workspace_uuid}/agents: [agents]

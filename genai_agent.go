@@ -29,17 +29,19 @@ func agentSettings(fields map[string]json.RawMessage) error {
 	if json.Unmarshal(fields["agent"], &agent) != nil || agent == nil {
 		return errors.New("DigitalOcean returned an invalid agent")
 	}
-	for _, from := range []struct{ object, field, as string }{
-		{"chatbot", "allowed_domains", "allowed_domains"},
-		{"logging_config", "insights_enabled", "agent_log_insights_enabled"},
-		{"deployment", "visibility", "visibility"},
+	for _, from := range []struct{ object, field, as, unset string }{
+		{"chatbot", "allowed_domains", "allowed_domains", `[]`},
+		{"logging_config", "insights_enabled", "agent_log_insights_enabled", `false`},
+		{"deployment", "visibility", "visibility", ""},
 	} {
 		var object map[string]json.RawMessage
-		if json.Unmarshal(agent[from.object], &object) != nil {
-			continue // Absent, or not an object: nothing to copy.
+		if raw, set := agent[from.object]; set && json.Unmarshal(raw, &object) != nil {
+			return errors.New("DigitalOcean returned invalid agent settings")
 		}
 		if value, set := object[from.field]; set {
 			agent[from.as] = value
+		} else if from.unset != "" {
+			agent[from.as] = json.RawMessage(from.unset) // Left out: not set.
 		}
 	}
 	var err error

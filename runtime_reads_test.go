@@ -16,16 +16,21 @@ import (
 // The signing secret goes to the Secret the object names, and nowhere else.
 func TestHarnessTriggerKeepsWebhookSecret(t *testing.T) {
 	trigger := map[string]any{"trigger_id": "trigger-id", "kind": "webhook", "name": "review", "status": "active",
-		"session_mode": "reuse", "bound_session_id": "session-id", "prompt_template": "Review.", "output": map[string]any{"mode": "none"}}
+		"session_mode": "reuse", "bound_session_id": "session-id", "prompt_template": "Review.", "output": map[string]any{"mode": "slack", "slack_configured": true}}
 	h := newAPIHarness(t, "HarnessTrigger", map[string]any{
 		"kind": "webhook", "name": "review", "session_mode": "reuse", "bound_session_id": "session-id",
-		"prompt_template": "Review.", "output": map[string]any{"mode": "none"}, "status": "paused",
+		"prompt_template": "Review.", "output": map[string]any{"mode": "slack"}, "status": "paused",
+		"secretRefs":     map[string]any{"output.slack.webhook_url": map[string]any{"name": "credentials", "key": "token"}},
 		"writeSecretRef": map[string]any{"name": "review-webhook"},
 	}, func(call string, body map[string]any) any {
 		switch call {
 		case "POST /v2/harness-runtime/triggers":
 			if _, sent := body["status"]; sent {
 				t.Error("the create sent status, which it does not take")
+			}
+			output, _ := body["output"].(map[string]any)
+			if slack, _ := output["slack"].(map[string]any); slack["webhook_url"] != "fake" {
+				t.Errorf("the create sent output %v, want the Secret's Slack URL", output)
 			}
 			return map[string]any{"trigger": trigger, "webhook_secret": "signing-value"}
 		case "PATCH /v2/harness-runtime/triggers/trigger-id":

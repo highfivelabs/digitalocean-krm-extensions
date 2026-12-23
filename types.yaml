@@ -4391,6 +4391,10 @@ kinds:
     agents: []
     links: {}
     meta: {}
+  secretOutputs:
+  - agents
+  redact:
+  - agents
   readiness: fake
 - kind: VpcSubnetRoute
   group: vpc.digitalocean.hfl.dev
