@@ -49,60 +49,38 @@ spec:
             type: object
             properties:
               serverRef:
-                description: Identifier for the server, unique within your team. Must match `^`[a-z]``[a-z0-9-]`{0,63}$`.
                 type: string
               endpoint:
-                description: HTTPS URL of the server's MCP endpoint. Its host must resolve only to public IP addresses. Required.
                 type: string
               transport:
-                description: Optional. `streamable_http`, the default and only accepted value.
                 type: string
                 enum:
                 - streamable_http
               credentialRefSource:
-                description: "How requests to the server authenticate: none (the default), secret, or connection. With secret, the value from `credentialRef` or `api_key` is sent in the Authorization header, prefixed with \"Bearer \" unless it already contains a space."
                 type: string
                 enum:
                 - none
                 - secret
                 - connection
               description:
-                description: Optional description shown on the server's catalog card. At most 1024 characters.
                 type: string
               credentialRef:
-                description: "For `credentialRefSource` secret: a reference to a secret your team stores with DigitalOcean. Must match `^`[A-Za-z0-9]``[A-Za-z0-9:/_.-]`{0,254}$`. Set exactly one of `credentialRef` and `api_key`."
                 type: string
               api_key:
-                description: "For `credentialRefSource` secret: the key or token itself. DigitalOcean stores it; it is write-only and no response returns it. Set exactly one of `credentialRef` and `api_key`."
                 type: string
               oauth_client_id:
-                description: "Required for `credentialRefSource` connection: the client ID of your team's OAuth client for the server. Each user of the server then authorizes individually."
                 type: string
               oauth_client_secret:
-                description: Required for `credentialRefSource` connection. Write-only; no response returns it.
                 type: string
               oauth_authorize_url:
-                description: "Required for `credentialRefSource` connection: the OAuth authorization endpoint. It must use the endpoint's scheme and port, on the endpoint's host or another host under the same registrable domain."
                 type: string
               oauth_token_url:
-                description: "Required for `credentialRefSource` connection: the OAuth token endpoint, under the same rules as `oauth_authorize_url`."
                 type: string
               oauth_scopes:
-                description: "Required for `credentialRefSource` connection: the scopes to request from each user, 1 to 64 of them."
                 type: array
                 items:
                   type: string
               oauth_authorization_ttl_seconds:
-                description: 'How long, in seconds, a user''s authorization may be reused before they must consent again. Optional;
-
-                  0 means 30 days, and the maximum is 100 years.
-
-
-                  Authorizations are not refreshed automatically, so this window, not the provider''s token lifetime,
-
-                  decides how often a user is sent back through consent. Set it no longer than the provider''s own
-
-                  token lifetime, so the prompt arrives before a tool call'
                 type: string
               connectionRef:
                 type: object

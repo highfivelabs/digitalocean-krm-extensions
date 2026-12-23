@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {microvm_id} in /v2/microvms/checkpoints/{checkpoint_id}.
               name:
-                description: A name for the checkpoint. If you omit it, a name such as `checkpoint-20260929-143559` is generated.
                 type: string
               connectionRef:
                 type: object

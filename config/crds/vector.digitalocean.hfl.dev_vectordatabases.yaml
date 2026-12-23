@@ -49,19 +49,14 @@ spec:
             type: object
             properties:
               name:
-                description: Required. Human-readable name for the database.
                 type: string
               project_id:
-                description: Required. ID of the project to create the vector database in.
                 type: string
               region:
-                description: Required. Region slug where the database will be provisioned.
                 type: string
               size:
-                description: "Required. Resource tier: small, medium, or large."
                 type: string
               tags:
-                description: A set of arbitrary tags to organize your vector database
                 type: array
                 items:
                   type: string

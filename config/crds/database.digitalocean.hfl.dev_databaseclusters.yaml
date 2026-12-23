@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               name:
-                description: A unique, human-readable name referring to a database cluster.
                 type: string
               engine:
-                description: "A slug representing the database engine used for the cluster. The possible values are: \"pg\" for PostgreSQL, \"mysql\" for MySQL, \"redis\" for Caching, \"mongodb\" for MongoDB, \"kafka\" for Kafka, \"opensearch\" for OpenSearch, \"valkey\" for Valkey, \"advanced_pg\" for PostgreSQL Advanced Edition, and \"advanced_mysql\" for MySQL Advanced Edition. Advanced Edition engines are currently in public preview."
                 type: string
                 enum:
                 - pg
@@ -65,32 +63,24 @@ spec:
                 - advanced_pg
                 - advanced_mysql
               version:
-                description: A string representing the version of the database engine in use for the cluster.
                 type: string
               num_nodes:
-                description: The number of nodes in the database cluster.
                 type: integer
               size:
-                description: The slug identifier representing the size of the nodes in the database cluster.
                 type: string
               region:
-                description: The slug identifier for the region where the database cluster is located.
                 type: string
               private_network_uuid:
-                description: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
                 type: string
               tags:
-                description: An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
                 nullable: true
                 type: array
                 items:
                   type: string
               ui_connection:
-                description: 'The connection details for OpenSearch dashboard. '
                 type: object
                 properties: {}
               schema_registry_connection:
-                description: The connection details for Schema Registry.
                 type: object
                 properties: {}
               connection:
@@ -109,16 +99,13 @@ spec:
                 type: object
                 properties:
                   day:
-                    description: The day of the week on which to apply maintenance updates.
                     type: string
                   hour:
-                    description: The hour in UTC at which maintenance updates will be applied in 24 hour format.
                     type: string
                 required:
                 - day
                 - hour
               project_id:
-                description: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
                 type: string
               rules:
                 type: array
@@ -126,10 +113,8 @@ spec:
                   type: object
                   properties:
                     uuid:
-                      description: A unique ID for the firewall rule itself.
                       type: string
                     type:
-                      description: The type of resource that the firewall rule allows to access the database cluster.
                       type: string
                       enum:
                       - droplet
@@ -138,32 +123,25 @@ spec:
                       - tag
                       - app
                     value:
-                      description: The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the firewall rule allows to access the database cluster.
                       type: string
                     description:
-                      description: A human-readable description of the rule.
                       type: string
                   required:
                   - type
                   - value
               storage_size_mib:
-                description: Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
                 type: integer
               autoscale:
-                description: Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster.
                 type: object
                 properties:
                   storage:
                     type: object
                     properties:
                       enabled:
-                        description: Whether storage autoscaling is enabled for the cluster
                         type: boolean
                       threshold_percent:
-                        description: The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
                         type: integer
                       increment_gib:
-                        description: The amount of additional storage to add (in GiB) when autoscaling is triggered
                         type: integer
                     required:
                     - enabled
@@ -171,7 +149,6 @@ spec:
                 type: object
                 properties:
                   service_cnames:
-                    description: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
                     type: array
                     items:
                       type: string
@@ -179,10 +156,8 @@ spec:
                 type: object
                 properties:
                   database_name:
-                    description: The name of an existing database cluster from which the backup will be restored.
                     type: string
                   backup_created_at:
-                    description: The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
                     type: string
                 required:
                 - database_name

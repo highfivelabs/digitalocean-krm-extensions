@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {volume_id} in /v2/volumes/snapshots/{snapshot_id}.
               name:
-                description: A human-readable name for the volume snapshot.
                 type: string
               tags:
-                description: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
                 nullable: true
                 type: array
                 items:

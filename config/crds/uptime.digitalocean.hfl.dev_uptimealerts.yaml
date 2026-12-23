@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {check_id} in /v2/uptime/checks/{check_id}/alerts/{alert_id}.
               name:
-                description: A human-friendly display name.
                 type: string
               type:
-                description: The type of alert.
                 type: string
                 enum:
                 - latency
@@ -63,34 +61,27 @@ spec:
                 - down_global
                 - ssl_expiry
               threshold:
-                description: The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert type.
                 type: integer
               comparison:
-                description: The comparison operator used against the alert's threshold.
                 type: string
                 enum:
                 - greater_than
                 - less_than
               notifications:
-                description: The notification settings for a trigger alert.
                 type: object
                 properties:
                   email:
-                    description: An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
                     type: array
                     items:
                       type: string
                   slack:
-                    description: Slack integration details.
                     type: array
                     items:
                       type: object
                       properties:
                         channel:
-                          description: Slack channel to notify of an alert trigger.
                           type: string
                         url:
-                          description: Slack Webhook URL.
                           type: string
                       required:
                       - channel
@@ -99,7 +90,6 @@ spec:
                 - email
                 - slack
               period:
-                description: Period of time the threshold must be exceeded to trigger the alert.
                 type: string
                 enum:
                 - 2m

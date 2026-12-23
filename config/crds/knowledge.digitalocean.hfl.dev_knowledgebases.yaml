@@ -49,41 +49,28 @@ spec:
             type: object
             properties:
               database_id:
-                description: 'Identifier of the DigitalOcean OpenSearch database this knowledge base will use, optional.
-
-                  If not provided, we create a new database for the knowledge base in
-
-                  the same region as the knowledge base.'
                 type: string
               datasources:
-                description: Optional data sources to attach at creation. Omit or use an empty list to create the knowledge base without sources, then add sources (with chunking strategy and sizes) using [Add a Data Source to a Knowledge Base](#operation/create_knowledge_base_data_source). When provided, see [Organize Data Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/#ad
                 type: array
                 items:
                   type: object
                   properties:
                     aws_data_source:
-                      description: AWS S3 Data Source
                       type: object
                       properties:
                         bucket_name:
-                          description: Spaces bucket name
                           type: string
                         item_path:
                           type: string
                         key_id:
-                          description: The AWS Key ID
                           type: string
                         region:
-                          description: Region of bucket
                           type: string
                         secret_key:
-                          description: The AWS Secret Key
                           type: string
                     bucket_name:
-                      description: Deprecated, moved to data_source_details
                       type: string
                     bucket_region:
-                      description: Deprecated, moved to data_source_details
                       type: string
                     chunking_algorithm:
                       type: string
@@ -99,68 +86,51 @@ spec:
                         child_chunk_size:
                           type: integer
                         max_chunk_size:
-                          description: Common options
                           type: integer
                         parent_chunk_size:
-                          description: Hierarchical options
                           type: integer
                         semantic_threshold:
-                          description: Semantic options
                           type: number
                     dropbox_data_source:
-                      description: Dropbox Data Source
                       type: object
                       properties:
                         folder:
                           type: string
                         refresh_token:
-                          description: Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens for reference.
                           type: string
                     file_upload_data_source:
-                      description: File to upload as data source for knowledge base.
                       type: object
                       properties:
                         original_file_name:
-                          description: The original file name
                           type: string
                         size_in_bytes:
-                          description: The size of the file in bytes
                           type: string
                         stored_object_key:
-                          description: The object key the file was stored as
                           type: string
                     google_drive_data_source:
-                      description: Google Drive Data Source
                       type: object
                       properties:
                         folder_id:
                           type: string
                         refresh_token:
-                          description: Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/google/tokens for reference.
                           type: string
                     item_path:
                       type: string
                     spaces_data_source:
-                      description: Spaces Bucket Data Source
                       type: object
                       properties:
                         bucket_name:
-                          description: Spaces bucket name
                           type: string
                         item_path:
                           type: string
                         region:
-                          description: Region of bucket
                           type: string
                     web_crawler_data_source:
-                      description: WebCrawlerDataSource
                       type: object
                       properties:
                         base_url:
-                          description: The base url to crawl.
                           type: string
                         crawling_option:
-                          description: "Options for specifying how URLs found on pages should be handled.\n\n - UNKNOWN: Default unknown value\n - SCOPED: Only include the base URL.\n - PATH: Crawl the base URL and linked pages within the URL path.\n - DOMAIN: Crawl the base URL and linked pages within the same domain.\n - SUBDOMAINS: Crawl the base URL and linked pages for any subdomain.\n - SITEMAP: Crawl URLs discovered in the sitemap."
                           type: string
                           enum:
                           - UNKNOWN
@@ -170,34 +140,25 @@ spec:
                           - SUBDOMAINS
                           - SITEMAP
                         embed_media:
-                          description: Whether to ingest and index media (images, etc.) on web pages.
                           type: boolean
                         exclude_tags:
-                          description: Declaring which tags to exclude in web pages while webcrawling
                           type: array
                           items:
                             type: string
               embedding_model_uuid:
-                description: Identifier for the [embedding model](https://docs.digitalocean.com/products/genai-platform/details/models/#embedding-models).
                 type: string
               name:
-                description: Name of the knowledge base.
                 type: string
               project_id:
-                description: Identifier of the DigitalOcean project this knowledge base will belong to.
                 type: string
               region:
-                description: The datacenter region to deploy the knowledge base in.
                 type: string
               reranking_config:
-                description: Configuration for cross-encoder reranking during retrieval.
                 type: object
                 properties:
                   enabled:
-                    description: Whether reranking is enabled for retrieval
                     type: boolean
                   model:
-                    description: Reranker model internal name
                     type: string
               size:
                 type: string
@@ -208,12 +169,10 @@ spec:
                 - OPEN_SEARCH_PLAN_SIZE_LARGE
                 - OPEN_SEARCH_PLAN_SIZE_EXTRA_LARGE
               tags:
-                description: Tags to organize your knowledge base.
                 type: array
                 items:
                   type: string
               vpc_uuid:
-                description: The VPC to deploy the knowledge base database in
                 type: string
               connectionRef:
                 type: object

@@ -57,10 +57,8 @@ spec:
                   type: object
                   properties:
                     uuid:
-                      description: A unique ID for the firewall rule itself.
                       type: string
                     type:
-                      description: The type of resource that the firewall rule allows to access the database cluster.
                       type: string
                       enum:
                       - droplet
@@ -69,10 +67,8 @@ spec:
                       - tag
                       - app
                     value:
-                      description: The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the firewall rule allows to access the database cluster.
                       type: string
                     description:
-                      description: A human-readable description of the rule.
                       type: string
                   required:
                   - type

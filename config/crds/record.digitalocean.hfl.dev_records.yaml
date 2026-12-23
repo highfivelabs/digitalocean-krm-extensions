@@ -52,35 +52,26 @@ spec:
                 type: string
                 description: Fills {domain_name} in /v2/domains/{domain_name}/records/{domain_record_id}.
               type:
-                description: "The type of the DNS record. For example: A, CNAME, TXT, ..."
                 type: string
               name:
-                description: The host name, alias, or service being defined by the record.
                 type: string
               data:
-                description: Variable data depending on record type. For example, the "data" value for an A record would be the IPv4 address to which the domain will be mapped. For a CAA record, it would contain the domain name of the CA being granted permission to issue certificates.
                 type: string
               priority:
-                description: The priority for SRV and MX records.
                 nullable: true
                 type: integer
               port:
-                description: The port for SRV records.
                 nullable: true
                 type: integer
               ttl:
-                description: This value is the time to live for the record, in seconds. This defines the time frame that clients can cache queried information before a refresh should be requested.
                 type: integer
               weight:
-                description: The weight for SRV records.
                 nullable: true
                 type: integer
               flags:
-                description: An unsigned integer between 0-255 used for CAA records.
                 nullable: true
                 type: integer
               tag:
-                description: The parameter tag for CAA records. Valid values are "issue", "issuewild", or "iodef"
                 nullable: true
                 type: string
               connectionRef:
