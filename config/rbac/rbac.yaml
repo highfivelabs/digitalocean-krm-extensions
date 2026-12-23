@@ -104,6 +104,7 @@ rules:
   - floatingips
   - functionnamespaces
   - functiontriggers
+  - harnesscheckpoints
   - harnesstemplates
   - harnessworkspaces
   - insightsalertrules
@@ -243,6 +244,7 @@ rules:
   - floatingips/status
   - functionnamespaces/status
   - functiontriggers/status
+  - harnesscheckpoints/status
   - harnesstemplates/status
   - harnessworkspaces/status
   - insightsalertrules/status
@@ -380,6 +382,7 @@ rules:
   - floatingips/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
+  - harnesscheckpoints/finalizers
   - harnesstemplates/finalizers
   - harnessworkspaces/finalizers
   - insightsalertrules/finalizers

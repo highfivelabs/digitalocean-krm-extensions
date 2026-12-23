@@ -86,7 +86,11 @@ overrides:
     /v2/harness-runtime/templates/{template_id}: HarnessTemplate
     /v2/add-ons/saas/{resource_uuid}: AddonSaasResource
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: AgentScenarioSet
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: HarnessCheckpoint
   fakeServerFields:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}:
+      status: READY
+      error_message: null
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
       status: SCENARIO_SET_STATUS_READY
     /v2/add-ons/saas/{resource_uuid}:
@@ -352,6 +356,7 @@ overrides:
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
   settle:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: {field: status, ready: [READY], failed: [FAILED]}
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: {field: status, ready: [SCENARIO_SET_STATUS_READY], failed: [SCENARIO_SET_STATUS_FAILED, SCENARIO_SET_STATUS_CANCELLED]}
     /v2/add-ons/saas/{resource_uuid}: {field: state, ready: [provisioned], failed: [provisioning-failed, deprovisioning-failed]}
     /v2/harness-runtime/workspaces/{workspace_id}: {field: state, ready: [AVAILABLE, ATTACHED], failed: [FAILED]}
@@ -449,6 +454,7 @@ overrides:
     /v2/harness-runtime/workspaces/{workspace_id}:
       create: {Idempotency-Key: "{idempotency_key}"}
   idFrom:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: checkpoint_id
     /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
     /v2/add-ons/saas/{resource_uuid}: uuid
     /v2/harness-runtime/workspaces/{workspace_id}: workspace_id
@@ -488,6 +494,7 @@ overrides:
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
     /v2/add-ons/saas/{resource_uuid}: [metadata, sso_url, message]
     /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
     /v2/action-gateway/output-views/{view_id}: [audit, team_id]
@@ -498,6 +505,7 @@ overrides:
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
     /v2/add-ons/saas/{resource_uuid}: [sso_url, message]
     /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
     /v2/action-gateway/output-views/{view_id}: [audit, team_id]

@@ -1,0 +1,42 @@
+{
+  "summary": "Manage checkpoints of existing DigitalOcean Harness Runtime sessions.",
+  "primer": {
+    "question": "How can a platform operator retain a named checkpoint for an existing Harness Runtime session?",
+    "use_cases": [
+      {
+        "name": "Keep a snapshot of a session",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "HarnessCheckpoint"
+        ],
+        "decided": [
+          "A checkpoint belongs to one existing session and waits for the API to report it ready."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Model a checkpoint as an immutable resource",
+      "rationale": "The API creates, retrieves, and deletes checkpoints in a session. The controller uses the returned checkpoint ID and waits for the asynchronous status to become READY.",
+      "example": "An operator takes a checkpoint before changing a session. The object becomes ready after DigitalOcean completes the snapshot.",
+      "eli5": "A checkpoint saves the session at one moment. The controller waits until DigitalOcean has finished saving it.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Checkpoint an existing session",
+          "code": "apiVersion: harness.digitalocean.hfl.dev/v1alpha1\nkind: HarnessCheckpoint\nmetadata:\n  name: before-update\nspec:\n  sessionID: 00000000-0000-4000-8000-000000000001\n  label: before-update"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "DigitalOcean charges checkpoint storage according to its service terms. The manager gains RBAC for the new kind.",
+    "Deleting the object removes the checkpoint. Session rollback and fork require a separate request."
+  ],
+  "questions": []
+}
