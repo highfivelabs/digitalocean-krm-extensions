@@ -41,7 +41,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
 	"KubernetesCluster":                {resolveKubernetesVersionAlias},
-	"DatabaseCluster":                  {keepGrownDatabaseStorage, projectMaintenanceHour},
+	"DatabaseCluster":                  {keepGrownDatabaseStorage, oneDatabaseChangeAtATime, projectMaintenanceHour},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a

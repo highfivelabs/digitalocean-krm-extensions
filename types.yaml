@@ -777,6 +777,24 @@ kinds:
         size: "{size}"
         num_nodes: "{num_nodes}"
         storage_size_mib: "{storage_size_mib}"
+  - fields:
+    - version
+    calls:
+    - method: PUT
+      path: /v2/databases/{database_cluster_uuid}/upgrade
+      when:
+        status: online
+      request:
+        version: "{version}"
+  - fields:
+    - region
+    calls:
+    - method: PUT
+      path: /v2/databases/{database_cluster_uuid}/migrate
+      when:
+        status: online
+      request:
+        region: "{region}"
   id:
     param: database_cluster_uuid
     from: id
