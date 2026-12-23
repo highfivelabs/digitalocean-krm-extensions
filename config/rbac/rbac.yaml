@@ -17,6 +17,7 @@ metadata:
 rules:
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -31,12 +32,14 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
@@ -55,12 +58,18 @@ rules:
   - actiongatewayconnections
   - actiongatewayendpoints
   - actiongatewaymcpservers
+  - actiongatewaymcpservertoolpolicies
+  - actiongatewayoutputviews
   - actiongatewayprovidercredentials
   - actiongatewaytoolbelts
+  - addonsaasresources
   - agentfunctions
   - agentknowledgebaseattachments
+  - agentmodelrouters
   - agentroutes
   - agents
+  - agentscenariosets
+  - agentworkspaces
   - apps
   - byoipprefixes
   - cdns
@@ -95,8 +104,13 @@ rules:
   - floatingips
   - functionnamespaces
   - functiontriggers
+  - harnesscheckpoints
+  - harnesstemplates
+  - harnessworkspaces
   - insightsalertrules
   - insightsdashboards
+  - insightslogexportdestinations
+  - insightsnotificationchannels
   - knowledgebasedatasources
   - knowledgebases
   - kubernetesclusters
@@ -106,6 +120,7 @@ rules:
   - microvmingresses
   - microvms
   - monitoralerts
+  - monitoringsinkdestinations
   - nfsaccesspoints
   - nfsattachments
   - nfses
@@ -142,6 +157,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -156,12 +172,14 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
@@ -180,12 +198,18 @@ rules:
   - actiongatewayconnections/status
   - actiongatewayendpoints/status
   - actiongatewaymcpservers/status
+  - actiongatewaymcpservertoolpolicies/status
+  - actiongatewayoutputviews/status
   - actiongatewayprovidercredentials/status
   - actiongatewaytoolbelts/status
+  - addonsaasresources/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
+  - agentmodelrouters/status
   - agentroutes/status
   - agents/status
+  - agentscenariosets/status
+  - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
   - cdns/status
@@ -220,8 +244,13 @@ rules:
   - floatingips/status
   - functionnamespaces/status
   - functiontriggers/status
+  - harnesscheckpoints/status
+  - harnesstemplates/status
+  - harnessworkspaces/status
   - insightsalertrules/status
   - insightsdashboards/status
+  - insightslogexportdestinations/status
+  - insightsnotificationchannels/status
   - knowledgebasedatasources/status
   - knowledgebases/status
   - kubernetesclusters/status
@@ -231,6 +260,7 @@ rules:
   - microvmingresses/status
   - microvms/status
   - monitoralerts/status
+  - monitoringsinkdestinations/status
   - nfsaccesspoints/status
   - nfsattachments/status
   - nfses/status
@@ -265,6 +295,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -279,12 +310,14 @@ rules:
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
   - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
   - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
@@ -303,12 +336,18 @@ rules:
   - actiongatewayconnections/finalizers
   - actiongatewayendpoints/finalizers
   - actiongatewaymcpservers/finalizers
+  - actiongatewaymcpservertoolpolicies/finalizers
+  - actiongatewayoutputviews/finalizers
   - actiongatewayprovidercredentials/finalizers
   - actiongatewaytoolbelts/finalizers
+  - addonsaasresources/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
+  - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
+  - agentscenariosets/finalizers
+  - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
   - cdns/finalizers
@@ -343,8 +382,13 @@ rules:
   - floatingips/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
+  - harnesscheckpoints/finalizers
+  - harnesstemplates/finalizers
+  - harnessworkspaces/finalizers
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
+  - insightslogexportdestinations/finalizers
+  - insightsnotificationchannels/finalizers
   - knowledgebasedatasources/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers
@@ -354,6 +398,7 @@ rules:
   - microvmingresses/finalizers
   - microvms/finalizers
   - monitoralerts/finalizers
+  - monitoringsinkdestinations/finalizers
   - nfsaccesspoints/finalizers
   - nfsattachments/finalizers
   - nfses/finalizers

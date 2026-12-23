@@ -1,0 +1,42 @@
+{
+  "summary": "Manage Agent Platform scenario sets with a fixed test baseline.",
+  "primer": {
+    "question": "How can a team keep its simulation baseline in Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Declare a simulation baseline",
+        "teams": [
+          "Evaluation operators"
+        ],
+        "resources": [
+          "AgentScenarioSet"
+        ],
+        "decided": [
+          "A scenario set uses exactly one source. Its inline scenarios or uploaded source remain fixed over its lifetime."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Treat the scenario content as immutable",
+      "rationale": "The API accepts inline scenarios or an uploaded file reference. Its metadata can be renamed, but DigitalOcean protects scenarios referenced by a run. The kind treats each content revision as a new baseline.",
+      "example": "An engineer adds a scenario by creating a second set and evaluates against it while keeping the original results comparable.",
+      "eli5": "Keep the same test questions when comparing two results. Start a new set when changing the questions.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Declare an inline scenario set",
+          "code": "apiVersion: agent.digitalocean.hfl.dev/v1alpha1\nkind: AgentScenarioSet\nmetadata:\n  name: deployment-scenarios\nspec:\n  name: deployment-scenarios\n  scenarios:\n    - name: Deployment status\n      description: Ask the agent for the status of a test deployment."
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The manager gains RBAC for the new kind.",
+    "An uploaded source must already have been uploaded to DigitalOcean. Removing a set can affect workflows that refer to it."
+  ],
+  "questions": []
+}

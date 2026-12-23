@@ -1,0 +1,15 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -1597,6 +1597,12 @@
+                 f = camel([sing(x) for x in segs[segs.index("{name}") - 1].replace("-", "_").split("_")], upper=False)
+             params.append({"name": p, "field": f})
+             fields[f] = {"type": "string", "description": f"Fills {{{p}}} in {item}."}
++        # Body-independent fields used in request header templates.
++        for field, schema in ((ov.get("headerFields") or {}).get(item) or {}).items():
++            if field in bprops or field in fields:
++                sys.exit(f"overrides.headerFields: {item}: {field} is already a body or path field")
++            params.append({"name": field, "field": field})
++            fields[field] = structural(sp, schema)
+         if r.get("keyedBy"):
+             if r["keyedBy"] not in bprops:
+                 sys.exit(f"overrides.keyedBy: {item} has no body field {r['keyedBy']}")

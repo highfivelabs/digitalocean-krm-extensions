@@ -1,0 +1,49 @@
+{
+  "summary": "Manage reusable Insights email, Slack, and HTTPS webhook notification channels.",
+  "primer": {
+    "question": "How can a platform operator declare an alert destination and keep the channel's credentials in Kubernetes Secrets?",
+    "use_cases": [
+      {
+        "name": "Route an alert rule to a reusable channel",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "InsightsNotificationChannel",
+          "Secret"
+        ],
+        "decided": [
+          "A channel uses exactly one delivery type. Its ID can be used by an alert rule."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Choose one delivery type per notification channel",
+      "rationale": "The API requires exactly one of the email, Slack, and generic webhook configurations. The CRD expresses each configuration with structural fields and verifies the selection.",
+      "example": "A team declares a Slack channel for delivery and keeps it when updating the channel's display name.",
+      "eli5": "The channel says where to send the notification. Choose one delivery method for that channel."
+    },
+    {
+      "title": "Keep webhook destinations and authentication in Secret references",
+      "rationale": "Slack incoming webhook URLs, generic webhook URLs and headers, and authentication fields may hold credentials. The kind resolves them from Secrets and filters those fields from status and API error bodies during managed reconciliation.",
+      "example": "An operator rotates the Slack webhook URL in a Kubernetes Secret. The next successful reconciliation updates the existing channel.",
+      "eli5": "A URL can work like a password. Store it in a Kubernetes Secret so it stays out of the channel manifest and status.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Configure a Slack notification channel",
+          "code": "apiVersion: insights.digitalocean.hfl.dev/v1alpha1\nkind: InsightsNotificationChannel\nmetadata:\n  name: platform-alerts\nspec:\n  name: platform-alerts\n  slack:\n    channel: \"#platform-alerts\"\n  secretRefs:\n    slack.webhook_url:\n      name: notifications\n      key: slack-webhook"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Changing the receiving channel affects each alert rule that uses it. A channel still linked by an alert rule cannot be deleted.",
+    "The manager uses its existing Secret permissions for the new kind. Restrict access to Secrets holding channel URLs or authentication settings."
+  ],
+  "questions": []
+}
