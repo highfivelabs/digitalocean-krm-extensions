@@ -1,0 +1,22 @@
+# The pinned OpenAPI config schema omits the Advanced Edition parameter map.
+# Wire shapes: https://github.com/digitalocean/godo/blob/v1.236.0/databases.go
+terraform: [digitalocean_database_advanced_mysql_config]
+shape: settings
+params:
+  databaseClusterUuid: {type: string, placeholder: database_cluster_uuid}
+fields:
+  mysql_parameters:
+    type: object
+    additionalProperties: {type: string}
+required: [mysql_parameters]
+envelope: config
+bodyEnvelope: config
+read:
+  method: GET
+  path: /v2/databases/{database_cluster_uuid}/config
+update:
+  method: PATCH
+  path: /v2/databases/{database_cluster_uuid}/config
+sample:
+  databaseClusterUuid: example-advanced-mysql-cluster
+  mysql_parameters: {max_connections: "150"}

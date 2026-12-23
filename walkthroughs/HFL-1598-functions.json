@@ -1,0 +1,43 @@
+{
+  "summary": "Manage DigitalOcean Functions namespaces and scheduled triggers. Route the namespace's API key through the controller's existing Secret output support.",
+  "primer": {
+    "question": "How can an application operator provision a Functions namespace and schedule a function from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Run an existing function on a schedule",
+        "teams": ["Application operators"],
+        "resources": ["FunctionNamespace", "FunctionTrigger"],
+        "decided": ["A trigger identifies a namespace and a function already deployed there. The trigger manages its schedule and enabled state."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Generate the namespace and trigger from their API paths",
+      "rationale": "The namespace and trigger endpoints expose independent lifecycles. The trigger update endpoint accepts schedule and enabled changes, while the function, name, and trigger type are set at creation.",
+      "example": "An application operator creates a namespace and schedules a function that has been deployed there. The trigger takes the namespace ID from a field reference.",
+      "eli5": "The namespace is the place functions live. A trigger says when one of those functions should run.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Schedule an existing function",
+          "code": "apiVersion: function.digitalocean.hfl.dev/v1alpha1\nkind: FunctionTrigger\nmetadata:\n  name: hourly-report\nspec:\n  name: hourly-report\n  function: reports/hourly\n  type: SCHEDULED\n  is_enabled: true\n  scheduled_details:\n    cron: '0 * * * *'\n  fieldRefs:\n    namespaceID:\n      kind: FunctionNamespace\n      name: reports"
+        }
+      ]
+    },
+    {
+      "title": "Keep the namespace key in a Kubernetes Secret",
+      "rationale": "DigitalOcean can return a deploy key when a namespace is created. The descriptor declares it as a Secret output, so the controller leaves it out of status and stores it in the object-owned Secret when requested.",
+      "example": "The application operator sets FunctionNamespace.spec.writeSecretRef and obtains the returned key from the Secret in that namespace.",
+      "eli5": "The key goes into the named Secret so it stays out of the status displayed on the namespace object."
+    }
+  ],
+  "risks": [
+    "The manager gains access to the two generated kinds and their subresources. It uses the existing Secret permissions for namespace key output.",
+    "The DigitalOcean token must have the necessary Functions scopes. Public rehearsal fixtures use a made-up namespace key.",
+    "Deleting a Functions namespace affects the functions and triggers it contains."
+  ],
+  "questions": []
+}

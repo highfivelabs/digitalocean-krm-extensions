@@ -1,0 +1,43 @@
+{
+  "summary": "Manage three database settings through their DigitalOcean API endpoints. Each object names an existing cluster and can change its setting without managing the cluster lifecycle.",
+  "primer": {
+    "question": "How can a Kubernetes manifest manage a setting on an existing DigitalOcean database cluster?",
+    "use_cases": [
+      {
+        "name": "A database operator enables storage autoscaling for an existing cluster",
+        "teams": ["Database operators"],
+        "resources": ["DatabaseStorageAutoscale", "DatabaseCluster"],
+        "decided": ["The settings object identifies the cluster by ID and owns the storage settings it declares."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use the dedicated settings endpoints",
+      "rationale": "The API exposes separate read and write endpoints for eviction policy, SQL mode, and storage autoscaling. A settings object can adopt a value on an existing database and apply later changes without deleting that database.",
+      "example": "An operator applies a DatabaseStorageAutoscale object with an 80 percent threshold. The manager reads the existing setting and writes the desired storage object if it differs.",
+      "eli5": "The database keeps running while the controller changes one of its settings.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Enable storage autoscaling",
+          "code": "apiVersion: database.digitalocean.hfl.dev/v1alpha1\nkind: DatabaseStorageAutoscale\nmetadata:\n  name: storage-autoscaling\nspec:\n  fieldRefs:\n    databaseClusterUuid:\n      kind: DatabaseCluster\n      name: example-database\n  storage:\n    enabled: true\n    threshold_percent: 80\n    increment_gib: 10"
+        }
+      ]
+    },
+    {
+      "title": "Grant manager access to the three generated kinds",
+      "rationale": "The controller needs to watch settings objects, manage their finalizers, and publish status. Generated RBAC names the new resources and subresources explicitly.",
+      "example": "After the storage settings are applied, the manager records readiness on DatabaseStorageAutoscale/status.",
+      "eli5": "The controller needs permission to read the setting request and report what happened."
+    }
+  ],
+  "risks": [
+    "The Kubernetes manager role gains access to the three new kinds and their subresources. It uses the existing Connection for DigitalOcean authentication.",
+    "The DigitalOcean token must authorize reading and updating database settings. The settings objects have no credential fields or secret outputs.",
+    "Two objects that write the same setting can repeatedly undo one another's changes. DatabaseSqlMode and DatabaseConfig should use a single writer for MySQL SQL mode."
+  ],
+  "questions": []
+}

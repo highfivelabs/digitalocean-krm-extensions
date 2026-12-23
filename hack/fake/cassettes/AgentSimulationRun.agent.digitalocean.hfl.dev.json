@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/gen-ai/simulation_runs",
+      "body": "{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"name\":\"example-simulation\",\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"example-simulation\",\"result_summary\":{},\"run_uuid\":270000067,\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"example-simulation\",\"result_summary\":{},\"run_uuid\":270000067,\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"example-simulation\",\"result_summary\":{},\"run_uuid\":270000067,\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "body": "{\"name\":\"changed-name\",\"run_uuid\":\"270000067\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"changed-name\",\"result_summary\":{},\"run_uuid\":\"270000067\",\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"changed-name\",\"result_summary\":{},\"run_uuid\":\"270000067\",\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "body": "{\"name\":\"hfl-live-drift\",\"run_uuid\":\"270000067\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"hfl-live-drift\",\"result_summary\":{},\"run_uuid\":\"270000067\",\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"hfl-live-drift\",\"result_summary\":{},\"run_uuid\":\"270000067\",\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "body": "{\"name\":\"changed-name\",\"run_uuid\":\"270000067\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"changed-name\",\"result_summary\":{},\"run_uuid\":\"270000067\",\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"simulation_run\":{\"agent_config\":{\"agent_uuid\":\"00000000-0000-4000-8000-000000000001\"},\"created_at\":\"2023-01-01T00:00:00Z\",\"created_by_user_email\":null,\"created_by_user_id\":null,\"deleted_at\":\"2023-01-01T00:00:00Z\",\"episodes_finished\":123,\"evaluation_run_uuid\":\"123e4567-e89b-12d3-a456-426614174000\",\"failure_reason\":null,\"judge_model_name\":\"example name\",\"name\":\"changed-name\",\"result_summary\":{},\"run_uuid\":\"270000067\",\"scenario_count\":123,\"scenario_set_uuid\":\"00000000-0000-4000-8000-000000000002\",\"status\":\"SIMULATION_RUN_STATUS_SUCCEEDED\",\"total_episodes\":123,\"updated_at\":\"2023-01-01T00:00:00Z\",\"user_simulator_config\":{},\"user_simulator_model_name\":\"example name\",\"workflow_uuid\":\"123e4567-e89b-12d3-a456-426614174000\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/gen-ai/simulation_runs/270000067",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

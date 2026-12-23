@@ -1,0 +1,43 @@
+{
+  "summary": "Track DigitalOcean model evaluations and Agent Platform simulations from Kubernetes.",
+  "primer": {
+    "question": "How can an evaluation operator declare a run and track when DigitalOcean completes it?",
+    "use_cases": [
+      {
+        "name": "Launch a reproducible evaluation or simulation job",
+        "teams": [
+          "Evaluation operators"
+        ],
+        "resources": [
+          "AgentModelEvaluationRun",
+          "AgentSimulationRun"
+        ],
+        "decided": [
+          "A run's candidate and inputs are fixed on creation. Its name can change without rerunning it."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Track asynchronous runs by their vendor ID",
+      "rationale": "Create starts a run and returns an ID. The controller reads its status and treats only complete success as ready. The update endpoint only changes the name, so a new run is used for different inputs.",
+      "example": "An operator starts a simulation from an existing scenario set, checks the run's Kubernetes condition, and reads the summary after it succeeds.",
+      "eli5": "The object is a ticket for a test that runs in the background. It becomes ready when the test finishes successfully.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Track a simulation",
+          "code": "apiVersion: agent.digitalocean.hfl.dev/v1alpha1\nkind: AgentSimulationRun\nmetadata:\n  name: deployment-simulation\nspec:\n  name: deployment-simulation\n  agent_config:\n    agent_uuid: 00000000-0000-4000-8000-000000000001\n  scenario_set_uuid: 00000000-0000-4000-8000-000000000002"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Applying either kind can incur model usage. The candidate model or agent, dataset, and scenario set must already be available as applicable.",
+    "The manager gains RBAC for the two new kinds. Provider diagnostic fields and candidate inference settings stay out of status."
+  ],
+  "questions": []
+}

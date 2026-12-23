@@ -226,6 +226,8 @@ kinds:
   - open_ai_key_uuid
   - router_preset_slug
   - workspace_uuid
+  createOnly:
+  - workspace_uuid
   envelope: agent
   terraform:
   - digitalocean_agent_platform_agent
@@ -675,18 +677,66 @@ kinds:
   create:
     method: POST
     path: /v2/databases
+    request:
+      name: "{name}"
+      engine: "{engine}"
+      version: "{version}"
+      num_nodes: "{num_nodes}"
+      size: "{size}"
+      region: "{region}"
+      private_network_uuid: "{private_network_uuid}"
+      tags: "{tags}"
+      ui_connection: "{ui_connection}"
+      schema_registry_connection: "{schema_registry_connection}"
+      connection: "{connection}"
+      private_connection: "{private_connection}"
+      standby_connection: "{standby_connection}"
+      standby_private_connection: "{standby_private_connection}"
+      project_id: "{project_id}"
+      rules: "{rules}"
+      storage_size_mib: "{storage_size_mib}"
+      autoscale: "{autoscale}"
+      do_settings: "{do_settings}"
+      backup_restore: "{backup_restore}"
   read:
     method: GET
     path: /v2/databases/{database_cluster_uuid}
   delete:
     method: DELETE
     path: /v2/databases/{database_cluster_uuid}
+  actions:
+  - fields:
+    - maintenance_window
+    calls:
+    - method: PUT
+      path: /v2/databases/{database_cluster_uuid}/maintenance
+      when:
+        status: online
+      request:
+        day: "{maintenance_window.day}"
+        hour: "{maintenance_window.hour}"
+  - fields:
+    - size
+    - num_nodes
+    - storage_size_mib
+    - resize_in_place
+    calls:
+    - method: PUT
+      path: /v2/databases/{database_cluster_uuid}/resize
+      when:
+        status: online
+        spec.resize_in_place: "true"
+      request:
+        size: "{size}"
+        num_nodes: "{num_nodes}"
+        storage_size_mib: "{storage_size_mib}"
   id:
     param: database_cluster_uuid
     from: id
   writeOnly:
   - autoscale
   - backup_restore
+  - resize_in_place
   settle:
     field: status
     ready:
@@ -722,6 +772,68 @@ kinds:
   - standby_private_connection.uri
   - ui_connection.password
   - ui_connection.uri
+  readiness: fake
+- kind: DatabaseEvictionPolicy
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaseevictionpolicies
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/eviction_policy
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/eviction_policy
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  terraform:
+  - digitalocean_database_cluster
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    eviction_policy: allkeys_lru
+  readiness: fake
+- kind: DatabaseSqlMode
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasesqlmodes
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/sql_mode
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/sql_mode
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  terraform:
+  - digitalocean_database_cluster
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    sql_mode: ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES
+  readiness: fake
+- kind: DatabaseStorageAutoscale
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasestorageautoscales
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/autoscale
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/autoscale
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  envelope: autoscale
+  terraform:
+  - digitalocean_database_cluster
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    storage:
+      enabled: true
   readiness: fake
 - kind: DatabaseConnectionPool
   group: database.digitalocean.hfl.dev
@@ -1118,6 +1230,24 @@ kinds:
   create:
     method: POST
     path: /v2/droplets
+    request:
+      name: "{name}"
+      region: "{region}"
+      size: "{size}"
+      image: "{image}"
+      ssh_keys: "{ssh_keys}"
+      backups: "{backups}"
+      backup_policy: "{backup_policy}"
+      ipv6: "{ipv6}"
+      monitoring: "{monitoring}"
+      tags: "{tags}"
+      user_data: "{user_data}"
+      private_networking: "{private_networking}"
+      volumes: "{volumes}"
+      vpc_uuid: "{vpc_uuid}"
+      subnet_uuid: "{subnet_uuid}"
+      with_droplet_agent: "{with_droplet_agent}"
+      public_networking: "{public_networking}"
   read:
     method: GET
     path: /v2/droplets/{droplet_id}
@@ -1143,6 +1273,7 @@ kinds:
         - errored
   - fields:
     - size
+    - resize_disk
     calls:
     - method: POST
       path: /v2/droplets/{droplet_id}/actions
@@ -1163,6 +1294,7 @@ kinds:
       request:
         type: resize
         size: "{size}"
+        disk: "{resize_disk}"
       await:
         id: action/id
         path: /v2/actions/{id}
@@ -1195,6 +1327,7 @@ kinds:
   - monitoring
   - private_networking
   - public_networking
+  - resize_disk
   - ssh_keys
   - user_data
   - volumes
@@ -1344,6 +1477,36 @@ kinds:
   create:
     method: POST
     path: /v2/kubernetes/clusters
+    request:
+      name: "{name}"
+      region: "{region}"
+      version: "{version}"
+      cluster_subnet: "{cluster_subnet}"
+      service_subnet: "{service_subnet}"
+      vpc_uuid: "{vpc_uuid}"
+      worker_subnet_uuid: "{worker_subnet_uuid}"
+      tags: "{tags}"
+      node_pools: "{node_pools}"
+      maintenance_policy: "{maintenance_policy}"
+      auto_upgrade: "{auto_upgrade}"
+      isolated_workers: "{isolated_workers}"
+      gpu_operator_ready: "{gpu_operator_ready}"
+      surge_upgrade: "{surge_upgrade}"
+      ha: "{ha}"
+      control_plane_firewall: "{control_plane_firewall}"
+      cluster_autoscaler_configuration: "{cluster_autoscaler_configuration}"
+      sso: "{sso}"
+      routing_agent: "{routing_agent}"
+      p2p_oci_registry_plugin: "{p2p_oci_registry_plugin}"
+      nfs_csi_plugin: "{nfs_csi_plugin}"
+      amd_gpu_device_plugin: "{amd_gpu_device_plugin}"
+      amd_gpu_device_metrics_exporter_plugin: "{amd_gpu_device_metrics_exporter_plugin}"
+      nvidia_gpu_device_plugin: "{nvidia_gpu_device_plugin}"
+      nvidia_gpu_dra_driver: "{nvidia_gpu_dra_driver}"
+      amd_gpu_dra_driver: "{amd_gpu_dra_driver}"
+      rdma_shared_dev_plugin: "{rdma_shared_dev_plugin}"
+      coredns_autoscaler: "{coredns_autoscaler}"
+      insights: "{insights}"
   read:
     method: GET
     path: /v2/kubernetes/clusters/{cluster_id}
@@ -1353,11 +1516,24 @@ kinds:
   delete:
     method: DELETE
     path: /v2/kubernetes/clusters/{cluster_id}
+  actions:
+  - fields:
+    - version
+    - upgrade_in_place
+    calls:
+    - method: POST
+      path: /v2/kubernetes/clusters/{cluster_id}/upgrade
+      when:
+        status.state: running
+        spec.upgrade_in_place: "true"
+      request:
+        version: "{version}"
   id:
     param: cluster_id
     from: id
   writeOnly:
   - insights
+  - upgrade_in_place
   settle:
     field: status.state
     ready:
@@ -1973,6 +2149,12 @@ kinds:
   create:
     method: POST
     path: /v2/vector-databases
+    request:
+      name: "{name}"
+      project_id: "{project_id}"
+      region: "{region}"
+      size: "{size}"
+      tags: "{tags}"
   read:
     method: GET
     path: /v2/vector-databases/{id}
@@ -1982,16 +2164,50 @@ kinds:
   delete:
     method: DELETE
     path: /v2/vector-databases/{id}
+  actions:
+  - fields:
+    - tags
+    calls:
+    - method: PUT
+      path: /v2/vector-databases/{id}/tags
+      when:
+        status: active
+      request:
+        id: "{id}"
+        tags: "{tags}"
+  - fields:
+    - config
+    - project_id
+    calls:
+    - method: PUT
+      path: /v2/vector-databases/{id}
+      when:
+        status: active
+      request:
+        id: "{id}"
+        config: "{config}"
+        project_id: "{project_id}"
   id:
     param: id
     from: id
+  createOnly:
+  - name
+  - region
+  - size
+  settle:
+    field: status
+    ready:
+    - active
+    failed:
+    - errored
+  compare:
+    tags: unordered
   envelope: vector_db
   terraform:
   - digitalocean_vector_database
   sample:
     name: example-name
   serverFields:
-    config: {}
     created_at: '2023-01-01T00:00:00Z'
     endpoints: {}
     forked_from_id: 123e4567-e89b-12d3-a456-426614174000
@@ -2310,6 +2526,52 @@ kinds:
   - functions
   - mcp_servers
   - parent_agents
+  readiness: fake
+- kind: DatabaseAdvancedMysqlConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaseadvancedmysqlconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/config
+  update:
+    method: PATCH
+    path: /v2/databases/{database_cluster_uuid}/config
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  envelope: config
+  bodyEnvelope: config
+  terraform:
+  - digitalocean_database_advanced_mysql_config
+  sample:
+    databaseClusterUuid: example-advanced-mysql-cluster
+    mysql_parameters:
+      max_connections: '150'
+  readiness: fake
+- kind: DatabaseAdvancedPostgresqlConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databaseadvancedpostgresqlconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/config
+  update:
+    method: PATCH
+    path: /v2/databases/{database_cluster_uuid}/config
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  envelope: config
+  bodyEnvelope: config
+  terraform:
+  - digitalocean_database_advanced_postgresql_config
+  sample:
+    databaseClusterUuid: example-advanced-postgresql-cluster
+    pg_parameters:
+      work_mem: '4096'
   readiness: fake
 - kind: DatabaseLogsinkOpensearch
   group: database.digitalocean.hfl.dev
@@ -2856,4 +3118,1070 @@ kinds:
     volume_id: 7724db7c-e098-11e5-b522-000f53304e51
     droplet_id: 3164444
     region: nyc1
+  readiness: fake
+- kind: VpcSubnet
+  group: vpc.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: vpcsubnets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/vpcs/{vpc_uuid}/subnets
+  read:
+    method: GET
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}
+  update:
+    method: PATCH
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}
+  delete:
+    method: DELETE
+    path: /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}
+  params:
+  - name: vpc_uuid
+    field: vpcUuid
+  id:
+    param: subnet_uuid
+    from: id
+  createOnly:
+  - ip_range
+  envelope: vpc_subnet
+  terraform: []
+  sample:
+    vpcUuid: example-vpc-uuid
+    name: new-subnet
+  serverFields:
+    created_at: '2024-01-01T12:00:00Z'
+    default: true
+    meta: {}
+    region: nyc3
+    type: REGULAR
+    urn: do:vpc_subnet:4de7ac8b-495b-4884-9a69-1050c6793cd6
+  readiness: fake
+- kind: DatabaseKafkaSchemaRegistryConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasekafkaschemaregistryconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  terraform: []
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    compatibility_level: NONE
+  readiness: fake
+- kind: DatabaseKafkaSchemaRegistrySubjectConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasekafkaschemaregistrysubjectconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  - name: subject_name
+    field: subjectName
+  terraform: []
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+    subjectName: example-subject-name
+    compatibility_level: NONE
+  serverFields:
+    subject_name: example-subject-name
+  readiness: fake
+- kind: ProjectDefault
+  group: project.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: projectdefaults
+  shape: settings
+  read:
+    method: GET
+    path: /v2/projects/default
+  update:
+    method: PATCH
+    path: /v2/projects/default
+  envelope: project
+  terraform: []
+  sample:
+    name: example-name
+  serverFields:
+    created_at: '2018-09-27T20:10:35Z'
+    is_default: false
+    owner_id: 258992
+    owner_uuid: 99525febec065ca37b2ffe4f852fd2b2581895e7
+    updated_at: '2018-09-27T20:10:35Z'
+  readiness: fake
+- kind: DatabaseHostnameConfig
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasehostnameconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/{database_cluster_uuid}/do_settings
+  update:
+    method: PUT
+    path: /v2/databases/{database_cluster_uuid}/do_settings
+  params:
+  - name: database_cluster_uuid
+    field: databaseClusterUuid
+  compare:
+    service_cnames: unordered
+  envelope: do_settings
+  bodyEnvelope: do_settings
+  terraform: []
+  sample:
+    databaseClusterUuid: example-database-cluster-uuid
+  readiness: fake
+- kind: FunctionNamespace
+  group: function.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: functionnamespaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/functions/namespaces
+  read:
+    method: GET
+    path: /v2/functions/namespaces/{namespace_id}
+  delete:
+    method: DELETE
+    path: /v2/functions/namespaces/{namespace_id}
+  id:
+    param: namespace_id
+    from: namespace
+  envelope: namespace
+  terraform: []
+  sample:
+    region: nyc1
+    label: my namespace
+  serverFields:
+    api_host: https://functions.example.com
+    created_at: '2022-09-14T04:16:45Z'
+    key: example-namespace-key
+    updated_at: '2022-09-14T04:16:45Z'
+    uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  secretOutputs:
+  - key
+  redact:
+  - key
+  readiness: fake
+- kind: FunctionTrigger
+  group: function.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: functiontriggers
+  shape: crud
+  create:
+    method: POST
+    path: /v2/functions/namespaces/{namespace_id}/triggers
+  read:
+    method: GET
+    path: /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}
+  update:
+    method: PUT
+    path: /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}
+  delete:
+    method: DELETE
+    path: /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}
+  params:
+  - name: namespace_id
+    field: namespaceID
+  id:
+    param: trigger_name
+    from: name
+  createOnly:
+  - function
+  - name
+  - type
+  envelope: trigger
+  terraform: []
+  sample:
+    namespaceID: example-namespace-id
+    name: my trigger
+    function: hello
+    type: SCHEDULED
+    is_enabled: true
+    scheduled_details:
+      cron: "* * * * *"
+  serverFields:
+    created_at: '2022-11-11T04:16:45Z'
+    namespace: fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+    scheduled_runs: {}
+    updated_at: '2022-11-11T04:16:45Z'
+  readiness: fake
+- kind: InsightsAlertRule
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightsalertrules
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/alert-rules
+  read:
+    method: GET
+    path: /v2/insights/alert-rules/{id}
+  update:
+    method: PUT
+    path: /v2/insights/alert-rules/{id}
+  delete:
+    method: DELETE
+    path: /v2/insights/alert-rules/{id}
+  id:
+    param: id
+    from: id
+  compare:
+    spec.notification_channels: unordered
+  envelope: alert_rule
+  terraform: []
+  sample:
+    spec:
+      name: High CPU
+      notification_channels: []
+      query:
+        metric: do.droplets.cpu_utilization
+      thresholds:
+        operator: THRESHOLD_OPERATOR_GREATER_THAN
+  serverFields:
+    created_at: '2026-09-03T10:00:00Z'
+    updated_at: '2026-09-03T10:00:00Z'
+  readiness: fake
+- kind: InsightsDashboard
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightsdashboards
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/dashboards
+  read:
+    method: GET
+    path: /v2/insights/dashboards/{uuid}
+  update:
+    method: PUT
+    path: /v2/insights/dashboards/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/insights/dashboards/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  envelope: dashboard
+  terraform: []
+  sample:
+    spec: "{\"kind\":\"Dashboard\",\"apiVersion\":\"perses.dev/v1alpha1\",\"spec\":{\"display\":{\"name\":\"Example dashboard\"},\"duration\":\"1h\",\"variables\":[],\"layouts\":[],\"panels\":{}}}"
+  serverFields:
+    created_at: '2026-10-29T10:21:44Z'
+    description: System health example
+    name: Example dashboard
+    updated_at: '2026-10-29T10:21:44Z'
+  readiness: fake
+- kind: DatabaseMetricsCredentials
+  group: database.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: databasemetricscredentialses
+  shape: settings
+  read:
+    method: GET
+    path: /v2/databases/metrics/credentials
+  update:
+    method: PUT
+    path: /v2/databases/metrics/credentials
+  terraform: []
+  sample: {}
+  serverFields:
+    credentials:
+      basic_auth_username: rehearsal-user
+      basic_auth_password: rehearsal-value
+  secretOutputs:
+  - credentials.basic_auth_password
+  - credentials.basic_auth_username
+  readiness: fake
+- kind: SecuritySecret
+  group: security.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: securitysecrets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/security/secrets
+  read:
+    method: GET
+    path: /v2/security/secrets/{secret}
+    query:
+      region: "{region}"
+  update:
+    method: PUT
+    path: /v2/security/secrets/{secret}
+    carry:
+    - region
+    - version
+  delete:
+    method: DELETE
+    path: /v2/security/secrets/{secret}
+    query:
+      region: "{region}"
+  id:
+    param: secret
+    from: name
+  writeOnly:
+  - name
+  createOnly:
+  - name
+  - region
+  terraform: []
+  sample:
+    name: my-database-password
+    region: nyc3
+  serverFields:
+    created_at: '2025-12-04T00:00:00Z'
+    delete_requested_at: null
+    secret: null
+    updated_at: '2025-12-04T00:00:00Z'
+    values: {}
+    version: 1
+  secretOutputs:
+  - values
+  redact:
+  - values
+  readiness: fake
+- kind: MonitoringSinkDestination
+  group: monitoring.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: monitoringsinkdestinations
+  shape: crud
+  create:
+    method: POST
+    path: /v2/monitoring/sinks/destinations
+  read:
+    method: GET
+    path: /v2/monitoring/sinks/destinations/{destination_uuid}
+  update:
+    method: POST
+    path: /v2/monitoring/sinks/destinations/{destination_uuid}
+  delete:
+    method: DELETE
+    path: /v2/monitoring/sinks/destinations/{destination_uuid}
+  id:
+    param: destination_uuid
+    from: id
+  writeOnly:
+  - config.credentials
+  envelope: destination
+  terraform: []
+  sample:
+    config: {}
+    type: opensearch_dbaas
+  secretOutputs:
+  - config.credentials.password
+  - config.credentials.username
+  redact:
+  - config.credentials
+  readiness: fake
+- kind: InsightsLogExportDestination
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightslogexportdestinations
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/log-export/destinations
+  read:
+    method: GET
+    path: /v2/insights/log-export/destinations/{uuid}
+  update:
+    method: PUT
+    path: /v2/insights/log-export/destinations/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/insights/log-export/destinations/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  writeOnly:
+  - headers
+  envelope: destination
+  terraform: []
+  sample:
+    name: Production OTLP collector
+    endpoint: https://otlp.example.com/otlp
+    headers: []
+  serverFields:
+    created_at: '2026-11-20T09:30:00Z'
+    status: {}
+    updated_at: '2026-11-20T09:30:00Z'
+  redact:
+  - headers
+  readiness: fake
+- kind: InsightsNotificationChannel
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightsnotificationchannels
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/notification-channels
+  read:
+    method: GET
+    path: /v2/insights/notification-channels/{id}
+  update:
+    method: PUT
+    path: /v2/insights/notification-channels/{id}
+  delete:
+    method: DELETE
+    path: /v2/insights/notification-channels/{id}
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - slack.webhook_url
+  - webhook.basic_auth.password
+  - webhook.bearer_token.token
+  - webhook.signature.secret
+  envelope: notification_channel
+  terraform: []
+  sample:
+    name: Platform alerts
+    email:
+      to: alerts@example.com
+  serverFields:
+    channel_type: CHANNEL_TYPE_EMAIL
+    created_at: '2026-09-03T10:15:00Z'
+    updated_at: '2026-09-03T10:15:00Z'
+    usage: {}
+  secretOutputs:
+  - slack.webhook_url
+  - webhook.basic_auth.password
+  - webhook.bearer_token.token
+  - webhook.headers
+  - webhook.signature.secret
+  - webhook.url
+  redact:
+  - slack.webhook_url
+  - webhook.basic_auth.password
+  - webhook.bearer_token.token
+  - webhook.headers
+  - webhook.signature.secret
+  - webhook.url
+  readiness: fake
+- kind: AgentWorkspace
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentworkspaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/workspaces
+  read:
+    method: GET
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  id:
+    param: workspace_uuid
+    from: uuid
+  updateID: workspace_uuid
+  envelope: workspace
+  terraform: []
+  sample:
+    name: Example workspace
+  serverFields:
+    agents: []
+    created_at: '2023-01-01T00:00:00Z'
+    created_by: null
+    created_by_email: null
+    deleted_at: '2023-01-01T00:00:00Z'
+    evaluation_test_cases: []
+    updated_at: '2023-01-01T00:00:00Z'
+  secretOutputs:
+  - agents
+  - created_by
+  - created_by_email
+  - evaluation_test_cases
+  redact:
+  - agents
+  - created_by
+  - created_by_email
+  - evaluation_test_cases
+  readiness: fake
+- kind: AgentModelRouter
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentmodelrouters
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/models/routers
+  read:
+    method: GET
+    path: /v2/gen-ai/models/routers/{uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/models/routers/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/models/routers/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  updateID: uuid
+  envelope: model_router
+  terraform: []
+  sample:
+    name: example-router
+    fallback_models:
+    - example-model
+  serverFields:
+    config: {}
+    created_at: '2023-01-01T00:00:00Z'
+    regions: []
+    updated_at: '2023-01-01T00:00:00Z'
+  readiness: fake
+- kind: ActionGatewayMcpServerToolPolicy
+  group: action.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: actiongatewaymcpservertoolpolicies
+  shape: settings
+  read:
+    method: GET
+    path: /v2/action-gateway/mcp-servers/{server_ref}/tools
+  update:
+    method: PUT
+    path: /v2/action-gateway/mcp-servers/{server_ref}/tools
+  params:
+  - name: server_ref
+    field: serverRef
+  writeOnly:
+  - user_id
+  compare:
+    enabledToolSlugs: unordered
+  terraform: []
+  sample:
+    serverRef: example-server-ref
+    enabledToolSlugs:
+    - example-server-ref_read
+  serverFields:
+    tools: []
+  readiness: fake
+- kind: ActionGatewayOutputView
+  group: action.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: actiongatewayoutputviews
+  shape: crud
+  create:
+    method: POST
+    path: /v2/action-gateway/output-views
+  read:
+    method: GET
+    path: /v2/action-gateway/output-views/{view_id}
+  delete:
+    method: DELETE
+    path: /v2/action-gateway/output-views/{view_id}
+  id:
+    param: view_id
+    from: view_id
+  envelope: view
+  terraform: []
+  sample:
+    name: titles-and-urls
+    fields:
+    - name
+    tool: example_read
+  serverFields:
+    audit: {}
+    kind: OUTPUT_VIEW_KIND_PROJECTION
+    output_schema: {}
+    team_id: '123456'
+    version: v1
+  secretOutputs:
+  - audit
+  - team_id
+  redact:
+  - audit
+  - team_id
+  readiness: fake
+- kind: HarnessWorkspace
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnessworkspaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/workspaces
+    headers:
+      Idempotency-Key: "{idempotency_key}"
+  read:
+    method: GET
+    path: /v2/harness-runtime/workspaces/{workspace_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/workspaces/{workspace_id}
+  params:
+  - name: idempotency_key
+    field: idempotency_key
+  id:
+    param: workspace_id
+    from: workspace_id
+  settle:
+    field: state
+    ready:
+    - AVAILABLE
+    - ATTACHED
+    failed:
+    - FAILED
+  envelope: workspace
+  terraform: []
+  sample:
+    idempotency_key: example-idempotency-key
+    size_limit_gib: 10
+    name: example-name
+  serverFields:
+    attached_session_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    bytes_used: 1073741824
+    created_at: '2026-10-27T11:00:00Z'
+    created_by: null
+    last_saved_at: '2026-10-27T12:00:00Z'
+    state: AVAILABLE
+    updated_at: '2026-10-27T11:00:00Z'
+    updated_by: null
+  secretOutputs:
+  - created_by
+  - updated_by
+  redact:
+  - created_by
+  - updated_by
+  readiness: fake
+- kind: HarnessTemplate
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnesstemplates
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/templates
+  read:
+    method: GET
+    path: /v2/harness-runtime/templates/{template_id}
+  update:
+    method: PUT
+    path: /v2/harness-runtime/templates/{template_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/templates/{template_id}
+  id:
+    param: template_id
+    from: template_id
+  createOnly:
+  - name
+  settle:
+    field: status
+    ready:
+    - TEMPLATE_STATUS_READY
+    failed:
+    - TEMPLATE_STATUS_FAILED
+  envelope: template
+  terraform: []
+  sample:
+    name: example-template
+    base_template: sandbox
+    source_oci_ref: registry.example.com/team/runtime:1.0
+  serverFields:
+    created_at: '2026-08-01T12:00:00Z'
+    spec: {}
+    status: TEMPLATE_STATUS_READY
+    updated_at: '2026-08-01T12:05:00Z'
+  readiness: fake
+- kind: AddonSaasResource
+  group: addon.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: addonsaasresources
+  shape: crud
+  create:
+    method: POST
+    path: /v2/add-ons/saas
+  read:
+    method: GET
+    path: /v2/add-ons/saas/{resource_uuid}
+  update:
+    method: PATCH
+    path: /v2/add-ons/saas/{resource_uuid}
+  delete:
+    method: DELETE
+    path: /v2/add-ons/saas/{resource_uuid}
+  id:
+    param: resource_uuid
+    from: uuid
+  writeOnly:
+  - fleet_uuid
+  - linked_droplet_id
+  - metadata
+  createOnly:
+  - app_slug
+  - fleet_uuid
+  - linked_droplet_id
+  - metadata
+  - plan_slug
+  settle:
+    field: state
+    ready:
+    - provisioned
+    failed:
+    - provisioning-failed
+    - deprovisioning-failed
+  envelope: resource
+  terraform: []
+  sample:
+    app_slug: example-app
+    metadata: []
+    name: my-resource-01
+    plan_slug: basic_plan
+  serverFields:
+    app_name: Example App
+    has_config: true
+    message: Resource is provisioned successfully.
+    plan_name: Basic Plan
+    plan_price_per_month: 10
+    sso_url: null
+    state: provisioned
+  secretOutputs:
+  - message
+  - sso_url
+  redact:
+  - message
+  - metadata
+  - sso_url
+  readiness: fake
+- kind: AgentScenarioSet
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentscenariosets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/scenario_sets
+  read:
+    method: GET
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  id:
+    param: scenario_set_uuid
+    from: scenario_set_uuid
+  writeOnly:
+  - file_upload_scenario_set
+  - scenarios
+  createOnly:
+  - file_upload_scenario_set
+  - scenarios
+  settle:
+    field: status
+    ready:
+    - SCENARIO_SET_STATUS_READY
+    failed:
+    - SCENARIO_SET_STATUS_FAILED
+    - SCENARIO_SET_STATUS_CANCELLED
+  updateID: scenario_set_uuid
+  envelope: scenario_set
+  terraform: []
+  sample:
+    name: example-scenarios
+    scenarios:
+    - name: Example task
+      description: Ask for the status of a test deployment.
+  serverFields:
+    bucket_name: example name
+    bucket_region: example string
+    created_at: '2023-01-01T00:00:00Z'
+    deleted_at: '2023-01-01T00:00:00Z'
+    description: example string
+    failure_reason: example string
+    generator_model_uuid: 123e4567-e89b-12d3-a456-426614174000
+    library_scenario_uuid: 123e4567-e89b-12d3-a456-426614174000
+    scenario_count: 123
+    source_export_id: 123e4567-e89b-12d3-a456-426614174000
+    source_goal_description: example string
+    source_kind: SCENARIO_SET_SOURCE_KIND_UNSPECIFIED
+    spaces_key: example string
+    status: SCENARIO_SET_STATUS_READY
+    updated_at: '2023-01-01T00:00:00Z'
+    workflow_uuid: 123e4567-e89b-12d3-a456-426614174000
+  readiness: fake
+- kind: HarnessCheckpoint
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnesscheckpoints
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints
+  read:
+    method: GET
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}
+  params:
+  - name: session_id
+    field: sessionID
+  id:
+    param: checkpoint_id
+    from: checkpoint_id
+  settle:
+    field: status
+    ready:
+    - READY
+    failed:
+    - FAILED
+  envelope: checkpoint
+  terraform: []
+  sample:
+    sessionID: example-session-id
+    label: example-label
+  serverFields:
+    created_at: '2026-08-01T12:00:00Z'
+    error_message: null
+    event_id: 01JABCDEFGHJKLMNPQRSTVWXYZ
+    kind: explicit
+    session_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    size_bytes: 1048576
+    status: READY
+  secretOutputs:
+  - error_message
+  redact:
+  - error_message
+  readiness: fake
+- kind: AgentModelEvaluationRun
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentmodelevaluationruns
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/model_evaluation_runs
+  read:
+    method: GET
+    path: /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}
+  update:
+    method: PATCH
+    path: /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/model_evaluation_runs/{eval_run_uuid}
+  id:
+    param: eval_run_uuid
+    from: eval_run_uuid
+  writeOnly:
+  - metric_uuids
+  - source
+  createOnly:
+  - candidate_model_name
+  - candidate_model_source
+  - candidate_model_uuid
+  - dataset_uuid
+  - epochs
+  - eval_preset_uuid
+  - judge_model_uuid
+  - metric_uuids
+  - source
+  - star_metric
+  settle:
+    field: status
+    ready:
+    - MODEL_EVALUATION_RUN_SUCCESSFUL
+    failed:
+    - MODEL_EVALUATION_RUN_FAILED
+    - MODEL_EVALUATION_RUN_CANCELLED
+    - MODEL_EVALUATION_RUN_PARTIALLY_SUCCESSFUL
+  updateID: eval_run_uuid
+  envelope: run
+  terraform: []
+  sample:
+    name: example-evaluation
+    candidate_model_source: CANDIDATE_MODEL_SOURCE_SERVERLESS
+    candidate_model_name: example-model
+    dataset_uuid: 00000000-0000-4000-8000-000000000001
+    metric_uuids:
+    - 00000000-0000-4000-8000-000000000002
+  serverFields:
+    candidate_inference_config: null
+    completed_at: '2023-01-01T00:00:00Z'
+    created_at: '2023-01-01T00:00:00Z'
+    dataset_name: example name
+    error_description: null
+    eval_preset_name: example name
+    judge_model_name: example name
+    metrics: []
+    progress: {}
+    result_summary: {}
+    started_at: '2023-01-01T00:00:00Z'
+    status: MODEL_EVALUATION_RUN_SUCCESSFUL
+  secretOutputs:
+  - candidate_inference_config
+  - error_description
+  redact:
+  - candidate_inference_config
+  - error_description
+  readiness: fake
+- kind: AgentSimulationRun
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentsimulationruns
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/simulation_runs
+  read:
+    method: GET
+    path: /v2/gen-ai/simulation_runs/{run_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/simulation_runs/{run_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/simulation_runs/{run_uuid}
+  id:
+    param: run_uuid
+    from: run_uuid
+  writeOnly:
+  - evaluation_config
+  createOnly:
+  - agent_config
+  - evaluation_config
+  - exploration_budget
+  - judge_model_uuid
+  - max_turns
+  - scenario_set_uuid
+  - user_simulator_model_uuid
+  settle:
+    field: status
+    ready:
+    - SIMULATION_RUN_STATUS_SUCCEEDED
+    failed:
+    - SIMULATION_RUN_STATUS_FAILED
+    - SIMULATION_RUN_STATUS_CANCELLED
+    - SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL
+  updateID: run_uuid
+  envelope: simulation_run
+  terraform: []
+  sample:
+    name: example-simulation
+    scenario_set_uuid: 00000000-0000-4000-8000-000000000002
+    agent_config:
+      agent_uuid: 00000000-0000-4000-8000-000000000001
+  serverFields:
+    created_at: '2023-01-01T00:00:00Z'
+    created_by_user_email: null
+    created_by_user_id: null
+    deleted_at: '2023-01-01T00:00:00Z'
+    episodes_finished: 123
+    evaluation_run_uuid: 123e4567-e89b-12d3-a456-426614174000
+    failure_reason: null
+    judge_model_name: example name
+    result_summary: {}
+    scenario_count: 123
+    status: SIMULATION_RUN_STATUS_SUCCEEDED
+    total_episodes: 123
+    updated_at: '2023-01-01T00:00:00Z'
+    user_simulator_config: {}
+    user_simulator_model_name: example name
+    workflow_uuid: 123e4567-e89b-12d3-a456-426614174000
+  secretOutputs:
+  - created_by_user_email
+  - created_by_user_id
+  - failure_reason
+  - user_simulator_config
+  redact:
+  - created_by_user_email
+  - created_by_user_id
+  - failure_reason
+  - user_simulator_config
+  readiness: fake
+- kind: AgentAnthropicApiKey
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentanthropicapikeys
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/anthropic/keys
+  read:
+    method: GET
+    path: /v2/gen-ai/anthropic/keys/{api_key_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/anthropic/keys/{api_key_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/anthropic/keys/{api_key_uuid}
+  id:
+    param: api_key_uuid
+    from: uuid
+  writeOnly:
+  - api_key
+  envelope: api_key_info
+  terraform: []
+  sample:
+    name: example-provider-key
+  serverFields:
+    created_at: '2023-01-01T00:00:00Z'
+    created_by: null
+    deleted_at: null
+    updated_at: '2023-01-01T00:00:00Z'
+  secretOutputs:
+  - api_key
+  - created_by
+  redact:
+  - api_key
+  - created_by
+  readiness: fake
+- kind: InsightsLogExportPolicy
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightslogexportpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/log-export/policies
+  read:
+    method: GET
+    path: /v2/insights/log-export/policies/{uuid}
+  update:
+    method: PUT
+    path: /v2/insights/log-export/policies/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/insights/log-export/policies/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  createOnly:
+  - region
+  envelope: policy
+  terraform: []
+  sample:
+    name: Production Droplet logs
+    destination_uuid: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+    region: nyc1
+    resource_urns: []
+  serverFields:
+    created_at: '2026-11-20T09:45:00Z'
+    updated_at: '2026-11-20T09:45:00Z'
   readiness: fake

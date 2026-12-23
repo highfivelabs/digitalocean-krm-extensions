@@ -1,0 +1,43 @@
+{
+  "summary": "Manage DigitalOcean Insights dashboards and alert rules with generated kinds.",
+  "primer": {
+    "question": "How can an operator apply the same Insights dashboard and alert definition from a Kubernetes manifest?",
+    "use_cases": [
+      {
+        "name": "Set up an alert for elevated Droplet CPU utilization",
+        "teams": ["Platform operators"],
+        "resources": ["InsightsAlertRule", "InsightsDashboard"],
+        "decided": ["The Kubernetes kinds use the API's dashboard and alert rule definitions. Alert rules can name notification channels that already exist."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use the pinned Insights API definitions",
+      "rationale": "The API provides lifecycle operations for dashboards and alert rules. The generator preserves the API's fields and uses the returned ID to reconcile later edits.",
+      "example": "A platform operator applies an alert rule for Droplet CPU with a threshold and an existing notification channel ID.",
+      "eli5": "The dashboard displays information. The alert sends a notification when its threshold is reached.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Configure an Insights alert rule",
+          "code": "apiVersion: insights.digitalocean.hfl.dev/v1alpha1\nkind: InsightsAlertRule\nmetadata:\n  name: cpu-warning\nspec:\n  spec:\n    name: CPU warning\n    query:\n      metric: do.droplets.cpu_utilization\n    thresholds:\n      warning: 80\n      operator: THRESHOLD_OPERATOR_GREATER_THAN\n    notification_channels:\n    - notification_channel_id: 00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "title": "Ignore dashboard JSON formatting changes",
+      "rationale": "The API sends a dashboard definition as a JSON string. The manager compares parsed content before updating, so whitespace and object key order do not cause writes.",
+      "example": "A dashboard loaded from a Git file includes extra newlines. The API returns the same definition on one line, and the manager leaves it in sync.",
+      "eli5": "Pretty-printing the same dashboard leaves the remote dashboard unchanged."
+    }
+  ],
+  "risks": [
+    "The manager role gains access to the two new kinds and their subresources. The API token needs the corresponding Insights permissions.",
+    "The alert's target notification channel must already exist. A correctly configured alert can send notifications when its threshold is reached.",
+    "The API continues to validate the dashboard JSON and alert metric selection."
+  ],
+  "questions": []
+}

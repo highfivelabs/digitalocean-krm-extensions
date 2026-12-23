@@ -135,4 +135,5 @@ kinds:
 - kind: DatabaseCluster
   replaceSample: true
   spec: {name: "{{name}}", engine: pg, num_nodes: 1, region: nyc3, size: db-s-1vcpu-1gb, writeSecretRef: {name: "{{name}}"}}
+  noUpdate: the live run uses the smallest plan and leaves resize coverage to the fake tests
   deleteWait: 5m

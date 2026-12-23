@@ -1,0 +1,60 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "body": "{\"config\":{\"mysql_parameters\":{\"max_connections\":\"150\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"mysql_parameters\":{\"max_connections\":\"150\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"mysql_parameters\":{\"max_connections\":\"150\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"mysql_parameters\":{\"max_connections\":\"150\"}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/databases/example-advanced-mysql-cluster/config",
+      "body": "{\"config\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"config\":{\"mysql_parameters\":{\"max_connections\":\"150\"}}}\n"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "summary": "Manage an MCP server's enabled tool list and tool output projections in DigitalOcean Action Gateway.",
+  "primer": {
+    "question": "How can a platform operator declare which discovered tools are enabled and which fields an output view keeps?",
+    "use_cases": [
+      {
+        "name": "Limit catalog and output exposure",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "ActionGatewayMcpServerToolPolicy",
+          "ActionGatewayOutputView"
+        ],
+        "decided": [
+          "A tool policy lists the complete enabled set for one server. A separate immutable output view selects fields from a tool's result."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Reconcile an explicit set of enabled tool slugs",
+      "rationale": "The API reads the discovered inventory, including each enabled flag, and writes the entire set of enabled slugs. Preserve set semantics and require an explicit list before reconciliation.",
+      "example": "An operator leaves one read-only inventory tool enabled. The empty list is available when the operator intends to disable all tools for the server.",
+      "eli5": "List every tool that should stay available. An empty list tells the gateway to turn them all off.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Restrict a catalog to one tool",
+          "code": "apiVersion: action.digitalocean.hfl.dev/v1alpha1\nkind: ActionGatewayMcpServerToolPolicy\nmetadata:\n  name: inventory-tools\nspec:\n  serverRef: inventory\n  enabledToolSlugs:\n    - inventory_read"
+        }
+      ]
+    },
+    {
+      "title": "Generate the immutable tool output view",
+      "rationale": "The API creates and deletes projections that retain selected fields from a tool's results. Its read endpoint returns the view and the projected schema.",
+      "example": "An operator makes a view that keeps the name field. An existing session can use the new view after its configuration references the new view ID.",
+      "eli5": "A view picks which parts of a tool's answer to keep."
+    }
+  ],
+  "risks": [
+    "One tool policy should manage a given server. Competing writers can change which tools are available.",
+    "The manager gains RBAC for both kinds. The DigitalOcean API checks the live provider when a tool is enabled.",
+    "Deleting the settings object leaves the selected tool state in place."
+  ],
+  "questions": []
+}

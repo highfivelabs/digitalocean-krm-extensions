@@ -1,0 +1,29 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -1409,6 +1409,14 @@
+                 sys.exit(f"overrides.variants: {item}: {e}")
+             if item in variants:
+                 variants_used.add(item)
++        if item in (ov.get("specVariants") or ()):
++            # Express OpenAPI's union as structural fields with explicit CEL
++            # rules, so the CRD admits only one variant.
++            if not (ov.get("specValidations") or {}).get(item):
++                sys.exit(f"overrides.specVariants: {item} needs validation rules")
++            body = dict(body)
++            for variant in ("oneOf", "anyOf"):
++                body.pop(variant, None)
+         if r.get("createBody"):
+             body = {"type": "object", "properties": {}}  # the create's body is the template, filled from the path
+         if item in extra_fields:
+@@ -2045,6 +2053,11 @@
+         if free_body:
+             ap = body.get("additionalProperties")
+             sample["example"] = sample_value(sp, "example", ap) if isinstance(ap, dict) and ap else "example-value"
++        fixture = (ov.get("fakeSample") or {}).get(item) or {}
++        missing = set(fixture) - set(bprops)
++        if missing:
++            sys.exit(f"overrides.fakeSample: {item} has no body fields {', '.join(sorted(missing))}")
++        sample.update(fixture)
+         desc["sample"] = sample
+         # What a read answers that no request sends (a timestamp, a URL, a
+         # status), as sample values: the fake answers them too, so a

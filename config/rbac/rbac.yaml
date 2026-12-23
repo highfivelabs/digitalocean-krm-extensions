@@ -17,6 +17,7 @@ metadata:
 rules:
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -30,17 +31,22 @@ rules:
   - droplet.digitalocean.hfl.dev
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
+  - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
+  - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
   - tag.digitalocean.hfl.dev
@@ -52,12 +58,21 @@ rules:
   - actiongatewayconnections
   - actiongatewayendpoints
   - actiongatewaymcpservers
+  - actiongatewaymcpservertoolpolicies
+  - actiongatewayoutputviews
   - actiongatewayprovidercredentials
   - actiongatewaytoolbelts
+  - addonsaasresources
+  - agentanthropicapikeys
   - agentfunctions
   - agentknowledgebaseattachments
+  - agentmodelevaluationruns
+  - agentmodelrouters
   - agentroutes
   - agents
+  - agentscenariosets
+  - agentsimulationruns
+  - agentworkspaces
   - apps
   - byoipprefixes
   - cdns
@@ -65,17 +80,26 @@ rules:
   - containerregistries
   - customimages
   - custommodels
+  - databaseadvancedmysqlconfigs
+  - databaseadvancedpostgresqlconfigs
   - databaseclusters
   - databaseconfigs
   - databaseconnectionpools
   - databasedbs
+  - databaseevictionpolicies
   - databasefirewalls
+  - databasehostnameconfigs
   - databasekafkaschemaregistries
+  - databasekafkaschemaregistryconfigs
+  - databasekafkaschemaregistrysubjectconfigs
   - databasekafkatopics
   - databaselogsinkopensearches
   - databaselogsinkrsyslogs
+  - databasemetricscredentialses
   - databaseonlinemigrations
   - databasereplicas
+  - databasesqlmodes
+  - databasestorageautoscales
   - databaseusers
   - dedicatedinferences
   - dedicatedinferencetokens
@@ -86,6 +110,16 @@ rules:
   - firewalls
   - floatingipassignments
   - floatingips
+  - functionnamespaces
+  - functiontriggers
+  - harnesscheckpoints
+  - harnesstemplates
+  - harnessworkspaces
+  - insightsalertrules
+  - insightsdashboards
+  - insightslogexportdestinations
+  - insightslogexportpolicies
+  - insightsnotificationchannels
   - knowledgebasedatasources
   - knowledgebases
   - kubernetesclusters
@@ -95,12 +129,14 @@ rules:
   - microvmingresses
   - microvms
   - monitoralerts
+  - monitoringsinkdestinations
   - nfsaccesspoints
   - nfsattachments
   - nfses
   - nfssnapshots
   - openaiapikeys
   - partnerattachments
+  - projectdefaults
   - projectresources
   - projects
   - records
@@ -108,6 +144,7 @@ rules:
   - reservedips
   - reservedipv6assignments
   - reservedipv6s
+  - securitysecrets
   - spaceskeys
   - sshkeys
   - tags
@@ -120,6 +157,7 @@ rules:
   - vpcnatgateways
   - vpcpeerings
   - vpcs
+  - vpcsubnets
   verbs:
   - get
   - list
@@ -128,6 +166,7 @@ rules:
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -141,17 +180,22 @@ rules:
   - droplet.digitalocean.hfl.dev
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
+  - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
+  - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
   - tag.digitalocean.hfl.dev
@@ -163,12 +207,21 @@ rules:
   - actiongatewayconnections/status
   - actiongatewayendpoints/status
   - actiongatewaymcpservers/status
+  - actiongatewaymcpservertoolpolicies/status
+  - actiongatewayoutputviews/status
   - actiongatewayprovidercredentials/status
   - actiongatewaytoolbelts/status
+  - addonsaasresources/status
+  - agentanthropicapikeys/status
   - agentfunctions/status
   - agentknowledgebaseattachments/status
+  - agentmodelevaluationruns/status
+  - agentmodelrouters/status
   - agentroutes/status
   - agents/status
+  - agentscenariosets/status
+  - agentsimulationruns/status
+  - agentworkspaces/status
   - apps/status
   - byoipprefixes/status
   - cdns/status
@@ -176,17 +229,26 @@ rules:
   - containerregistries/status
   - customimages/status
   - custommodels/status
+  - databaseadvancedmysqlconfigs/status
+  - databaseadvancedpostgresqlconfigs/status
   - databaseclusters/status
   - databaseconfigs/status
   - databaseconnectionpools/status
   - databasedbs/status
+  - databaseevictionpolicies/status
   - databasefirewalls/status
+  - databasehostnameconfigs/status
   - databasekafkaschemaregistries/status
+  - databasekafkaschemaregistryconfigs/status
+  - databasekafkaschemaregistrysubjectconfigs/status
   - databasekafkatopics/status
   - databaselogsinkopensearches/status
   - databaselogsinkrsyslogs/status
+  - databasemetricscredentialses/status
   - databaseonlinemigrations/status
   - databasereplicas/status
+  - databasesqlmodes/status
+  - databasestorageautoscales/status
   - databaseusers/status
   - dedicatedinferences/status
   - dedicatedinferencetokens/status
@@ -197,6 +259,16 @@ rules:
   - firewalls/status
   - floatingipassignments/status
   - floatingips/status
+  - functionnamespaces/status
+  - functiontriggers/status
+  - harnesscheckpoints/status
+  - harnesstemplates/status
+  - harnessworkspaces/status
+  - insightsalertrules/status
+  - insightsdashboards/status
+  - insightslogexportdestinations/status
+  - insightslogexportpolicies/status
+  - insightsnotificationchannels/status
   - knowledgebasedatasources/status
   - knowledgebases/status
   - kubernetesclusters/status
@@ -206,12 +278,14 @@ rules:
   - microvmingresses/status
   - microvms/status
   - monitoralerts/status
+  - monitoringsinkdestinations/status
   - nfsaccesspoints/status
   - nfsattachments/status
   - nfses/status
   - nfssnapshots/status
   - openaiapikeys/status
   - partnerattachments/status
+  - projectdefaults/status
   - projectresources/status
   - projects/status
   - records/status
@@ -219,6 +293,7 @@ rules:
   - reservedips/status
   - reservedipv6assignments/status
   - reservedipv6s/status
+  - securitysecrets/status
   - spaceskeys/status
   - sshkeys/status
   - tags/status
@@ -231,12 +306,14 @@ rules:
   - vpcnatgateways/status
   - vpcpeerings/status
   - vpcs/status
+  - vpcsubnets/status
   verbs:
   - get
   - update
   - patch
 - apiGroups:
   - action.digitalocean.hfl.dev
+  - addon.digitalocean.hfl.dev
   - agent.digitalocean.hfl.dev
   - app.digitalocean.hfl.dev
   - byoip.digitalocean.hfl.dev
@@ -250,17 +327,22 @@ rules:
   - droplet.digitalocean.hfl.dev
   - firewall.digitalocean.hfl.dev
   - floating.digitalocean.hfl.dev
+  - function.digitalocean.hfl.dev
+  - harness.digitalocean.hfl.dev
+  - insights.digitalocean.hfl.dev
   - knowledge.digitalocean.hfl.dev
   - kubernetes.digitalocean.hfl.dev
   - loadbalancer.digitalocean.hfl.dev
   - microvm.digitalocean.hfl.dev
   - monitor.digitalocean.hfl.dev
+  - monitoring.digitalocean.hfl.dev
   - nfs.digitalocean.hfl.dev
   - open.digitalocean.hfl.dev
   - partner.digitalocean.hfl.dev
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
   - tag.digitalocean.hfl.dev
@@ -272,12 +354,21 @@ rules:
   - actiongatewayconnections/finalizers
   - actiongatewayendpoints/finalizers
   - actiongatewaymcpservers/finalizers
+  - actiongatewaymcpservertoolpolicies/finalizers
+  - actiongatewayoutputviews/finalizers
   - actiongatewayprovidercredentials/finalizers
   - actiongatewaytoolbelts/finalizers
+  - addonsaasresources/finalizers
+  - agentanthropicapikeys/finalizers
   - agentfunctions/finalizers
   - agentknowledgebaseattachments/finalizers
+  - agentmodelevaluationruns/finalizers
+  - agentmodelrouters/finalizers
   - agentroutes/finalizers
   - agents/finalizers
+  - agentscenariosets/finalizers
+  - agentsimulationruns/finalizers
+  - agentworkspaces/finalizers
   - apps/finalizers
   - byoipprefixes/finalizers
   - cdns/finalizers
@@ -285,17 +376,26 @@ rules:
   - containerregistries/finalizers
   - customimages/finalizers
   - custommodels/finalizers
+  - databaseadvancedmysqlconfigs/finalizers
+  - databaseadvancedpostgresqlconfigs/finalizers
   - databaseclusters/finalizers
   - databaseconfigs/finalizers
   - databaseconnectionpools/finalizers
   - databasedbs/finalizers
+  - databaseevictionpolicies/finalizers
   - databasefirewalls/finalizers
+  - databasehostnameconfigs/finalizers
   - databasekafkaschemaregistries/finalizers
+  - databasekafkaschemaregistryconfigs/finalizers
+  - databasekafkaschemaregistrysubjectconfigs/finalizers
   - databasekafkatopics/finalizers
   - databaselogsinkopensearches/finalizers
   - databaselogsinkrsyslogs/finalizers
+  - databasemetricscredentialses/finalizers
   - databaseonlinemigrations/finalizers
   - databasereplicas/finalizers
+  - databasesqlmodes/finalizers
+  - databasestorageautoscales/finalizers
   - databaseusers/finalizers
   - dedicatedinferences/finalizers
   - dedicatedinferencetokens/finalizers
@@ -306,6 +406,16 @@ rules:
   - firewalls/finalizers
   - floatingipassignments/finalizers
   - floatingips/finalizers
+  - functionnamespaces/finalizers
+  - functiontriggers/finalizers
+  - harnesscheckpoints/finalizers
+  - harnesstemplates/finalizers
+  - harnessworkspaces/finalizers
+  - insightsalertrules/finalizers
+  - insightsdashboards/finalizers
+  - insightslogexportdestinations/finalizers
+  - insightslogexportpolicies/finalizers
+  - insightsnotificationchannels/finalizers
   - knowledgebasedatasources/finalizers
   - knowledgebases/finalizers
   - kubernetesclusters/finalizers
@@ -315,12 +425,14 @@ rules:
   - microvmingresses/finalizers
   - microvms/finalizers
   - monitoralerts/finalizers
+  - monitoringsinkdestinations/finalizers
   - nfsaccesspoints/finalizers
   - nfsattachments/finalizers
   - nfses/finalizers
   - nfssnapshots/finalizers
   - openaiapikeys/finalizers
   - partnerattachments/finalizers
+  - projectdefaults/finalizers
   - projectresources/finalizers
   - projects/finalizers
   - records/finalizers
@@ -328,6 +440,7 @@ rules:
   - reservedips/finalizers
   - reservedipv6assignments/finalizers
   - reservedipv6s/finalizers
+  - securitysecrets/finalizers
   - spaceskeys/finalizers
   - sshkeys/finalizers
   - tags/finalizers
@@ -340,6 +453,7 @@ rules:
   - vpcnatgateways/finalizers
   - vpcpeerings/finalizers
   - vpcs/finalizers
+  - vpcsubnets/finalizers
   verbs:
   - update
 - apiGroups:

@@ -1,0 +1,92 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -1267,6 +1267,15 @@
+               # A type a hand-written kind stands in for is that kind's: no
+               # spec path is matched to it by its name.
+               dict(ov, _handwritten=graphqlgen.claimed_types(cfg, base)))
++    # Explicitly selected API resources with no Terraform equivalent.
++    api_only = ov.get("apiOnly") or {}
++    api_order = {path: index for index, path in enumerate(api_only)}
++    selected = [r for r in found if r["item"] in api_only and not r["tf"]
++                and r["item"] not in (ov.get("excludePaths") or ())]
++    missing = set(api_only) - {r["item"] for r in selected}
++    if missing:
++        sys.exit(f"overrides.apiOnly: no unmatched API resource at {', '.join(sorted(missing))}")
++    res += selected
+     res += adopt_resources(specs, ov.get("adopt") or {}, set(gaps), tuple(ov.get("postUpdates") or ()))
+     res += state_resources(specs, ov.get("states") or {}, set(gaps), res)
+     res += element_resources(specs, ov.get("elements") or {}, set(gaps), tuple(ov.get("postUpdates") or ()), cfg.get("postUpdates", False))
+@@ -1362,16 +1371,20 @@
+     updates_used = set()
+     writable_ov = ov.get("writable") or {}
+     writable_used = set()
+-    for r in sorted(res, key=lambda r: r["tf"][0]):
++    for r in sorted(res, key=lambda r: (not r["tf"], r["tf"][0] if r["tf"] else api_order[r["item"]])):
+         sp = r["spec"]
+-        tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
+-        words = tf0[len(prefix) + 1:].split("_")
+-        kind = camel(words)
+-        named = ((cfg.get("overrides") or {}).get("kindNames") or {}).get(r["item"]) if not (r.get("adopt") or r.get("element")) else None
++        named = api_only.get(r["item"])
++        if not named and not (r.get("adopt") or r.get("element")):
++            named = (ov.get("kindNames") or {}).get(r["item"])
+         if named:
+-            # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
+             kind = named
+-            words = [named[0].lower() + re.sub(r"([A-Z])", r"_\1", named[1:]).lower()][0].split("_")
++            words = re.sub(r"([A-Z])", r"_\1", named).lower().lstrip("_").split("_")
++        else:
++            if not r["tf"]:
++                sys.exit(f"overrides.apiOnly: {r['item']} needs a kind name")
++            tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
++            words = tf0[len(prefix) + 1:].split("_")
++            kind = camel(words)
+         area = words[0] if words[0] != "zero" else "zerotrust"
+         group = f"{area}.{suffix}"
+         key = (group, kind)
+@@ -2279,6 +2292,9 @@
+     crds += gq_crds
+     if cfg.get("sql"):
+         sql_kinds(cfg, base, gaps, prefix, kinds, crds, live)
++    # Keep API-only kinds after existing kinds so adding one does not shift
++    # the fake rehearsal's generated identifiers for hand-written kinds.
++    kinds.sort(key=lambda kind: not kind.get("terraform"))
+     # Every gap type still without a kind, and not ruled out (hardBlocks):
+     # a draft kind, never reconciled (drafts.py).
+     tfs = os.path.join(base, "terraform-schema.json")
+@@ -2990,9 +3006,13 @@
+-
++
+ def crd(group, kind, plural_, item, r, spec_schema, desc):
+     tfs = ", ".join(r["tf"])
++    annotations = {"hfl.dev/api-path": item, "hfl.dev/readiness": desc["readiness"]}
++    if tfs:
++        annotations = {"hfl.dev/terraform": tfs, **annotations}
++    terraform_note = f" Terraform equivalent: {tfs}." if tfs else ""
+     return {
+         "apiVersion": "apiextensions.k8s.io/v1", "kind": "CustomResourceDefinition",
+-        "metadata": {"name": f"{plural_}.{group}", "annotations": {"hfl.dev/terraform": tfs, "hfl.dev/api-path": item, "hfl.dev/readiness": desc["readiness"]}},
++        "metadata": {"name": f"{plural_}.{group}", "annotations": annotations},
+         "spec": {"group": group, "scope": "Namespaced",
+                  "names": {"kind": kind, "listKind": kind + "List", "plural": plural_, "singular": kind.lower(), "categories": ["hfl", group.split(".")[1]]},
+                  "versions": [{"name": "v1alpha1", "served": True, "storage": True, "subresources": {"status": {}},
+@@ -3002,7 +3022,7 @@
+                                    {"name": "Age", "type": "date", "jsonPath": ".metadata.creationTimestamp"}],
+                                "schema": {"openAPIV3Schema": {
+                                    "type": "object",
+-                                   "description": f"{kind}: {desc['shape']} resource at {item}. Terraform equivalent: {tfs}. Fields keep the API's own names.",
++                                   "description": f"{kind}: {desc['shape']} resource at {item}.{terraform_note} Fields keep the API's own names.",
+                                    "properties": {
+                                        "apiVersion": {"type": "string"}, "kind": {"type": "string"}, "metadata": {"type": "object"},
+                                        "spec": spec_schema,
+@@ -3150,7 +3170,9 @@
+     nfo = sum(1 for k in kinds if is_fo(k))
+     tf_cov = sorted({t for k in kinds for t in k["terraform"]})
+     lines = [f"# {cfg['title']} kinds", "", "Code generated by krm-rest-runtime/gen/krmgen.py. DO NOT EDIT.", "",
+-             f"{len(kinds)} kinds, each standing in for Terraform resources {cfg['title']}'s own operators lack. "
++             (f"{len(kinds)} kinds generated from the API, including coverage for Terraform resources. "
++              if any(not k["terraform"] for k in kinds)
++              else f"{len(kinds)} kinds, each standing in for Terraform resources {cfg['title']}'s own operators lack. ") +
+              "Readiness `fake`: proven against the fake API built from these descriptors only; not yet run against the real API."
+              + (f" Readiness `live` ({nlive}): passed create, update, drift repair and delete against the real API too (`hack/live/records.json`)."
+                 if (nlive := sum(k["readiness"] == "live" for k in kinds)) else "")
