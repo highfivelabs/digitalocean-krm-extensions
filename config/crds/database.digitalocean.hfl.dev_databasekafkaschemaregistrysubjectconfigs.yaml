@@ -54,7 +54,6 @@ spec:
                 type: string
                 description: Fills {subject_name} in /v2/databases/{database_cluster_uuid}/schema-registry/config/{subject_name}.
               compatibility_level:
-                description: The compatibility level of the schema registry.
                 type: string
                 enum:
                 - NONE

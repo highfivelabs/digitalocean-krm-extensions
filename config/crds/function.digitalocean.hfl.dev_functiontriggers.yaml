@@ -51,29 +51,20 @@ spec:
                 type: string
                 description: Fills {namespace_id} in /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}.
               name:
-                description: The trigger's unique name within the namespace.
                 type: string
               function:
-                description: Name of function(action) that exists in the given namespace.
                 type: string
               type:
-                description: One of different type of triggers. Currently only SCHEDULED is supported.
                 type: string
               is_enabled:
-                description: Indicates weather the trigger is paused or unpaused.
                 type: boolean
               scheduled_details:
-                description: 'Trigger details for SCHEDULED type, where body is optional.
-
-                  '
                 type: object
                 properties:
                   cron:
-                    description: valid cron expression string which is required for SCHEDULED type triggers.
                     type: string
                   body:
                     x-kubernetes-preserve-unknown-fields: true
-                    description: Optional data to be sent to function while triggering the function.
                 required:
                 - cron
               connectionRef:

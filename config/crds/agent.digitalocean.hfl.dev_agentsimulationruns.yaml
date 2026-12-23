@@ -48,36 +48,18 @@ spec:
             type: object
             properties:
               agent_config:
-                description: Configuration of the candidate agent under test for a simulation run.
                 type: object
                 properties:
                   agent_deployment_uuid:
-                    description: Optional agent deployment to run. Defaults to the agent's current deployment when unset.
                     type: string
                   agent_uuid:
-                    description: UUID of the agent to exercise as the candidate.
                     type: string
                   name:
-                    description: Display name of the candidate agent. Persisted with the run.
                     type: string
               evaluation_config:
-                description: 'Optional configuration that opts a simulation run into an evaluation. When
-
-                  included on the create-run request, the platform reserves a
-
-                  model_evaluation_run linked to this simulation run and dispatches the
-
-                  evaluation automatically after the simulation finishes. The evaluation
-
-                  reuses the simulation run''s judge_model_uuid.'
                 type: object
                 properties:
                   metric_uuids:
-                    description: 'Evaluation metric UUIDs (from the evaluation metrics catalog). Must be
-
-                      simulation-eligible (multi-turn) metrics; the create request is rejected
-
-                      if any UUID is unknown or ineligible.'
                     type: array
                     items:
                       type: string
@@ -89,30 +71,20 @@ spec:
                       name:
                         type: string
                       success_threshold:
-                        description: 'The success threshold for the star metric.
-
-                          This is a value that the metric must reach to be considered successful.'
                         type: number
                       success_threshold_pct:
-                        description: 'The success threshold for the star metric.
-
-                          This is a percentage value between 0 and 100.'
                         type: integer
               exploration_budget:
-                description: Optional run-level episodes-per-scenario override. When set, overrides each scenario's exploration_budget.
                 type: integer
               judge_model_uuid:
-                description: Optional model override for the judge. Platform default when unset.
                 type: string
               max_turns:
-                description: Optional run-level turn budget. When set, overrides each scenario's max_turns.
                 type: integer
               name:
                 type: string
               scenario_set_uuid:
                 type: string
               user_simulator_model_uuid:
-                description: Optional model override for the user simulator. Platform default when unset.
                 type: string
               connectionRef:
                 type: object

@@ -48,7 +48,6 @@ spec:
             type: object
             properties:
               description:
-                description: Model router description
                 type: string
               fallback_models:
                 type: array
@@ -57,36 +56,27 @@ spec:
               name:
                 type: string
               policies:
-                description: Router policies
                 type: array
                 items:
-                  description: Model router policy
                   type: object
                   properties:
                     custom_task:
-                      description: Task definition embedded in a model router config.
                       type: object
                       properties:
                         description:
-                          description: Short task description
                           type: string
                         name:
-                          description: Task name
                           type: string
                     models:
-                      description: Models assigned to the task
                       type: array
                       items:
                         type: string
                     selection_policy:
-                      description: Selection policy preference for choosing among assigned models.
                       type: object
                       properties:
                         prefer:
-                          description: "One of: none, cheapest, fastest"
                           type: string
                     task_slug:
-                      description: Task slug
                       type: string
               connectionRef:
                 type: object

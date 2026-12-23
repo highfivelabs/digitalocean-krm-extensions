@@ -51,7 +51,6 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/do_settings.
               service_cnames:
-                description: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
                 type: array
                 items:
                   type: string

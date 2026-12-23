@@ -48,23 +48,18 @@ spec:
             type: object
             properties:
               app_slug:
-                description: The slug identifier for the application associated with the resource.
                 type: string
               plan_slug:
-                description: The slug identifier for the plan associated with the resource.
                 type: string
               name:
-                description: The name of the addon resource.
                 type: string
               metadata:
                 type: array
                 items:
                   type: string
               linked_droplet_id:
-                description: ID of the droplet to be linked to this resource, if applicable.
                 type: integer
               fleet_uuid:
-                description: UUID of the fleet/project to which this resource will belong.
                 type: string
               connectionRef:
                 type: object

@@ -48,10 +48,8 @@ spec:
             type: object
             properties:
               region:
-                description: The [datacenter region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters) in which to create the namespace.
                 type: string
               label:
-                description: The namespace's unique name.
                 type: string
               connectionRef:
                 type: object

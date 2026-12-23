@@ -51,10 +51,8 @@ spec:
                 type: string
                 description: Fills {vpc_uuid} in /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}.
               name:
-                description: The human-readable name of the VPC subnet.
                 type: string
               ip_range:
-                description: An RFC1918 CIDR range between /16 and /24 that does not overlap another team or VPC network.
                 type: string
               connectionRef:
                 type: object

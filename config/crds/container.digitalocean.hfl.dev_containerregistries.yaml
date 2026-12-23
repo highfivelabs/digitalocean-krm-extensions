@@ -49,17 +49,14 @@ spec:
             type: object
             properties:
               name:
-                description: A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
                 type: string
               subscription_tier_slug:
-                description: The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
                 type: string
                 enum:
                 - starter
                 - basic
                 - professional
               region:
-                description: Slug of the region where registry data is stored. When not provided, a region will be selected.
                 type: string
                 enum:
                 - nyc3
@@ -71,12 +68,10 @@ spec:
                 - blr1
                 - syd1
               insights:
-                description: An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
                 nullable: true
                 type: object
                 properties:
                   logs:
-                    description: A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
                     type: boolean
               connectionRef:
                 type: object

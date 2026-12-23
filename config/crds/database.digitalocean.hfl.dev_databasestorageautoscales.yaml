@@ -52,17 +52,13 @@ spec:
                 type: string
                 description: Fills {database_cluster_uuid} in /v2/databases/{database_cluster_uuid}/autoscale.
               storage:
-                description: Configuration for database cluster storage autoscaling
                 type: object
                 properties:
                   enabled:
-                    description: Whether storage autoscaling is enabled for the cluster
                     type: boolean
                   threshold_percent:
-                    description: The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
                     type: integer
                   increment_gib:
-                    description: The amount of additional storage to add (in GiB) when autoscaling is triggered
                     type: integer
                 required:
                 - enabled

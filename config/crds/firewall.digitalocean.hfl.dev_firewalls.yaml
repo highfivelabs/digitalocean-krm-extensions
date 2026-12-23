@@ -49,16 +49,13 @@ spec:
             type: object
             properties:
               name:
-                description: A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
                 type: string
               droplet_ids:
-                description: An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
                 nullable: true
                 type: array
                 items:
                   type: integer
               tags:
-                description: A flat array of tag names as strings to be applied to the resource. Tag names must exist in order to be referenced in a request. <br><br>Requires `tag:create` and `tag:read` scopes.
                 nullable: true
                 type: array
                 items:
@@ -70,17 +67,14 @@ spec:
                   type: object
                   properties:
                     protocol:
-                      description: The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
                       type: string
                       enum:
                       - tcp
                       - udp
                       - icmp
                     ports:
-                      description: The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
                       type: string
                     action:
-                      description: The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
                       type: string
                       enum:
                       - allow
@@ -89,27 +83,22 @@ spec:
                       type: object
                       properties:
                         addresses:
-                          description: An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the firewall will allow traffic.
                           type: array
                           items:
                             type: string
                         droplet_ids:
-                          description: An array containing the IDs of the Droplets to which the firewall will allow traffic.
                           type: array
                           items:
                             type: integer
                         load_balancer_uids:
-                          description: An array containing the IDs of the load balancers to which the firewall will allow traffic.
                           type: array
                           items:
                             type: string
                         kubernetes_ids:
-                          description: An array containing the IDs of the Kubernetes clusters to which the firewall will allow traffic.
                           type: array
                           items:
                             type: string
                         tags:
-                          description: A flat array of tag names as strings to be applied to the resource. Tag names must exist in order to be referenced in a request. <br><br>Requires `tag:create` and `tag:read` scopes.
                           nullable: true
                           type: array
                           items:
@@ -125,17 +114,14 @@ spec:
                   type: object
                   properties:
                     protocol:
-                      description: The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
                       type: string
                       enum:
                       - tcp
                       - udp
                       - icmp
                     ports:
-                      description: The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
                       type: string
                     action:
-                      description: The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
                       type: string
                       enum:
                       - allow
@@ -144,27 +130,22 @@ spec:
                       type: object
                       properties:
                         addresses:
-                          description: An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the firewall will allow traffic.
                           type: array
                           items:
                             type: string
                         droplet_ids:
-                          description: An array containing the IDs of the Droplets to which the firewall will allow traffic.
                           type: array
                           items:
                             type: integer
                         load_balancer_uids:
-                          description: An array containing the IDs of the load balancers to which the firewall will allow traffic.
                           type: array
                           items:
                             type: string
                         kubernetes_ids:
-                          description: An array containing the IDs of the Kubernetes clusters to which the firewall will allow traffic.
                           type: array
                           items:
                             type: string
                         tags:
-                          description: A flat array of tag names as strings to be applied to the resource. Tag names must exist in order to be referenced in a request. <br><br>Requires `tag:create` and `tag:read` scopes.
                           nullable: true
                           type: array
                           items:

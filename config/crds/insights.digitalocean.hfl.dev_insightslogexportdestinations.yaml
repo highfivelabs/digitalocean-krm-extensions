@@ -48,27 +48,14 @@ spec:
             type: object
             properties:
               name:
-                description: The destination's display name, unique within the team.
                 type: string
               endpoint:
-                description: 'The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the
-
-                  URL must not include it. The scheme must be `https`, the URL must not
-
-                  carry a user name or password, and the host must not be localhost, a
-
-                  cluster-internal or DigitalOcean name, or a private, loopback,
-
-                  link-local, or otherwise reserved IP address. Do not put credentials or
-
-                  tokens in the URL; it is stored and returned in plaintex'
                 type: string
               headers:
                 type: array
                 items:
                   type: string
               enabled:
-                description: Whether logs are sent to this destination.
                 type: boolean
               connectionRef:
                 type: object

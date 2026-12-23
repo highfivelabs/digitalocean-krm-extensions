@@ -48,24 +48,11 @@ spec:
             type: object
             properties:
               name:
-                description: A human-readable name for the notification channel.
                 type: string
               email:
-                description: 'Email notification channel configuration. Recipients must be team contact
-
-                  emails added and verified by a team owner. They do not need to be team
-
-                  members.
-
-                  '
                 type: object
                 properties:
                   to:
-                    description: 'One or more recipient email addresses, separated by commas, semicolons,
-
-                      or spaces.
-
-                      '
                     type: string
                 required:
                 - to

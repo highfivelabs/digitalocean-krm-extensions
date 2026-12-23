@@ -51,7 +51,6 @@ spec:
                 type: string
                 description: Fills {session_id} in /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}.
               label:
-                description: Optional human-readable label stored on the checkpoint; "" if omitted.
                 type: string
               connectionRef:
                 type: object

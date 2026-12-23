@@ -50,10 +50,8 @@ spec:
               idempotency_key:
                 type: string
               size_limit_gib:
-                description: Size limit of the workspace in GiB, from 1 to 100. A team limit can lower the maximum. The size cannot be changed after create.
                 type: integer
               name:
-                description: Optional label of at most 255 characters. It does not need to be unique.
                 type: string
               connectionRef:
                 type: object
