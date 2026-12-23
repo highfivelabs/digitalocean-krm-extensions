@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/sandboxes",
+      "body": "{\"size_slug\":\"s-1vcpu-2gb\",\"template\":\"base\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"sandbox\":{\"created_at\":\"2026-11-20T12:00:00Z\",\"sandbox_id\":270000076,\"size_slug\":\"s-1vcpu-2gb\",\"state\":\"SANDBOX_STATE_RUNNING\",\"template\":\"base\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandboxes/270000076",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"sandbox\":{\"created_at\":\"2026-11-20T12:00:00Z\",\"sandbox_id\":270000076,\"size_slug\":\"s-1vcpu-2gb\",\"state\":\"SANDBOX_STATE_RUNNING\",\"template\":\"base\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/sandboxes/270000076",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/sandboxes/270000076",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

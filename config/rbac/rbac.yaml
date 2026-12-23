@@ -46,6 +46,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - sandbox.digitalocean.hfl.dev
   - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
@@ -115,16 +116,20 @@ rules:
   - firewalls
   - floatingipassignments
   - floatingips
+  - functionnamespaceaccesskeys
   - functionnamespaces
   - functiontriggers
   - harnesscheckpoints
+  - harnessconfigs
   - harnesstemplates
+  - harnesstriggers
   - harnessworkspaces
   - insightsalertrules
   - insightsdashboards
   - insightslogexportdestinations
   - insightslogexportpolicies
   - insightsnotificationchannels
+  - insightsresourcesignalses
   - knowledgebasedatasources
   - knowledgebaseindexingschedules
   - knowledgebases
@@ -150,6 +155,9 @@ rules:
   - reservedips
   - reservedipv6assignments
   - reservedipv6s
+  - sandboxes
+  - sandboxsnapshots
+  - sandboxtemplates
   - securitysecrets
   - spaceskeys
   - sshkeys
@@ -202,6 +210,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - sandbox.digitalocean.hfl.dev
   - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
@@ -271,16 +280,20 @@ rules:
   - firewalls/status
   - floatingipassignments/status
   - floatingips/status
+  - functionnamespaceaccesskeys/status
   - functionnamespaces/status
   - functiontriggers/status
   - harnesscheckpoints/status
+  - harnessconfigs/status
   - harnesstemplates/status
+  - harnesstriggers/status
   - harnessworkspaces/status
   - insightsalertrules/status
   - insightsdashboards/status
   - insightslogexportdestinations/status
   - insightslogexportpolicies/status
   - insightsnotificationchannels/status
+  - insightsresourcesignalses/status
   - knowledgebasedatasources/status
   - knowledgebaseindexingschedules/status
   - knowledgebases/status
@@ -306,6 +319,9 @@ rules:
   - reservedips/status
   - reservedipv6assignments/status
   - reservedipv6s/status
+  - sandboxes/status
+  - sandboxsnapshots/status
+  - sandboxtemplates/status
   - securitysecrets/status
   - spaceskeys/status
   - sshkeys/status
@@ -356,6 +372,7 @@ rules:
   - project.digitalocean.hfl.dev
   - record.digitalocean.hfl.dev
   - reserved.digitalocean.hfl.dev
+  - sandbox.digitalocean.hfl.dev
   - security.digitalocean.hfl.dev
   - spaces.digitalocean.hfl.dev
   - ssh.digitalocean.hfl.dev
@@ -425,16 +442,20 @@ rules:
   - firewalls/finalizers
   - floatingipassignments/finalizers
   - floatingips/finalizers
+  - functionnamespaceaccesskeys/finalizers
   - functionnamespaces/finalizers
   - functiontriggers/finalizers
   - harnesscheckpoints/finalizers
+  - harnessconfigs/finalizers
   - harnesstemplates/finalizers
+  - harnesstriggers/finalizers
   - harnessworkspaces/finalizers
   - insightsalertrules/finalizers
   - insightsdashboards/finalizers
   - insightslogexportdestinations/finalizers
   - insightslogexportpolicies/finalizers
   - insightsnotificationchannels/finalizers
+  - insightsresourcesignalses/finalizers
   - knowledgebasedatasources/finalizers
   - knowledgebaseindexingschedules/finalizers
   - knowledgebases/finalizers
@@ -460,6 +481,9 @@ rules:
   - reservedips/finalizers
   - reservedipv6assignments/finalizers
   - reservedipv6s/finalizers
+  - sandboxes/finalizers
+  - sandboxsnapshots/finalizers
+  - sandboxtemplates/finalizers
   - securitysecrets/finalizers
   - spaceskeys/finalizers
   - sshkeys/finalizers

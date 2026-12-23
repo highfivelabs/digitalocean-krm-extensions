@@ -12,9 +12,9 @@ domains,2,0,2,100.0
 droplets,2,0,2,100.0
 firewalls,1,0,1,100.0
 floating_ips,1,0,1,100.0
-functions,2,0,2,100.0
+functions,3,0,3,100.0
 gen-ai,14,0,13,92.9
-harness-runtime,7,0,3,42.9
+harness-runtime,7,0,5,71.4
 images,1,0,1,100.0
 insights,5,0,5,100.0
 kubernetes,2,0,2,100.0
@@ -27,7 +27,7 @@ projects,2,0,2,100.0
 registries,1,0,1,100.0
 reserved_ips,1,0,1,100.0
 reserved_ipv6,1,0,1,100.0
-sandboxes,2,0,0,0.0
+sandboxes,3,0,3,100.0
 security,1,0,1,100.0
 spaces,1,0,1,100.0
 tags,1,0,1,100.0

@@ -1,0 +1,28 @@
+# Which telemetry DigitalOcean collects from one resource: PUT
+# /v2/insights/resources/{resource_urn}/signals merges the signals sent, and
+# the read, at the resource, answers each as {enabled, effective_at}. A
+# resource with none recorded answers 404, and the write makes it.
+apiOnly: true
+kind: InsightsResourceSignals
+group: insights
+shape: settings
+params:
+  resource_urn:
+    type: string
+fields:
+  region:
+    type: string
+  metrics:
+    type: boolean
+  logs:
+    type: boolean
+  traces:
+    type: boolean
+envelope: resource
+read:
+  method: GET
+  path: /v2/insights/resources/{resource_urn}
+update:
+  method: PUT
+  path: /v2/insights/resources/{resource_urn}/signals
+sample: {resource_urn: "do:droplet:123456", region: nyc3, metrics: true, logs: false}

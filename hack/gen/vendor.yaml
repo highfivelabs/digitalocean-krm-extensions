@@ -88,6 +88,12 @@ overrides:
     /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: AgentApiKey
     /v2/gen-ai/workspaces/{workspace_uuid}/agents: AgentWorkspaceMembership
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: VpcSubnetRoute
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: FunctionNamespaceAccessKey
+    /v2/harness-runtime/configs/{config_id}: HarnessConfig
+    /v2/harness-runtime/triggers/{trigger_id}: HarnessTrigger
+    /v2/sandboxes/templates/{template_id}: SandboxTemplate
+    /v2/sandboxes/{sandbox_id}: Sandbox
+    /v2/sandboxes/snapshots/{snapshot_id}: SandboxSnapshot
   fakeServerFields:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}:
       created_by: null
@@ -134,6 +140,12 @@ overrides:
     /v2/insights/dashboards/{uuid}:
       name: Example dashboard
       description: System health example
+    /v2/sandboxes/templates/{template_id}:
+      status: TEMPLATE_STATUS_READY
+    /v2/sandboxes/{sandbox_id}:
+      state: SANDBOX_STATE_RUNNING
+    /v2/sandboxes/snapshots/{snapshot_id}:
+      state: SNAPSHOT_STATE_COMPLETE
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
@@ -265,6 +277,12 @@ overrides:
       is_default: {type: boolean}
     /v2/byoip_prefixes/{byoip_prefix_uuid}:
       advertise: {type: boolean}
+    /v2/harness-runtime/triggers/{trigger_id}:
+      status: {type: string, enum: [active, paused]}
+    /v2/sandboxes/templates/{template_id}:
+      name: {type: string, required: true, example: example-template}
+      base_template: {type: string, required: true, example: sandbox}
+      source_oci_ref: {type: string, required: true, example: registry.example.com/team/runtime:1.0}
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
@@ -282,6 +300,9 @@ overrides:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [name, type, function]
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: [destination_cidr]
     /v2/byoip_prefixes/{byoip_prefix_uuid}: [prefix, region, signature]
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: [expires_in]
+    /v2/harness-runtime/triggers/{trigger_id}: [kind, session_mode, webhook]
+    /v2/sandboxes/templates/{template_id}: [name]
   readQuery:
     /v2/security/secrets/{secret}: {region: "{region}"}
     /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: {per_page: "200"}
@@ -452,6 +473,7 @@ overrides:
     /v2/vpcs/{vpc_id}: [default]
     /v2/projects/{project_id}: [is_default]
     /v2/byoip_prefixes/{byoip_prefix_uuid}: [advertise]
+    /v2/harness-runtime/triggers/{trigger_id}: [status]
   actions:
     /v2/vector-databases/{id}:
     - fields: [tags]
@@ -614,6 +636,9 @@ overrides:
     /v2/images/{image_id}: {field: status, ready: [available]}
     /v2/microvms/{microvm_id}: {field: state, ready: [running, paused], failed: [failed]}
     /v2/dedicated-inferences/{dedicated_inference_id}: {field: status, ready: [active], failed: [error]}
+    /v2/sandboxes/templates/{template_id}: {field: status, ready: [TEMPLATE_STATUS_READY], failed: [TEMPLATE_STATUS_FAILED]}
+    /v2/sandboxes/{sandbox_id}: {field: state, ready: [SANDBOX_STATE_RUNNING, SANDBOX_STATE_PAUSED]}
+    /v2/sandboxes/snapshots/{snapshot_id}: {field: state, ready: [SNAPSHOT_STATE_COMPLETE], failed: [SNAPSHOT_STATE_FAILED]}
   # A droplet's create takes one droplet ({"name": ...}) or several
   # ({"names": [...]}); a Droplet is one.
   variants:
@@ -635,6 +660,7 @@ overrides:
     /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: {path: "/v2/gen-ai/agents/{agent_uuid}/api_keys", list: api_key_infos, field: uuid}
     /v2/microvms/{microvm_id}/urls/{url_id}: {path: "/v2/microvms/{microvm_id}", list: microvm/urls, field: id}
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {path: "/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes", list: routes, field: id}
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: {path: "/v2/functions/namespaces/{namespace_id}/keys", list: access_keys, field: id}
   updates:
     /v2/projects/default: {path: /v2/projects/default, method: patch}
     /v2/gen-ai/custom_models/{uuid}: {path: "/v2/gen-ai/custom_models/{uuid}/metadata", method: patch}
@@ -657,6 +683,7 @@ overrides:
     /v2/gen-ai/custom_models/{uuid}: /v2/gen-ai/custom_models/import
     /v2/microvms/checkpoints/{checkpoint_id}: /v2/microvms/{microvm_id}/checkpoints
     /v2/microvms/{microvm_id}/urls/{url_id}: /v2/microvms/{microvm_id}/urls
+    /v2/sandboxes/snapshots/{snapshot_id}: /v2/sandboxes/{sandbox_id}/snapshots
   # Paths whose kinds are written by hand (hack/gen/kinds/).
   excludePaths:
   - /v2/databases/{database_cluster_uuid}/logsink/{logsink_id}
@@ -697,6 +724,12 @@ overrides:
       response: toolbelt
       request: ""
     /v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}: {response: route, request: ""}
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: {response: access_key, request: ""}
+    /v2/harness-runtime/configs/{config_id}: {response: config, request: ""}
+    /v2/harness-runtime/triggers/{trigger_id}: {response: trigger, request: ""}
+    /v2/sandboxes/templates/{template_id}: {response: template, request: ""}
+    /v2/sandboxes/{sandbox_id}: {response: sandbox, request: ""}
+    /v2/sandboxes/snapshots/{snapshot_id}: {response: snapshot, request: ""}
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   updateID:
@@ -744,6 +777,10 @@ overrides:
     /v2/reserved_ipv6/{reserved_ipv6}: ip
     /v2/monitoring/alerts/{alert_uuid}: uuid
     /v2/tags/{tag_id}: name
+    /v2/harness-runtime/triggers/{trigger_id}: trigger_id
+    /v2/sandboxes/templates/{template_id}: template_id
+    /v2/sandboxes/{sandbox_id}: sandbox_id
+    /v2/sandboxes/snapshots/{snapshot_id}: snapshot_id
   # A database's connection details answer its password and a URI that
   # holds it: never kept in the status, written to spec.writeSecretRef.
   readable:
@@ -754,6 +791,7 @@ overrides:
     /v2/gen-ai/workspaces/{workspace_uuid}/agents: [agent_uuids]
     /v2/byoip_prefixes/{byoip_prefix_uuid}: [advertise]
     /v2/droplets/{droplet_id}: [backups, ipv6]
+    /v2/sandboxes/templates/{template_id}: [base_template, source_oci_ref]
   writeOnly:
     /v2/droplets/{droplet_id}: [resize_disk]
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key]
@@ -761,6 +799,9 @@ overrides:
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
+    /v2/harness-runtime/configs/{config_id}: [manifest_yaml]
+    /v2/harness-runtime/triggers/{trigger_id}: [session_template, output.email, output.slack]
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: [expires_in]
   redact:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
     /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: [secret_key, created_by]
@@ -776,6 +817,8 @@ overrides:
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: [secret]
+    /v2/harness-runtime/triggers/{trigger_id}: [webhook_secret]
   secretOutputs:
     /v2/gen-ai/anthropic/keys/{api_key_uuid}: [api_key, created_by]
     /v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}: [secret_key, created_by]
@@ -827,3 +870,5 @@ overrides:
     - connection.uri
     - private_connection.password
     - private_connection.uri
+    /v2/functions/namespaces/{namespace_id}/keys/{key_id}: [secret]
+    /v2/harness-runtime/triggers/{trigger_id}: [webhook_secret]

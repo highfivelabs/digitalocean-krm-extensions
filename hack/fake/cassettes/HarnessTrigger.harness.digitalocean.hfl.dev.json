@@ -1,0 +1,88 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/harness-runtime/triggers",
+      "body": "{\"kind\":\"webhook\",\"name\":\"nightly-deploy-check\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"nightly-deploy-check\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"nightly-deploy-check\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"nightly-deploy-check\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "body": "{\"name\":\"changed-name\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"changed-name\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"changed-name\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"hfl-live-drift\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"hfl-live-drift\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "body": "{\"name\":\"changed-name\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"changed-name\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"trigger\":{\"agent_kind\":\"AGENT_KIND_UNSPECIFIED\",\"created_at\":\"2026-07-27T12:00:00Z\",\"kind\":\"webhook\",\"name\":\"changed-name\",\"output\":{\"mode\":\"email\"},\"prompt_template\":\"Review the latest push and summarize risks.\",\"session_mode\":\"fresh\",\"trigger_id\":270000074,\"updated_at\":\"2026-07-27T12:00:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/harness-runtime/triggers/270000074",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

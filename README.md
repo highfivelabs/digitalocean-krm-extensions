@@ -132,6 +132,18 @@ schedule: delete the object and create it again. The same goes for an
 UUID. An `AgentEvaluationTestCase` cannot be deleted through the API, so
 deleting the object leaves the test case in the account.
 
+`HarnessTrigger` starts an agent session on a webhook or a schedule. A
+webhook's signing secret is answered once, at create: set
+`spec.writeSecretRef.name` first. `FunctionNamespaceAccessKey` keeps its
+`secret` the same way. Give a trigger's Slack URL, a `HarnessConfig`'s
+manifest when it declares secret values, and a `Sandbox`'s `env_vars` through
+`spec.secretRefs`. A `HarnessConfig`, `Sandbox` and `SandboxSnapshot` cannot be
+changed: make a new object.
+
+`InsightsResourceSignals` turns DigitalOcean's metrics, logs and traces on or
+off for one resource, named by its URN. Deleting the object leaves them as
+they are.
+
 ## Install
 
 ```sh
