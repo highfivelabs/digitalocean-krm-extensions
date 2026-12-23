@@ -768,31 +768,37 @@ kinds:
     - size
     - num_nodes
     - storage_size_mib
+    - resize_in_place
     calls:
     - method: PUT
       path: /v2/databases/{database_cluster_uuid}/resize
       when:
         status: online
+        spec.resize_in_place: "true"
       request:
         size: "{size}"
         num_nodes: "{num_nodes}"
         storage_size_mib: "{storage_size_mib}"
   - fields:
     - version
+    - upgrade_in_place
     calls:
     - method: PUT
       path: /v2/databases/{database_cluster_uuid}/upgrade
       when:
         status: online
+        spec.upgrade_in_place: "true"
       request:
         version: "{version}"
   - fields:
     - region
+    - migrate_in_place
     calls:
     - method: PUT
       path: /v2/databases/{database_cluster_uuid}/migrate
       when:
         status: online
+        spec.migrate_in_place: "true"
       request:
         region: "{region}"
   id:
@@ -801,6 +807,9 @@ kinds:
   writeOnly:
   - autoscale
   - backup_restore
+  - migrate_in_place
+  - resize_in_place
+  - upgrade_in_place
   settle:
     field: status
     ready:
@@ -1321,6 +1330,7 @@ kinds:
   actions:
   - fields:
     - backups
+    - change_features_in_place
     calls:
     - method: POST
       path: /v2/droplets/{droplet_id}/actions
@@ -1329,6 +1339,7 @@ kinds:
         backup_policy: "{backup_policy}"
       when:
         spec.backups: "true"
+        spec.change_features_in_place: "true"
       await:
         id: action/id
         path: /v2/actions/{id}
@@ -1343,6 +1354,7 @@ kinds:
         type: disable_backups
       when:
         spec.backups: "false"
+        spec.change_features_in_place: "true"
       await:
         id: action/id
         path: /v2/actions/{id}
@@ -1360,6 +1372,7 @@ kinds:
         type: enable_ipv6
       when:
         spec.ipv6: "true"
+        spec.change_features_in_place: "true"
       await:
         id: action/id
         path: /v2/actions/{id}
@@ -1435,6 +1448,7 @@ kinds:
     from: id
   writeOnly:
   - backup_policy
+  - change_features_in_place
   - monitoring
   - private_networking
   - public_networking
@@ -1588,6 +1602,36 @@ kinds:
   create:
     method: POST
     path: /v2/kubernetes/clusters
+    request:
+      name: "{name}"
+      region: "{region}"
+      version: "{version}"
+      cluster_subnet: "{cluster_subnet}"
+      service_subnet: "{service_subnet}"
+      vpc_uuid: "{vpc_uuid}"
+      worker_subnet_uuid: "{worker_subnet_uuid}"
+      tags: "{tags}"
+      node_pools: "{node_pools}"
+      maintenance_policy: "{maintenance_policy}"
+      auto_upgrade: "{auto_upgrade}"
+      isolated_workers: "{isolated_workers}"
+      gpu_operator_ready: "{gpu_operator_ready}"
+      surge_upgrade: "{surge_upgrade}"
+      ha: "{ha}"
+      control_plane_firewall: "{control_plane_firewall}"
+      cluster_autoscaler_configuration: "{cluster_autoscaler_configuration}"
+      sso: "{sso}"
+      routing_agent: "{routing_agent}"
+      p2p_oci_registry_plugin: "{p2p_oci_registry_plugin}"
+      nfs_csi_plugin: "{nfs_csi_plugin}"
+      amd_gpu_device_plugin: "{amd_gpu_device_plugin}"
+      amd_gpu_device_metrics_exporter_plugin: "{amd_gpu_device_metrics_exporter_plugin}"
+      nvidia_gpu_device_plugin: "{nvidia_gpu_device_plugin}"
+      nvidia_gpu_dra_driver: "{nvidia_gpu_dra_driver}"
+      amd_gpu_dra_driver: "{amd_gpu_dra_driver}"
+      rdma_shared_dev_plugin: "{rdma_shared_dev_plugin}"
+      coredns_autoscaler: "{coredns_autoscaler}"
+      insights: "{insights}"
   read:
     method: GET
     path: /v2/kubernetes/clusters/{cluster_id}
@@ -1600,11 +1644,13 @@ kinds:
   actions:
   - fields:
     - version
+    - upgrade_in_place
     calls:
     - method: POST
       path: /v2/kubernetes/clusters/{cluster_id}/upgrade
       when:
         status.state: running
+        spec.upgrade_in_place: "true"
       request:
         version: "{version}"
   id:
@@ -1612,6 +1658,7 @@ kinds:
     from: id
   writeOnly:
   - insights
+  - upgrade_in_place
   settle:
     field: status.state
     ready:
@@ -1870,6 +1917,12 @@ kinds:
   create:
     method: POST
     path: /v2/nfs
+    request:
+      name: "{name}"
+      size_gib: "{size_gib}"
+      region: "{region}"
+      vpc_ids: "{vpc_ids}"
+      performance_tier: "{performance_tier}"
   read:
     method: GET
     path: /v2/nfs/{nfs_id}
@@ -1879,11 +1932,13 @@ kinds:
   actions:
   - fields:
     - size_gib
+    - resize_in_place
     calls:
     - method: POST
       path: /v2/nfs/{nfs_id}/actions
       when:
         status: ACTIVE
+        spec.resize_in_place: "true"
       request:
         type: resize
         region: "{region}"
@@ -1896,6 +1951,7 @@ kinds:
       path: /v2/nfs/{nfs_id}/actions
       when:
         status: ACTIVE
+        spec.resize_in_place: "true"
       request:
         type: switch_performance_tier
         region: "{region}"
@@ -1904,6 +1960,8 @@ kinds:
   id:
     param: nfs_id
     from: id
+  writeOnly:
+  - resize_in_place
   settle:
     field: status
     ready:
@@ -2296,17 +2354,21 @@ kinds:
         project_id: "{project_id}"
   - fields:
     - size
+    - resize_in_place
     calls:
     - method: POST
       path: /v2/vector-databases/{id}/resize
       when:
         status: active
+        spec.resize_in_place: "true"
       request:
         id: "{id}"
         size: "{size}"
   id:
     param: id
     from: id
+  writeOnly:
+  - resize_in_place
   createOnly:
   - name
   - region
@@ -3933,6 +3995,13 @@ kinds:
   create:
     method: POST
     path: /v2/add-ons/saas
+    request:
+      app_slug: "{app_slug}"
+      plan_slug: "{plan_slug}"
+      name: "{name}"
+      metadata: "{metadata}"
+      linked_droplet_id: "{linked_droplet_id}"
+      fleet_uuid: "{fleet_uuid}"
   read:
     method: GET
     path: /v2/add-ons/saas/{resource_uuid}
@@ -3945,17 +4014,20 @@ kinds:
   actions:
   - fields:
     - plan_slug
+    - change_plan_in_place
     calls:
     - method: PATCH
       path: /v2/add-ons/saas/{resource_uuid}/plan
       when:
         state: provisioned
+        spec.change_plan_in_place: "true"
       request:
         plan_slug: "{plan_slug}"
   id:
     param: resource_uuid
     from: uuid
   writeOnly:
+  - change_plan_in_place
   - fleet_uuid
   - linked_droplet_id
   - metadata

@@ -47,6 +47,8 @@ func TestDatabaseClusterUpgradesThenMigrates(t *testing.T) {
 	if writes, ready, message := h.sync(); len(writes) != 0 || ready != "True" {
 		t.Fatalf("created cluster: writes %v, Ready=%s (%s)", writes, ready, message)
 	}
+	h.set(true, "upgrade_in_place")
+	h.set(true, "migrate_in_place")
 	h.set("17", "version")
 	h.set("sfo3", "region")
 	var writes []string

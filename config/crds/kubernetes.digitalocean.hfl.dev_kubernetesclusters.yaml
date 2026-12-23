@@ -246,6 +246,8 @@ spec:
                 properties:
                   logs:
                     type: boolean
+              upgrade_in_place:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -155,7 +155,19 @@ overrides:
         required: true
     /v2/droplets/{droplet_id}:
       resize_disk: {type: boolean}
+      change_features_in_place: {type: boolean}
+    # Not the API's: an object sets one to let the manager resize or upgrade
+    # what is already running (in_place.go).
+    /v2/databases/{database_cluster_uuid}:
+      resize_in_place: {type: boolean}
+      upgrade_in_place: {type: boolean}
+      migrate_in_place: {type: boolean}
+    /v2/nfs/{nfs_id}:
+      resize_in_place: {type: boolean}
+    /v2/kubernetes/clusters/{cluster_id}:
+      upgrade_in_place: {type: boolean}
     /v2/vector-databases/{id}:
+      resize_in_place: {type: boolean}
       config:
         $ref: "#/components/schemas/vector_databases.definitions.vectordbVectorDBConfig"
     # Settings only the agent's update takes. The create leaves them out, and
@@ -198,6 +210,7 @@ overrides:
       name: {type: string, required: true, example: example-scenarios}
     /v2/add-ons/saas/{resource_uuid}:
       metadata: {type: array, items: {type: string}, required: true, example: []}
+      change_plan_in_place: {type: boolean}
     /v2/harness-runtime/templates/{template_id}:
       name: {type: string, required: true, example: example-template}
       base_template: {type: string, required: true, example: sandbox}
@@ -468,15 +481,18 @@ overrides:
   # actions return operation IDs. A droplet resize powers an active droplet
   # off and on again. Resizing the disk requires an explicit preference.
   omitOnCreate:
-    /v2/vector-databases/{id}: [config]
+    /v2/vector-databases/{id}: [config, resize_in_place]
+    /v2/nfs/{nfs_id}: [resize_in_place]
+    /v2/add-ons/saas/{resource_uuid}: [change_plan_in_place]
     /v2/gen-ai/agents/{uuid}: [agent_log_insights_enabled, allowed_domains, conversation_logs_enabled, k, max_tokens, provide_citations, retrieval_method, temperature, top_p, visibility]
     /v2/gen-ai/custom_models/{uuid}: [input_modalities, output_modalities, license, parameters]
-    /v2/droplets/{droplet_id}: [resize_disk]
-    /v2/databases/{database_cluster_uuid}: [maintenance_window]
+    /v2/droplets/{droplet_id}: [resize_disk, change_features_in_place]
     /v2/vpcs/{vpc_id}: [default]
     /v2/projects/{project_id}: [is_default]
     /v2/byoip_prefixes/{byoip_prefix_uuid}: [advertise]
     /v2/harness-runtime/triggers/{trigger_id}: [status]
+    /v2/databases/{database_cluster_uuid}: [maintenance_window, resize_in_place, upgrade_in_place, migrate_in_place]
+    /v2/kubernetes/clusters/{cluster_id}: [upgrade_in_place]
   actions:
     /v2/vector-databases/{id}:
     - fields: [tags]
@@ -491,11 +507,11 @@ overrides:
         path: /v2/vector-databases/{id}
         when: {status: active}
         request: {id: "{id}", config: "{config}", project_id: "{project_id}"}
-    - fields: [size]
+    - fields: [size, resize_in_place]
       calls:
       - method: POST
         path: /v2/vector-databases/{id}/resize
-        when: {status: active}
+        when: {status: active, spec.resize_in_place: "true"}
         request: {id: "{id}", size: "{size}"}
     /v2/gen-ai/agents/{uuid}:
     - fields: [visibility]
@@ -511,47 +527,47 @@ overrides:
         path: /v2/databases/{database_cluster_uuid}/maintenance
         when: {status: online}
         request: {day: "{maintenance_window.day}", hour: "{maintenance_window.hour}"}
-    - fields: [size, num_nodes, storage_size_mib]
+    - fields: [size, num_nodes, storage_size_mib, resize_in_place]
       calls:
       - method: PUT
         path: /v2/databases/{database_cluster_uuid}/resize
         # The 202 has no body. While the cluster is resizing, let the
         # settle check poll its status without sending another resize.
-        when: {status: online}
+        when: {status: online, spec.resize_in_place: "true"}
         request: {size: "{size}", num_nodes: "{num_nodes}", storage_size_mib: "{storage_size_mib}"}
     # Neither can be taken back: an upgrade has no downgrade, and a
     # migration moves the data. They come last, once a resize is done.
-    - fields: [version]
+    - fields: [version, upgrade_in_place]
       calls:
       - method: PUT
         path: /v2/databases/{database_cluster_uuid}/upgrade
-        when: {status: online}
+        when: {status: online, spec.upgrade_in_place: "true"}
         request: {version: "{version}"}
-    - fields: [region]
+    - fields: [region, migrate_in_place]
       calls:
       - method: PUT
         path: /v2/databases/{database_cluster_uuid}/migrate
-        when: {status: online}
+        when: {status: online, spec.migrate_in_place: "true"}
         request: {region: "{region}"}
     /v2/droplets/{droplet_id}:
-    - fields: [backups]
+    - fields: [backups, change_features_in_place]
       calls:
       - method: POST
         path: /v2/droplets/{droplet_id}/actions
         request: {type: enable_backups, backup_policy: "{backup_policy}"}
-        when: {spec.backups: "true"}
+        when: {spec.backups: "true", spec.change_features_in_place: "true"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
       - method: POST
         path: /v2/droplets/{droplet_id}/actions
         body: {type: disable_backups}
-        when: {spec.backups: "false"}
+        when: {spec.backups: "false", spec.change_features_in_place: "true"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
     - fields: [ipv6]
       calls:
       - method: POST
         path: /v2/droplets/{droplet_id}/actions
         body: {type: enable_ipv6}
-        when: {spec.ipv6: "true"}
+        when: {spec.ipv6: "true", spec.change_features_in_place: "true"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
     - fields: [name]
       calls:
@@ -583,33 +599,33 @@ overrides:
         request: {type: resize, size_gigabytes: "{size_gigabytes}", region: "{region}"}
         await: {id: action/id, path: "/v2/actions/{id}", status: action/status, done: [completed], failed: [errored]}
     /v2/kubernetes/clusters/{cluster_id}:
-    - fields: [version]
+    - fields: [version, upgrade_in_place]
       calls:
       - method: POST
         path: /v2/kubernetes/clusters/{cluster_id}/upgrade
         # An accepted upgrade returns no operation ID. The cluster read
         # reports its state, and another upgrade is allowed once running.
-        when: {status.state: running}
+        when: {status.state: running, spec.upgrade_in_place: "true"}
         request: {version: "{version}"}
     /v2/add-ons/saas/{resource_uuid}:
-    - fields: [plan_slug]
+    - fields: [plan_slug, change_plan_in_place]
       calls:
       - method: PATCH
         path: /v2/add-ons/saas/{resource_uuid}/plan
-        when: {state: provisioned}
+        when: {state: provisioned, spec.change_plan_in_place: "true"}
         request: {plan_slug: "{plan_slug}"}
     /v2/nfs/{nfs_id}:
-    - fields: [size_gib]
+    - fields: [size_gib, resize_in_place]
       calls:
       - method: POST
         path: /v2/nfs/{nfs_id}/actions
-        when: {status: ACTIVE}
+        when: {status: ACTIVE, spec.resize_in_place: "true"}
         request: {type: resize, region: "{region}", params: {size_gib: "{size_gib}"}}
     - fields: [performance_tier]
       calls:
       - method: POST
         path: /v2/nfs/{nfs_id}/actions
-        when: {status: ACTIVE}
+        when: {status: ACTIVE, spec.resize_in_place: "true"}
         request: {type: switch_performance_tier, region: "{region}", params: {performance_tier: "{performance_tier}"}}
   # Made (or changed) after the call answers: Ready only once a read's
   # status is one of ready (a droplet's create answers status new, and it is

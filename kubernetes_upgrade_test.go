@@ -65,7 +65,7 @@ func TestKubernetesClusterUpgrade(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			params := map[string]string{kind.ID.Param: tt.id}
-			want := map[string]any{"version": tt.version, "name": "example-cluster"}
+			want := map[string]any{"version": tt.version, "name": "example-cluster", "upgrade_in_place": true}
 			for _, hook := range Hooks[kind.Kind] {
 				if err := hook(t.Context(), api, kind, params, want); err != nil {
 					t.Fatal(err)

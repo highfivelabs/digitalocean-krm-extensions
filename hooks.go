@@ -24,8 +24,9 @@ var kubernetesMinorVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+$`)
 var Hooks = map[string][]reconciler.Hook{
 	"AgentAnthropicApiKey":             {redactManagedAPIErrors},
 	"AgentApiKey":                      {redactManagedAPIErrors},
-	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors},
-	"Nfs":                              {oneChangeAtATime(nfsChanges)},
+	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors, changeInPlaceOnlyIf(optIns{"plan_slug": "change_plan_in_place"})},
+	"VectorDatabase":                   {changeInPlaceOnlyIf(optIns{"size": "resize_in_place"})},
+	"Nfs":                              {changeInPlaceOnlyIf(optIns{"size_gib": "resize_in_place", "performance_tier": "resize_in_place"}), oneChangeAtATime(nfsChanges)},
 	"HarnessConfig":                    {redactManagedAPIErrors},
 	"HarnessTrigger":                   {projectTriggerSecret, redactManagedAPIErrors},
 	"SandboxTemplate":                  {projectHarnessTemplateBuild},
@@ -42,15 +43,18 @@ var Hooks = map[string][]reconciler.Hook{
 	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},
 	"MonitoringSinkDestination":        {redactManagedAPIErrors},
 	"SecuritySecret":                   {prepareSecuritySecret},
-	"Droplet":                          {projectDropletFeatures},
+	"Droplet":                          {projectDropletFeatures, changeInPlaceOnlyIf(optIns{"backups": "change_features_in_place", "ipv6": "change_features_in_place"})},
 	"ContainerRegistrySubscription":    {projectRegistryTier},
 	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
 	"InsightsDashboard":                {normalizeInsightsDashboard},
 	"DatabaseMetricsCredentials":       {protectDatabaseMetricsCredentials},
 	"DatabaseAdvancedMysqlConfig":      {advancedDatabaseChanges("mysql_parameters")},
 	"DatabaseAdvancedPostgresqlConfig": {advancedDatabaseChanges("pg_parameters")},
-	"KubernetesCluster":                {resolveKubernetesVersionAlias},
-	"DatabaseCluster":                  {keepGrownDatabaseStorage, oneChangeAtATime(databaseChanges), projectMaintenanceHour},
+	"KubernetesCluster":                {resolveKubernetesVersionAlias, changeInPlaceOnlyIf(optIns{"version": "upgrade_in_place"})},
+	"DatabaseCluster": {keepGrownDatabaseStorage, changeInPlaceOnlyIf(optIns{
+		"size": "resize_in_place", "num_nodes": "resize_in_place", "storage_size_mib": "resize_in_place",
+		"version": "upgrade_in_place", "region": "migrate_in_place",
+	}), oneChangeAtATime(databaseChanges), projectMaintenanceHour},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a

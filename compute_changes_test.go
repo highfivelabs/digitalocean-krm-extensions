@@ -60,6 +60,7 @@ func TestDropletBackupsAndIPv6InPlace(t *testing.T) {
 	if writes := settled(t, h); len(writes) != 1 {
 		t.Fatalf("create: %q", writes)
 	}
+	h.set(true, "change_features_in_place")
 	h.set(true, "backups")
 	h.set(true, "ipv6")
 	h.set(map[string]any{"plan": "daily"}, "backup_policy")
@@ -101,6 +102,7 @@ func TestNfsResizesAndChangesTierInPlace(t *testing.T) {
 		return map[string]any{"share": share}
 	})
 	settled(t, h)
+	h.set(true, "resize_in_place")
 	h.set(int64(100), "size_gib")
 	h.set("high", "performance_tier")
 	want := []string{

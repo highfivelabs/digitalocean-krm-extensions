@@ -165,24 +165,32 @@ DigitalOcean cannot shrink a resized Droplet disk. A new Droplet can name its
 initial volumes in `spec.volumes`. Manage later attachments with
 `VolumeAttachment`.
 
-A `DatabaseCluster` is changed in place: `spec.size`, `spec.num_nodes` and
-`spec.storage_size_mib` resize it, and `spec.maintenance_window` moves its
-maintenance. The manager applies these to existing objects, so before
-upgrading it, make sure each manifest matches the running cluster: a size or
-node count changed outside Kubernetes is set back to the manifest's.
+To resize a running `DatabaseCluster` when `spec.size`, `spec.num_nodes` or
+`spec.storage_size_mib` differs from it, set `spec.resize_in_place: true`.
+Without it the difference is reported as an error and nothing changes. While
+it is set, a size or node count changed outside Kubernetes is set back to the
+manifest's. `spec.maintenance_window` moves the cluster's maintenance and
+needs no opt-in.
 `spec.storage_size_mib` is a minimum for an existing cluster: storage that
 autoscaling or a person has grown is never resized down.
 
 `spec.version` upgrades a cluster to another major version of its engine, and
-`spec.region` migrates it to another region. An upgrade cannot be undone, and
-DigitalOcean refuses a lower version. Both also apply to existing objects:
-before upgrading the manager, check that each manifest's version and region
-are the running cluster's, or a change you intend.
-These also change in place: a `Droplet`'s `spec.backups` and `spec.ipv6`, an
-`Nfs` share's `spec.size_gib` and `spec.performance_tier`, a
-`VectorDatabase`'s `spec.size` and an `AddonSaasResource`'s
-`spec.plan_slug`. They apply to existing objects as well, and most change
-what DigitalOcean bills. DigitalOcean cannot turn a Droplet's IPv6 off again.
+`spec.region` migrates it to another region. They need
+`spec.upgrade_in_place: true` and `spec.migrate_in_place: true`. An upgrade
+cannot be undone, and DigitalOcean refuses a lower version.
+
+These also change in place, each with its own opt-in, because most change
+what DigitalOcean bills. Without the opt-in the difference is reported as an
+error, and the object's other changes wait.
+
+| Kind | Fields | Opt-in |
+| --- | --- | --- |
+| `Droplet` | `backups`, `ipv6` | `change_features_in_place` |
+| `Nfs` | `size_gib`, `performance_tier` | `resize_in_place` |
+| `VectorDatabase` | `size` | `resize_in_place` |
+| `AddonSaasResource` | `plan_slug` | `change_plan_in_place` |
+
+DigitalOcean cannot turn a Droplet's IPv6 off again.
 `spec.backup_policy` is sent when backups are turned on. A later change to it
 alone is reported as an error: turn backups off and on again to apply it.
 
@@ -193,17 +201,20 @@ A `VectorDatabase` can declare Weaviate settings in `spec.config`. The
 manager applies them once the database is active. Changes to `spec.tags`
 use the separate tags endpoint.
 
-To upgrade a `KubernetesCluster` in place, set `spec.version` to an exact
-version slug from DigitalOcean's available upgrades for that cluster.
+To upgrade a `KubernetesCluster` in place, set `spec.upgrade_in_place: true`
+and set `spec.version` to an exact version slug from DigitalOcean's available
+upgrades for that cluster. The upgrade cannot be undone. Without the opt-in, a
+version that differs is reported as an error and no upgrade starts.
 Aliases such as `latest` and `1.36` select a version at creation time.
 An alias for a different minor version than the running one is reported as
 an error.
-The upgrade cannot be undone, and it also applies to existing objects: before
-upgrading the manager, check that every exact `spec.version` is either the
-running version or an upgrade you intend. Changed `VectorDatabase` settings
-and tags, and database maintenance windows, are applied the same way.
 When DigitalOcean upgrades a cluster automatically, update any pinned
-version in its manifest to match.
+version in its manifest to match: until then the object reports the
+difference, and its other changes wait.
+
+Upgrading the manager never makes one of these opt-in changes by itself. It
+does apply a changed database maintenance window, and changed
+`VectorDatabase` settings, tags and project, to existing objects.
 
 A VPC and a Droplet in it:
 

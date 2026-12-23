@@ -119,7 +119,7 @@ func TestDatabaseClusterResizeAndMaintenanceSettle(t *testing.T) {
 	mapper.Add(kind.GVK(), meta.RESTScopeNamespace)
 	mapper.Add(kinds.ConnectionGVK(), meta.RESTScopeNamespace)
 	db := &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
-		"size": oldSize, "num_nodes": int64(1),
+		"size": oldSize, "num_nodes": int64(1), "resize_in_place": true,
 		"maintenance_window": map[string]any{"day": "tuesday", "hour": "14:00"},
 	}}}
 	db.SetGroupVersionKind(kind.GVK())
