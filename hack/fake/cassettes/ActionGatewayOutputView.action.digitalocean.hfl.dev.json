@@ -1,0 +1,36 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "k8sVersion": "rehearsal-k8sVersion"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v2/action-gateway/output-views",
+      "body": "{\"fields\":[\"name\"],\"name\":\"titles-and-urls\",\"tool\":\"example_read\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"view\":{\"audit\":{},\"fields\":[\"name\"],\"kind\":\"OUTPUT_VIEW_KIND_PROJECTION\",\"name\":\"titles-and-urls\",\"output_schema\":{},\"team_id\":\"{{redacted}}\",\"tool\":\"example_read\",\"version\":\"v1\",\"view_id\":270000060}}"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/action-gateway/output-views/270000060",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"view\":{\"audit\":{},\"fields\":[\"name\"],\"kind\":\"OUTPUT_VIEW_KIND_PROJECTION\",\"name\":\"titles-and-urls\",\"output_schema\":{},\"team_id\":\"{{redacted}}\",\"tool\":\"example_read\",\"version\":\"v1\",\"view_id\":270000060}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/action-gateway/output-views/270000060",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v2/action-gateway/output-views/270000060",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

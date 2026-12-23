@@ -5,12 +5,18 @@ resources:
 - action.digitalocean.hfl.dev_actiongatewayconnections.yaml
 - action.digitalocean.hfl.dev_actiongatewayendpoints.yaml
 - action.digitalocean.hfl.dev_actiongatewaymcpservers.yaml
+- action.digitalocean.hfl.dev_actiongatewaymcpservertoolpolicies.yaml
+- action.digitalocean.hfl.dev_actiongatewayoutputviews.yaml
 - action.digitalocean.hfl.dev_actiongatewayprovidercredentials.yaml
 - action.digitalocean.hfl.dev_actiongatewaytoolbelts.yaml
+- addon.digitalocean.hfl.dev_addonsaasresources.yaml
 - agent.digitalocean.hfl.dev_agentfunctions.yaml
 - agent.digitalocean.hfl.dev_agentknowledgebaseattachments.yaml
+- agent.digitalocean.hfl.dev_agentmodelrouters.yaml
 - agent.digitalocean.hfl.dev_agentroutes.yaml
 - agent.digitalocean.hfl.dev_agents.yaml
+- agent.digitalocean.hfl.dev_agentscenariosets.yaml
+- agent.digitalocean.hfl.dev_agentworkspaces.yaml
 - app.digitalocean.hfl.dev_apps.yaml
 - byoip.digitalocean.hfl.dev_byoipprefixes.yaml
 - cdn.digitalocean.hfl.dev_cdns.yaml
@@ -31,6 +37,7 @@ resources:
 - database.digitalocean.hfl.dev_databasekafkatopics.yaml
 - database.digitalocean.hfl.dev_databaselogsinkopensearches.yaml
 - database.digitalocean.hfl.dev_databaselogsinkrsyslogs.yaml
+- database.digitalocean.hfl.dev_databasemetricscredentialses.yaml
 - database.digitalocean.hfl.dev_databaseonlinemigrations.yaml
 - database.digitalocean.hfl.dev_databasereplicas.yaml
 - database.digitalocean.hfl.dev_databaseusers.yaml
@@ -45,8 +52,13 @@ resources:
 - floating.digitalocean.hfl.dev_floatingips.yaml
 - function.digitalocean.hfl.dev_functionnamespaces.yaml
 - function.digitalocean.hfl.dev_functiontriggers.yaml
+- harness.digitalocean.hfl.dev_harnesscheckpoints.yaml
+- harness.digitalocean.hfl.dev_harnesstemplates.yaml
+- harness.digitalocean.hfl.dev_harnessworkspaces.yaml
 - insights.digitalocean.hfl.dev_insightsalertrules.yaml
 - insights.digitalocean.hfl.dev_insightsdashboards.yaml
+- insights.digitalocean.hfl.dev_insightslogexportdestinations.yaml
+- insights.digitalocean.hfl.dev_insightsnotificationchannels.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebasedatasources.yaml
 - knowledge.digitalocean.hfl.dev_knowledgebases.yaml
 - kubernetes.digitalocean.hfl.dev_kubernetesclusters.yaml
@@ -56,6 +68,7 @@ resources:
 - microvm.digitalocean.hfl.dev_microvmingresses.yaml
 - microvm.digitalocean.hfl.dev_microvms.yaml
 - monitor.digitalocean.hfl.dev_monitoralerts.yaml
+- monitoring.digitalocean.hfl.dev_monitoringsinkdestinations.yaml
 - nfs.digitalocean.hfl.dev_nfsaccesspoints.yaml
 - nfs.digitalocean.hfl.dev_nfsattachments.yaml
 - nfs.digitalocean.hfl.dev_nfses.yaml
@@ -70,6 +83,7 @@ resources:
 - reserved.digitalocean.hfl.dev_reservedips.yaml
 - reserved.digitalocean.hfl.dev_reservedipv6assignments.yaml
 - reserved.digitalocean.hfl.dev_reservedipv6s.yaml
+- security.digitalocean.hfl.dev_securitysecrets.yaml
 - spaces.digitalocean.hfl.dev_spaceskeys.yaml
 - ssh.digitalocean.hfl.dev_sshkeys.yaml
 - tag.digitalocean.hfl.dev_tags.yaml

@@ -1,0 +1,44 @@
+{
+  "summary": "Provision DigitalOcean SaaS add-ons and manage their names from Kubernetes.",
+  "primer": {
+    "question": "How can an operator provision and track an add-on without putting vendor-specific metadata or sign-on URLs in status?",
+    "use_cases": [
+      {
+        "name": "Provision an add-on",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "AddonSaasResource",
+          "Secret"
+        ],
+        "decided": [
+          "A manifest selects an app and an initial plan. App-specific creation metadata comes from a Secret or an explicit empty list."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use the vendor's provision, rename, and deprovision operations",
+      "rationale": "The ordinary update endpoint changes the name. App, plan, metadata, and linking options are create-only for this kind. The manager waits for the provider to report provisioned and keeps metadata and the sign-on URL out of status.",
+      "example": "An operator provisions an add-on with its required metadata from a Kubernetes Secret and later edits the name without reprovisioning it.",
+      "eli5": "Kubernetes can set up the add-on and change its label. Configuration values stay in a Secret.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Provision an add-on with vendor metadata",
+          "code": "apiVersion: addon.digitalocean.hfl.dev/v1alpha1\nkind: AddonSaasResource\nmetadata:\n  name: example-addon\nspec:\n  name: example-addon\n  app_slug: example-app\n  plan_slug: example-plan\n  secretRefs:\n    metadata:\n      name: example-addon-input\n      key: metadata.json"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The chosen plan may incur charges when applied. The operator selects the plan explicitly.",
+    "Removing the object requests deprovisioning unless the existing abandon annotation is set.",
+    "The manager gains RBAC for this kind and uses its existing Secret reference permissions."
+  ],
+  "questions": []
+}

@@ -1,0 +1,49 @@
+{
+  "summary": "Manage the OpenSearch destination used by DigitalOcean Kubernetes log sinks.",
+  "primer": {
+    "question": "How can a Kubernetes operator manage an OpenSearch log destination from a manifest?",
+    "use_cases": [
+      {
+        "name": "Set up a destination for cluster events",
+        "teams": [
+          "Kubernetes operators"
+        ],
+        "resources": [
+          "MonitoringSinkDestination",
+          "Secret"
+        ],
+        "decided": [
+          "A destination owns OpenSearch connection settings. DigitalOcean log sinks refer to it by ID."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Follow the destination CRUD operations",
+      "rationale": "The OpenAPI item path updates by POST and answers with no body. Reconciliation reads back the resulting destination and keeps its ID available in status for log sinks.",
+      "example": "An operator changes the index name. The manager posts to the existing destination and reads it back after the update.",
+      "eli5": "The destination is the address DigitalOcean uses for Kubernetes event logs. Changing it updates the same address record."
+    },
+    {
+      "title": "Supply any OpenSearch credentials through Secret references",
+      "rationale": "The pinned schema accepts username and password. The kind gets both values from Secrets, treats them as write-only, redacts them from status, and filters API error bodies during managed reconciliation.",
+      "example": "A destination uses the username and password from one Kubernetes Secret. The resource manifest carries only the two key references.",
+      "eli5": "Kubernetes uses the credentials from a Secret when establishing the destination so other object fields can stay public within Kubernetes.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Set up an OpenSearch destination",
+          "code": "apiVersion: monitoring.digitalocean.hfl.dev/v1alpha1\nkind: MonitoringSinkDestination\nmetadata:\n  name: kubernetes-event-logs\nspec:\n  name: kubernetes-event-logs\n  type: opensearch_dbaas\n  config:\n    endpoint: logs.example.com\n    cluster_uuid: 00000000-0000-4000-8000-000000000001\n    index_name: kubernetes-events\n  secretRefs:\n    config.credentials.username:\n      name: opensearch-input\n      key: username\n    config.credentials.password:\n      name: opensearch-input\n      key: password"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The manager gains RBAC for this kind and uses its existing permission for same-namespace Secret references.",
+    "Any DigitalOcean sinks using the destination pick up changes to it."
+  ],
+  "questions": []
+}
