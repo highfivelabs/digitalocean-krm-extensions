@@ -719,11 +719,13 @@ kinds:
     - size
     - num_nodes
     - storage_size_mib
+    - resize_in_place
     calls:
     - method: PUT
       path: /v2/databases/{database_cluster_uuid}/resize
       when:
         status: online
+        spec.resize_in_place: "true"
       request:
         size: "{size}"
         num_nodes: "{num_nodes}"
@@ -734,6 +736,7 @@ kinds:
   writeOnly:
   - autoscale
   - backup_restore
+  - resize_in_place
   settle:
     field: status
     ready:
@@ -1474,6 +1477,36 @@ kinds:
   create:
     method: POST
     path: /v2/kubernetes/clusters
+    request:
+      name: "{name}"
+      region: "{region}"
+      version: "{version}"
+      cluster_subnet: "{cluster_subnet}"
+      service_subnet: "{service_subnet}"
+      vpc_uuid: "{vpc_uuid}"
+      worker_subnet_uuid: "{worker_subnet_uuid}"
+      tags: "{tags}"
+      node_pools: "{node_pools}"
+      maintenance_policy: "{maintenance_policy}"
+      auto_upgrade: "{auto_upgrade}"
+      isolated_workers: "{isolated_workers}"
+      gpu_operator_ready: "{gpu_operator_ready}"
+      surge_upgrade: "{surge_upgrade}"
+      ha: "{ha}"
+      control_plane_firewall: "{control_plane_firewall}"
+      cluster_autoscaler_configuration: "{cluster_autoscaler_configuration}"
+      sso: "{sso}"
+      routing_agent: "{routing_agent}"
+      p2p_oci_registry_plugin: "{p2p_oci_registry_plugin}"
+      nfs_csi_plugin: "{nfs_csi_plugin}"
+      amd_gpu_device_plugin: "{amd_gpu_device_plugin}"
+      amd_gpu_device_metrics_exporter_plugin: "{amd_gpu_device_metrics_exporter_plugin}"
+      nvidia_gpu_device_plugin: "{nvidia_gpu_device_plugin}"
+      nvidia_gpu_dra_driver: "{nvidia_gpu_dra_driver}"
+      amd_gpu_dra_driver: "{amd_gpu_dra_driver}"
+      rdma_shared_dev_plugin: "{rdma_shared_dev_plugin}"
+      coredns_autoscaler: "{coredns_autoscaler}"
+      insights: "{insights}"
   read:
     method: GET
     path: /v2/kubernetes/clusters/{cluster_id}
@@ -1486,11 +1519,13 @@ kinds:
   actions:
   - fields:
     - version
+    - upgrade_in_place
     calls:
     - method: POST
       path: /v2/kubernetes/clusters/{cluster_id}/upgrade
       when:
         status.state: running
+        spec.upgrade_in_place: "true"
       request:
         version: "{version}"
   id:
@@ -1498,6 +1533,7 @@ kinds:
     from: id
   writeOnly:
   - insights
+  - upgrade_in_place
   settle:
     field: status.state
     ready:
