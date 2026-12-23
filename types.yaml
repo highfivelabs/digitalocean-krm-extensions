@@ -226,6 +226,8 @@ kinds:
   - open_ai_key_uuid
   - router_preset_slug
   - workspace_uuid
+  createOnly:
+  - workspace_uuid
   envelope: agent
   terraform:
   - digitalocean_agent_platform_agent
@@ -3260,4 +3262,449 @@ kinds:
     updated_at: '2026-11-20T09:30:00Z'
   redact:
   - headers
+  readiness: fake
+- kind: InsightsNotificationChannel
+  group: insights.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: insightsnotificationchannels
+  shape: crud
+  create:
+    method: POST
+    path: /v2/insights/notification-channels
+  read:
+    method: GET
+    path: /v2/insights/notification-channels/{id}
+  update:
+    method: PUT
+    path: /v2/insights/notification-channels/{id}
+  delete:
+    method: DELETE
+    path: /v2/insights/notification-channels/{id}
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - slack.webhook_url
+  - webhook.basic_auth.password
+  - webhook.bearer_token.token
+  - webhook.signature.secret
+  envelope: notification_channel
+  terraform: []
+  sample:
+    name: Platform alerts
+    email:
+      to: alerts@example.com
+  serverFields:
+    channel_type: CHANNEL_TYPE_EMAIL
+    created_at: '2026-09-03T10:15:00Z'
+    updated_at: '2026-09-03T10:15:00Z'
+    usage: {}
+  secretOutputs:
+  - slack.webhook_url
+  - webhook.basic_auth.password
+  - webhook.bearer_token.token
+  - webhook.headers
+  - webhook.signature.secret
+  - webhook.url
+  redact:
+  - slack.webhook_url
+  - webhook.basic_auth.password
+  - webhook.bearer_token.token
+  - webhook.headers
+  - webhook.signature.secret
+  - webhook.url
+  readiness: fake
+- kind: AgentWorkspace
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentworkspaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/workspaces
+  read:
+    method: GET
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/workspaces/{workspace_uuid}
+  id:
+    param: workspace_uuid
+    from: uuid
+  updateID: workspace_uuid
+  envelope: workspace
+  terraform: []
+  sample:
+    name: Example workspace
+  serverFields:
+    agents: []
+    created_at: '2023-01-01T00:00:00Z'
+    created_by: null
+    created_by_email: null
+    deleted_at: '2023-01-01T00:00:00Z'
+    evaluation_test_cases: []
+    updated_at: '2023-01-01T00:00:00Z'
+  secretOutputs:
+  - agents
+  - created_by
+  - created_by_email
+  - evaluation_test_cases
+  redact:
+  - agents
+  - created_by
+  - created_by_email
+  - evaluation_test_cases
+  readiness: fake
+- kind: AgentModelRouter
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentmodelrouters
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/models/routers
+  read:
+    method: GET
+    path: /v2/gen-ai/models/routers/{uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/models/routers/{uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/models/routers/{uuid}
+  id:
+    param: uuid
+    from: uuid
+  updateID: uuid
+  envelope: model_router
+  terraform: []
+  sample:
+    name: example-router
+    fallback_models:
+    - example-model
+  serverFields:
+    config: {}
+    created_at: '2023-01-01T00:00:00Z'
+    regions: []
+    updated_at: '2023-01-01T00:00:00Z'
+  readiness: fake
+- kind: ActionGatewayMcpServerToolPolicy
+  group: action.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: actiongatewaymcpservertoolpolicies
+  shape: settings
+  read:
+    method: GET
+    path: /v2/action-gateway/mcp-servers/{server_ref}/tools
+  update:
+    method: PUT
+    path: /v2/action-gateway/mcp-servers/{server_ref}/tools
+  params:
+  - name: server_ref
+    field: serverRef
+  writeOnly:
+  - user_id
+  compare:
+    enabledToolSlugs: unordered
+  terraform: []
+  sample:
+    serverRef: example-server-ref
+    enabledToolSlugs:
+    - example-server-ref_read
+  serverFields:
+    tools: []
+  readiness: fake
+- kind: ActionGatewayOutputView
+  group: action.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: actiongatewayoutputviews
+  shape: crud
+  create:
+    method: POST
+    path: /v2/action-gateway/output-views
+  read:
+    method: GET
+    path: /v2/action-gateway/output-views/{view_id}
+  delete:
+    method: DELETE
+    path: /v2/action-gateway/output-views/{view_id}
+  id:
+    param: view_id
+    from: view_id
+  envelope: view
+  terraform: []
+  sample:
+    name: titles-and-urls
+    fields:
+    - name
+    tool: example_read
+  serverFields:
+    audit: {}
+    kind: OUTPUT_VIEW_KIND_PROJECTION
+    output_schema: {}
+    team_id: '123456'
+    version: v1
+  secretOutputs:
+  - audit
+  - team_id
+  redact:
+  - audit
+  - team_id
+  readiness: fake
+- kind: HarnessWorkspace
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnessworkspaces
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/workspaces
+    headers:
+      Idempotency-Key: "{idempotency_key}"
+  read:
+    method: GET
+    path: /v2/harness-runtime/workspaces/{workspace_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/workspaces/{workspace_id}
+  params:
+  - name: idempotency_key
+    field: idempotency_key
+  id:
+    param: workspace_id
+    from: workspace_id
+  settle:
+    field: state
+    ready:
+    - AVAILABLE
+    - ATTACHED
+    failed:
+    - FAILED
+  envelope: workspace
+  terraform: []
+  sample:
+    idempotency_key: example-idempotency-key
+    size_limit_gib: 10
+    name: example-name
+  serverFields:
+    attached_session_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    bytes_used: 1073741824
+    created_at: '2026-10-27T11:00:00Z'
+    created_by: null
+    last_saved_at: '2026-10-27T12:00:00Z'
+    state: AVAILABLE
+    updated_at: '2026-10-27T11:00:00Z'
+    updated_by: null
+  secretOutputs:
+  - created_by
+  - updated_by
+  redact:
+  - created_by
+  - updated_by
+  readiness: fake
+- kind: HarnessTemplate
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnesstemplates
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/templates
+  read:
+    method: GET
+    path: /v2/harness-runtime/templates/{template_id}
+  update:
+    method: PUT
+    path: /v2/harness-runtime/templates/{template_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/templates/{template_id}
+  id:
+    param: template_id
+    from: template_id
+  createOnly:
+  - name
+  settle:
+    field: status
+    ready:
+    - TEMPLATE_STATUS_READY
+    failed:
+    - TEMPLATE_STATUS_FAILED
+  envelope: template
+  terraform: []
+  sample:
+    name: example-template
+    base_template: sandbox
+    source_oci_ref: registry.example.com/team/runtime:1.0
+  serverFields:
+    created_at: '2026-08-01T12:00:00Z'
+    spec: {}
+    status: TEMPLATE_STATUS_READY
+    updated_at: '2026-08-01T12:05:00Z'
+  readiness: fake
+- kind: AddonSaasResource
+  group: addon.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: addonsaasresources
+  shape: crud
+  create:
+    method: POST
+    path: /v2/add-ons/saas
+  read:
+    method: GET
+    path: /v2/add-ons/saas/{resource_uuid}
+  update:
+    method: PATCH
+    path: /v2/add-ons/saas/{resource_uuid}
+  delete:
+    method: DELETE
+    path: /v2/add-ons/saas/{resource_uuid}
+  id:
+    param: resource_uuid
+    from: uuid
+  writeOnly:
+  - fleet_uuid
+  - linked_droplet_id
+  - metadata
+  createOnly:
+  - app_slug
+  - fleet_uuid
+  - linked_droplet_id
+  - metadata
+  - plan_slug
+  settle:
+    field: state
+    ready:
+    - provisioned
+    failed:
+    - provisioning-failed
+    - deprovisioning-failed
+  envelope: resource
+  terraform: []
+  sample:
+    app_slug: example-app
+    metadata: []
+    name: my-resource-01
+    plan_slug: basic_plan
+  serverFields:
+    app_name: Example App
+    has_config: true
+    message: Resource is provisioned successfully.
+    plan_name: Basic Plan
+    plan_price_per_month: 10
+    sso_url: null
+    state: provisioned
+  secretOutputs:
+  - message
+  - sso_url
+  redact:
+  - message
+  - metadata
+  - sso_url
+  readiness: fake
+- kind: AgentScenarioSet
+  group: agent.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: agentscenariosets
+  shape: crud
+  create:
+    method: POST
+    path: /v2/gen-ai/scenario_sets
+  read:
+    method: GET
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  update:
+    method: PUT
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  delete:
+    method: DELETE
+    path: /v2/gen-ai/scenario_sets/{scenario_set_uuid}
+  id:
+    param: scenario_set_uuid
+    from: scenario_set_uuid
+  writeOnly:
+  - file_upload_scenario_set
+  - scenarios
+  createOnly:
+  - file_upload_scenario_set
+  - scenarios
+  settle:
+    field: status
+    ready:
+    - SCENARIO_SET_STATUS_READY
+    failed:
+    - SCENARIO_SET_STATUS_FAILED
+    - SCENARIO_SET_STATUS_CANCELLED
+  updateID: scenario_set_uuid
+  envelope: scenario_set
+  terraform: []
+  sample:
+    name: example-scenarios
+    scenarios:
+    - name: Example task
+      description: Ask for the status of a test deployment.
+  serverFields:
+    bucket_name: example name
+    bucket_region: example string
+    created_at: '2023-01-01T00:00:00Z'
+    deleted_at: '2023-01-01T00:00:00Z'
+    description: example string
+    failure_reason: example string
+    generator_model_uuid: 123e4567-e89b-12d3-a456-426614174000
+    library_scenario_uuid: 123e4567-e89b-12d3-a456-426614174000
+    scenario_count: 123
+    source_export_id: 123e4567-e89b-12d3-a456-426614174000
+    source_goal_description: example string
+    source_kind: SCENARIO_SET_SOURCE_KIND_UNSPECIFIED
+    spaces_key: example string
+    status: SCENARIO_SET_STATUS_READY
+    updated_at: '2023-01-01T00:00:00Z'
+    workflow_uuid: 123e4567-e89b-12d3-a456-426614174000
+  readiness: fake
+- kind: HarnessCheckpoint
+  group: harness.digitalocean.hfl.dev
+  version: v1alpha1
+  plural: harnesscheckpoints
+  shape: crud
+  create:
+    method: POST
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints
+  read:
+    method: GET
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}
+  delete:
+    method: DELETE
+    path: /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}
+  params:
+  - name: session_id
+    field: sessionID
+  id:
+    param: checkpoint_id
+    from: checkpoint_id
+  settle:
+    field: status
+    ready:
+    - READY
+    failed:
+    - FAILED
+  envelope: checkpoint
+  terraform: []
+  sample:
+    sessionID: example-session-id
+    label: example-label
+  serverFields:
+    created_at: '2026-08-01T12:00:00Z'
+    error_message: null
+    event_id: 01JABCDEFGHJKLMNPQRSTVWXYZ
+    kind: explicit
+    session_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    size_bytes: 1048576
+    status: READY
+  secretOutputs:
+  - error_message
+  redact:
+  - error_message
   readiness: fake

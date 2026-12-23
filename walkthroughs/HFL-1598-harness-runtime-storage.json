@@ -1,0 +1,50 @@
+{
+  "summary": "Manage persistent workspaces and custom templates for DigitalOcean Harness Runtime.",
+  "primer": {
+    "question": "How can an operator declare persistent storage and custom template builds from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Provision runtime storage or a reusable build source",
+        "teams": [
+          "Platform operators"
+        ],
+        "resources": [
+          "HarnessWorkspace",
+          "HarnessTemplate"
+        ],
+        "decided": [
+          "A workspace has a fixed size and stable create key. A template tracks an OCI source and a platform base."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Reuse a stable key for every workspace create retry",
+      "rationale": "A workspace name is not unique. The API accepts an Idempotency-Key header. The CRD requires one immutable key per workspace, and the descriptor sends it only as a request header.",
+      "example": "If the first create succeeded but the response was lost, the controller retries with the same key and can recover the original workspace ID.",
+      "eli5": "The key is a receipt number. If Kubernetes needs to make the same request again, DigitalOcean can find the original workspace.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Create a persistent workspace",
+          "code": "apiVersion: harness.digitalocean.hfl.dev/v1alpha1\nkind: HarnessWorkspace\nmetadata:\n  name: example-workspace\nspec:\n  name: example-workspace\n  size_limit_gib: 10\n  idempotency_key: example-kubernetes-workspace-71c2a5"
+        }
+      ]
+    },
+    {
+      "title": "Wait for a template build to settle",
+      "rationale": "Template creates and updates schedule a build. Managed reconciliation reconstructs the OCI reference from the returned image fields and waits for the API to report a ready template.",
+      "example": "An operator changes the OCI tag from 1.0 to 1.1. The controller reports settling while the new build is pending.",
+      "eli5": "A new image must finish building before the template is ready for a session."
+    }
+  ],
+  "risks": [
+    "Use a unique key for each independent workspace. DigitalOcean only promises retry deduplication within its idempotency window.",
+    "Removing a persistent workspace deletes its files. Use the existing abandon policy to keep the workspace.",
+    "Template builds depend on access to the selected OCI image. The manager gains RBAC for both kinds."
+  ],
+  "questions": []
+}

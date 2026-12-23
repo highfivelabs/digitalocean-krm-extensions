@@ -15,12 +15,17 @@ import (
 
 // Hooks change request bodies before they are sent, by kind.
 var Hooks = map[string][]reconciler.Hook{
-	"InsightsLogExportDestination": {prepareLogExportDestination, redactManagedAPIErrors},
-	"MonitoringSinkDestination":    {redactManagedAPIErrors},
-	"SecuritySecret":               {prepareSecuritySecret},
-	"DatabaseHostnameConfig":       {normalizeDatabaseServiceNames},
-	"InsightsDashboard":            {normalizeInsightsDashboard},
-	"DatabaseMetricsCredentials":   {protectDatabaseMetricsCredentials},
+	"AddonSaasResource":                {prepareAddonMetadata, redactManagedAPIErrors},
+	"HarnessTemplate":                  {projectHarnessTemplateBuild},
+	"ActionGatewayMcpServerToolPolicy": {projectEnabledServerTools},
+	"AgentModelRouter":                 {normalizeGenAIModelRouterRead},
+	"InsightsNotificationChannel":      {prepareInsightsNotificationChannel, redactManagedAPIErrors},
+	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},
+	"MonitoringSinkDestination":        {redactManagedAPIErrors},
+	"SecuritySecret":                   {prepareSecuritySecret},
+	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
+	"InsightsDashboard":                {normalizeInsightsDashboard},
+	"DatabaseMetricsCredentials":       {protectDatabaseMetricsCredentials},
 }
 
 // DNS names are case-insensitive. An omitted or null service_cnames in a

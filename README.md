@@ -95,6 +95,12 @@ of `{name, value, secret}` objects. Each update sends the complete list.
 Use `secret: true` without a value to retain an existing secret header.
 A log export policy can reference the destination's `status.id`.
 
+`InsightsNotificationChannel` accepts exactly one of `email`, `slack`,
+and `webhook`. Use dotted `spec.secretRefs` keys for `slack.webhook_url`,
+`webhook.url`, `webhook.headers`, `webhook.basic_auth.password`,
+`webhook.bearer_token.token`, and `webhook.signature.secret` as applicable.
+The `webhook.headers` Secret key contains a JSON object of string values.
+
 ## Install
 
 ```sh
