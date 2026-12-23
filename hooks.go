@@ -43,7 +43,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"InsightsLogExportDestination":     {prepareLogExportDestination, redactManagedAPIErrors},
 	"MonitoringSinkDestination":        {redactManagedAPIErrors},
 	"SecuritySecret":                   {prepareSecuritySecret},
-	"Droplet":                          {projectDropletFeatures, changeInPlaceOnlyIf(optIns{"backups": "change_features_in_place", "ipv6": "change_features_in_place"})},
+	"Droplet":                          {projectDropletFeatures, refuseIPv6Off, changeInPlaceOnlyIf(optIns{"backups": "change_features_in_place", "ipv6": "change_features_in_place"})},
 	"ContainerRegistrySubscription":    {projectRegistryTier},
 	"DatabaseHostnameConfig":           {normalizeDatabaseServiceNames},
 	"InsightsDashboard":                {normalizeInsightsDashboard},

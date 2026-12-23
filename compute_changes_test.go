@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -79,6 +80,29 @@ func TestDropletBackupsAndIPv6InPlace(t *testing.T) {
 	want = []string{`POST /v2/droplets/7/actions {"type":"disable_backups"}`}
 	if writes := settled(t, h); !slices.Equal(writes, want) {
 		t.Fatalf("disable: %q, want %q", writes, want)
+	}
+}
+
+// IPv6 cannot be turned off, so the opt-in must not make the object Ready.
+func TestDropletIPv6CannotBeTurnedOff(t *testing.T) {
+	for _, optIn := range []bool{false, true} {
+		features := []any{}
+		h := newAPIHarness(t, "Droplet", map[string]any{
+			"name": "web", "size": "s-1vcpu-1gb", "image": "ubuntu", "ipv6": false, "change_features_in_place": optIn,
+		}, func(string, map[string]any) any {
+			return map[string]any{"droplet": map[string]any{"id": 7, "name": "web", "status": "active", "features": features,
+				"size": map[string]any{"slug": "s-1vcpu-1gb"}, "image": map[string]any{"slug": "ubuntu"}}}
+		})
+		settled(t, h)
+		features = append(features, "ipv6") // Turned on outside Kubernetes.
+		writes, ready, message := h.sync()
+		if len(writes) != 0 || ready != "False" || !strings.Contains(message, "cannot turn off") {
+			t.Errorf("opt-in %v: writes %q, Ready=%s (%s)", optIn, writes, ready, message)
+		}
+		h.set(true, "ipv6")
+		if writes := settled(t, h); len(writes) != 0 {
+			t.Errorf("opt-in %v: matching spec wrote %q", optIn, writes)
+		}
 	}
 }
 

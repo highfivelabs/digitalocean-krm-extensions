@@ -190,7 +190,8 @@ error, and the object's other changes wait.
 | `VectorDatabase` | `size` | `resize_in_place` |
 | `AddonSaasResource` | `plan_slug` | `change_plan_in_place` |
 
-DigitalOcean cannot turn a Droplet's IPv6 off again.
+DigitalOcean cannot turn a Droplet's IPv6 off again, so `ipv6: false` on a
+Droplet that has it is an error, with or without the opt-in.
 `spec.backup_policy` is sent when backups are turned on. A later change to it
 alone is reported as an error: turn backups off and on again to apply it.
 
