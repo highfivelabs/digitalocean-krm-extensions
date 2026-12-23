@@ -84,7 +84,18 @@ overrides:
     /v2/action-gateway/output-views/{view_id}: ActionGatewayOutputView
     /v2/harness-runtime/workspaces/{workspace_id}: HarnessWorkspace
     /v2/harness-runtime/templates/{template_id}: HarnessTemplate
+    /v2/add-ons/saas/{resource_uuid}: AddonSaasResource
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: AgentScenarioSet
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: HarnessCheckpoint
   fakeServerFields:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}:
+      status: READY
+      error_message: null
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+      status: SCENARIO_SET_STATUS_READY
+    /v2/add-ons/saas/{resource_uuid}:
+      state: provisioned
+      sso_url: null
     /v2/harness-runtime/workspaces/{workspace_id}:
       created_by: null
       updated_by: null
@@ -111,6 +122,10 @@ overrides:
   anyValue:
     /v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}: [scheduled_details.body]
   extraFields:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+      name: {type: string, required: true, example: example-scenarios}
+    /v2/add-ons/saas/{resource_uuid}:
+      metadata: {type: array, items: {type: string}, required: true, example: []}
     /v2/harness-runtime/templates/{template_id}:
       name: {type: string, required: true, example: example-template}
       base_template: {type: string, required: true, example: sandbox}
@@ -178,6 +193,8 @@ overrides:
   postUpdates:
   - /v2/monitoring/sinks/destinations/{destination_uuid}
   createOnly:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: [scenarios, file_upload_scenario_set]
+    /v2/add-ons/saas/{resource_uuid}: [app_slug, plan_slug, metadata, linked_droplet_id, fleet_uuid]
     /v2/harness-runtime/templates/{template_id}: [name]
     /v2/gen-ai/agents/{uuid}: [workspace_uuid]
     /v2/security/secrets/{secret}: [name, region]
@@ -190,12 +207,30 @@ overrides:
   specVariants:
   - /v2/insights/notification-channels/{id}
   fakeSample:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+      scenarios:
+      - name: Example task
+        description: Ask for the status of a test deployment.
     /v2/action-gateway/mcp-servers/{server_ref}/tools: {enabledToolSlugs: [example-server-ref_read]}
     /v2/action-gateway/output-views/{view_id}: {tool: example_read, fields: [name]}
     /v2/gen-ai/models/routers/{uuid}: {fallback_models: [example-model]}
     /v2/insights/notification-channels/{id}:
       email: {to: alerts@example.com}
   specValidations:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}:
+    - rule: "(has(self.scenarios) && size(self.scenarios) > 0) != has(self.file_upload_scenario_set)"
+      message: Supply either a nonempty scenario array or an uploaded scenario file.
+    - rule: "!has(self.scenarios) || self.scenarios.all(item, has(item.name) && has(item.description) && !has(item.scenario_uuid))"
+      message: Give each inline scenario a name and description. DigitalOcean supplies its UUID.
+    - rule: "has(self.scenarios) == has(oldSelf.scenarios) && (!has(self.scenarios) || self.scenarios == oldSelf.scenarios) && has(self.file_upload_scenario_set) == has(oldSelf.file_upload_scenario_set) && (!has(self.file_upload_scenario_set) || self.file_upload_scenario_set == oldSelf.file_upload_scenario_set)"
+      message: Create a new scenario set when changing its source content.
+    - rule: "!has(self.fieldRefs) || self.fieldRefs.all(key, key == 'name')"
+      message: Set scenario content directly.
+    /v2/add-ons/saas/{resource_uuid}:
+    - rule: "has(self.metadata) ? size(self.metadata) == 0 && (!has(self.secretRefs) || !('metadata' in self.secretRefs)) : has(self.secretRefs) && 'metadata' in self.secretRefs"
+      message: Set metadata to [] or set secretRefs.metadata to the complete JSON array.
+    - rule: "!has(self.fieldRefs) || !('metadata' in self.fieldRefs)"
+      message: Use a Secret reference for add-on metadata.
     /v2/harness-runtime/workspaces/{workspace_id}:
     - rule: has(self.idempotency_key) && size(self.idempotency_key) > 0 && size(self.idempotency_key) <= 255
       message: Set a unique idempotency key of at most 255 characters.
@@ -321,6 +356,9 @@ overrides:
   # status is one of ready (a droplet's create answers status new, and it is
   # active later); the statuses are the spec's enum.
   settle:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: {field: status, ready: [READY], failed: [FAILED]}
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: {field: status, ready: [SCENARIO_SET_STATUS_READY], failed: [SCENARIO_SET_STATUS_FAILED, SCENARIO_SET_STATUS_CANCELLED]}
+    /v2/add-ons/saas/{resource_uuid}: {field: state, ready: [provisioned], failed: [provisioning-failed, deprovisioning-failed]}
     /v2/harness-runtime/workspaces/{workspace_id}: {field: state, ready: [AVAILABLE, ATTACHED], failed: [FAILED]}
     /v2/harness-runtime/templates/{template_id}: {field: status, ready: [TEMPLATE_STATUS_READY], failed: [TEMPLATE_STATUS_FAILED]}
     /v2/droplets/{droplet_id}: {field: status, ready: [active, off, archive]}
@@ -406,6 +444,7 @@ overrides:
   # The field each item path's last placeholder takes, where the object has
   # no `id` or the path names it by another field.
   updateID:
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
     /v2/gen-ai/workspaces/{workspace_uuid}: workspace_uuid
     /v2/gen-ai/models/routers/{uuid}: uuid
   headerFields:
@@ -415,6 +454,9 @@ overrides:
     /v2/harness-runtime/workspaces/{workspace_id}:
       create: {Idempotency-Key: "{idempotency_key}"}
   idFrom:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: checkpoint_id
+    /v2/gen-ai/scenario_sets/{scenario_set_uuid}: scenario_set_uuid
+    /v2/add-ons/saas/{resource_uuid}: uuid
     /v2/harness-runtime/workspaces/{workspace_id}: workspace_id
     /v2/harness-runtime/templates/{template_id}: template_id
     /v2/action-gateway/output-views/{view_id}: view_id
@@ -447,10 +489,13 @@ overrides:
     /v2/action-gateway/mcp-servers/{server_ref}/tools: [enabledToolSlugs]
     /v2/gen-ai/models/routers/{uuid}: [fallback_models, policies]
   writeOnly:
+    /v2/add-ons/saas/{resource_uuid}: [metadata]
     /v2/insights/notification-channels/{id}: [slack.webhook_url, webhook.basic_auth.password, webhook.bearer_token.token, webhook.signature.secret]
     /v2/insights/log-export/destinations/{uuid}: [headers]
     /v2/monitoring/sinks/destinations/{destination_uuid}: [config.credentials]
   redact:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
+    /v2/add-ons/saas/{resource_uuid}: [metadata, sso_url, message]
     /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
     /v2/action-gateway/output-views/{view_id}: [audit, team_id]
     /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
@@ -460,6 +505,8 @@ overrides:
     /v2/security/secrets/{secret}: [values]
     /v2/functions/namespaces/{namespace_id}: [key]
   secretOutputs:
+    /v2/harness-runtime/sessions/{session_id}/checkpoints/{checkpoint_id}: [error_message]
+    /v2/add-ons/saas/{resource_uuid}: [sso_url, message]
     /v2/harness-runtime/workspaces/{workspace_id}: [created_by, updated_by]
     /v2/action-gateway/output-views/{view_id}: [audit, team_id]
     /v2/gen-ai/workspaces/{workspace_uuid}: [agents, evaluation_test_cases, created_by, created_by_email]
