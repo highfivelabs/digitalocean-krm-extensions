@@ -36,6 +36,11 @@ secretOutputs: [api_key]
 create:
   method: POST
   path: /v2/gen-ai/agents/{agent_uuid}/functions
+  # The create answers the parent agent, whose uuid is not the function's, and
+  # nothing says which of its functions is the new one. This names a field the
+  # answer does not have, so that no ID is read from it: the object then waits
+  # for krm.hfl.dev/adopt-id. The runtime's fake does wrap its answer here.
+  envelope: agent/created_function
 read:
   method: GET
   path: /v2/gen-ai/agents/{agent_uuid}

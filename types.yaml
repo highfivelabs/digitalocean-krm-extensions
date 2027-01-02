@@ -2596,6 +2596,7 @@ kinds:
   create:
     method: POST
     path: /v2/gen-ai/agents/{agent_uuid}/functions
+    envelope: agent/created_function
   read:
     method: GET
     path: /v2/gen-ai/agents/{agent_uuid}

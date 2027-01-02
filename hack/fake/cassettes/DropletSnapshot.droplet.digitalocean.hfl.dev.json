@@ -42,6 +42,13 @@
       "response": "{\"snapshot\":{\"id\":270000047,\"name\":\"before-upgrade\"}}\n"
     },
     {
+      "method": "GET",
+      "path": "/v2/snapshots/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"snapshot\":{\"id\":270000047,\"name\":\"before-upgrade\"}}\n"
+    },
+    {
       "method": "DELETE",
       "path": "/v2/snapshots/270000047",
       "status": 204
