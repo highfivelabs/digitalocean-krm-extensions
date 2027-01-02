@@ -12,3 +12,11 @@ release moves its entries out of "Unreleased".
   snapshot ID and its API reference does not say snapshot names are unique,
   so a new object says `CreateOutcomeUnknown` and names the snapshot it
   found. Set `krm.hfl.dev/adopt-id` to that ID once you have checked it.
+- `AgentFunction` no longer records the agent's UUID as the function's ID:
+  DigitalOcean's create answers the agent, and no ID is read from it now. A new
+  object says `CreateOutcomeUnknown` and names the function it found; set
+  `krm.hfl.dev/adopt-id` to that ID once you have checked it.
+- If an `AgentFunction` already has `status.id` equal to its
+  `spec.agent_uuid`, it cannot manage its function. Delete the object, which
+  removes no function, and create it again with `krm.hfl.dev/adopt-id` set to
+  the function's ID. To remove the function instead, do it in DigitalOcean.
